@@ -107,6 +107,42 @@ public class SpoutGlobalConfiguration extends ConfigurationPart {
 
     }
 
+    public PacketMapping packetMapping;
+
+    public class PacketMapping extends ConfigurationPart {
+
+        public BlockStates blockStates;
+
+        public class BlockStates extends ConfigurationPart {
+
+            public VerifyAllNonVanillaHaveMapping verifyAllNonVanillaHaveMapping;
+
+            public class VerifyAllNonVanillaHaveMapping extends ConfigurationPart {
+
+                public boolean warnIfMissing = true;
+                public boolean stopServerIfMissing = false;
+
+            }
+
+        }
+
+        public ItemStacks itemStacks;
+
+        public class ItemStacks extends ConfigurationPart {
+
+            public VerifyAllNonVanillaHaveMapping verifyAllNonVanillaHaveMapping;
+
+            public class VerifyAllNonVanillaHaveMapping extends ConfigurationPart {
+
+                public boolean warnIfMissing = true;
+                public boolean stopServerIfMissing = false;
+
+            }
+
+        }
+
+    }
+
     public Recipes recipes;
 
     public class Recipes extends ConfigurationPart {

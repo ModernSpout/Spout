@@ -1,16 +1,22 @@
 package spout.clientview.packetmapping.itemstack.apply;
 
+import com.mojang.logging.LogUtils;
 import it.unimi.dsi.fastutil.ints.Int2ObjectArrayMap;
 import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderSet;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemStackTemplate;
 import org.jspecify.annotations.Nullable;
+import org.slf4j.Logger;
 import spout.clientview.model.ClientView;
+import spout.clientview.model.ClientViewImpl;
+import spout.clientview.model.awarenesslevel.AwarenessLevels;
 import spout.clientview.packetmapping.FallbackContextValueInPacketMapper;
 import spout.clientview.packetmapping.clientviewlookup.ThreadLocalClientViewLookup;
+import spout.configuration.SpoutGlobalConfiguration;
 import spout.util.mapping.handle.MappingStep;
 import java.util.ArrayList;
 import java.util.List;
@@ -24,6 +30,8 @@ public final class ItemInPacketMappers {
     private ItemInPacketMappers() {
         throw new UnsupportedOperationException();
     }
+
+    private static final Logger LOGGER = LogUtils.getLogger();
 
     private static abstract class AbstractItemInPacketMapper<T> implements FallbackContextValueInPacketMapper<T, T, ItemStackMappingsApplicationContext> {
 
@@ -130,6 +138,33 @@ public final class ItemInPacketMappers {
 
     public static boolean hasAnyMapping(int awarenessLevelId, Item item) {
         return hasAnyMapping(awarenessLevelId, item.indexInItemRegistry);
+    }
+
+    /**
+     * Checks whether all custom item stacks have a mapping for common vanilla client views.
+     */
+    public static void checkMappingsExistForAllNonVanilla() {
+        var verifyConfiguration = SpoutGlobalConfiguration.get().packetMapping.itemStacks.verifyAllNonVanillaHaveMapping;
+        if (!(verifyConfiguration.warnIfMissing || verifyConfiguration.stopServerIfMissing)) {
+            return;
+        }
+        var nonVanillaItems = BuiltInRegistries.ITEM.stream().filter(item -> !item.isVanilla()).toList();
+        for (var awarenessLevel : AwarenessLevels.getThatDoNotAlwaysUnderstandsAllServerSideBlocks()) {
+            var clientView = ClientViewImpl.getSimulatedForAwarenessLevel(awarenessLevel);
+            var context = new ItemStackMappingsApplicationContext(clientView);
+            for (var item : nonVanillaItems) {
+                var mapped = ITEM_STACK.applyWithNonNullContext(new ItemStack(item), context).getItem();
+                if (!mapped.isVanilla()) {
+                    LOGGER.warn("For client views of type {}, item {}{}, which will cause vanilla clients to crash", awarenessLevel, item.keyInItemRegistry, item.equals(mapped) ? " has no mapping" : (" maps to " + mapped.keyInItemRegistry + " (which is not vanilla)"));
+                    LOGGER.warn("Please make sure to add item mappings for {}", item.keyInItemRegistry);
+                    LOGGER.warn("(This warning can be disabled in spout-global.yml)");
+                    if (verifyConfiguration.stopServerIfMissing) {
+                        LOGGER.warn("Stopping server because of an invalid item mapping...");
+                        throw new IllegalStateException("Stopping server because of an invalid item mapping for " + item.keyInItemRegistry + " for client views of type " + awarenessLevel);
+                    }
+                }
+            }
+        }
     }
 
 }

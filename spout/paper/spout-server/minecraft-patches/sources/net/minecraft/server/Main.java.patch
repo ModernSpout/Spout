@@ -34,3 +34,12 @@
              // Paper start - load config files early for access below if needed
              org.bukkit.configuration.file.YamlConfiguration bukkitConfiguration = io.papermc.paper.configuration.PaperConfigurations.loadLegacyConfigFile((File) options.valueOf("bukkit-settings"));
              org.bukkit.configuration.file.YamlConfiguration spigotConfiguration = io.papermc.paper.configuration.PaperConfigurations.loadLegacyConfigFile((File) options.valueOf("spigot-settings"));
+@@ -291,6 +_,8 @@
+                 );
+                 return;
+             }
++            spout.clientview.packetmapping.blockstate.apply.BlockStateInPacketMapper.checkMappingsExistForAllNonVanilla(); // Spout - Packet mapping / Block states - Check that mappings exist for all non-vanilla
++            spout.clientview.packetmapping.itemstack.apply.ItemInPacketMappers.checkMappingsExistForAllNonVanilla(); // Spout - Packet mapping / Item stacks - Check that mappings exist for all non-vanilla
+ 
+             /*
+             RegistryAccess.Frozen registryHolder = worldStem.registries().compositeAccess();
