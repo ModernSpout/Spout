@@ -338,6 +338,12 @@ public abstract class FilledArrayResultProcessor<M extends BlockStateMappingMacr
         return processor -> processor.attemptToClaimStatesFillPromiseForAllStatesAtOnceForBlockStates(claimableStates::get, referenceBlockStates, false);
     }
 
+    protected static <M extends BlockStateMappingMacro, Re extends Result> FillPromiseGetter<M, Re> claimFallbackStatesForAllStatesAtOnceForBlockStatesByDynamicProperties(List<Block> blocks, Property... properties) {
+        BlockState[] referenceBlockStates = computeClaimableStatesForBaseWithDynamicProperties(blocks.getFirst().defaultBlockState(), properties);
+        DynamicClaimableStates claimableStates = ExplicitDynamicClaimableStates.forFallback(() -> computeClaimableStatesForDynamicProperties(blocks.stream(), properties));
+        return processor -> processor.attemptToClaimStatesFillPromiseForAllStatesAtOnceForBlockStates(claimableStates::get, referenceBlockStates, true);
+    }
+
     protected static <M extends FromToBlockMacro, Re extends Result> FillPromiseGetter<M, Re> claimFallbackStatesForAllStatesAtOnceByBlock(List<Block> fallbackBlocks, Block referenceBlock) {
         DynamicClaimableStates defaultDynamicClaimableStates = BlockDynamicClaimableStates.forFallback(() -> fallbackBlocks);
         return processor -> {

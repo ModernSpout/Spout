@@ -42,7 +42,7 @@ public class FenceGateRequestProcessor extends FilledArrayResultProcessor<FromTo
         BlockStateProperties.OPEN
     );
 
-    public static final FillPromiseGetter<FromToBlockMacro, RequestBasedResult> CLAIM_FALLBACK_PROMISE_GETTER = claimFallbackStatesForAllStatesAtOnceByBlock(
+    public static final FillPromiseGetter<FromToBlockMacro, RequestBasedResult> CLAIM_FALLBACK_PROMISE_GETTER = claimFallbackStatesForAllStatesAtOnceForBlockStatesByDynamicProperties(
         Stream.concat(Stream.of(Blocks.OAK_FENCE_GATE), StreamSupport.stream(VanillaOnlyBlockRegistry.get().spliterator(), false).filter(block -> block instanceof FenceGateBlock)).distinct().toList()
     );
 
