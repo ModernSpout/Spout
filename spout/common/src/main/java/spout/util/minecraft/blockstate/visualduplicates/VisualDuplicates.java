@@ -2,7 +2,6 @@ package spout.util.minecraft.blockstate.visualduplicates;
 
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.AbstractBedBlock;
-import net.minecraft.world.level.block.BedBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.DoorBlock;
@@ -206,7 +205,7 @@ public final class VisualDuplicates {
 
     private static void addDuplicates(BlockStateUnionFind unionFind) {
         // Air
-        unionFind.mergeAll(Blocks.AIR.defaultBlockState(), Blocks.CAVE_AIR.defaultBlockState(), Blocks.VOID_AIR.defaultBlockState());
+        unionFind.mergeAll(Blocks.AIR.defaultBlockState(), Blocks.CAVE_AIR.defaultBlockState()/*, Blocks.VOID_AIR.defaultBlockState()*/); // Void air is special so let's not treat it carelessly
         // Bamboo
         unionFind.mergeAllStatesWithOtherValuesOfProperties(Blocks.BAMBOO, BlockStateProperties.STAGE);
         // Bed and straw bed
