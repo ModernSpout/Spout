@@ -30,6 +30,7 @@ public class SaplingRequestProcessor extends StandardBlockRequestProcessor {
         return super.constructFillPromise(
             kickoff
                 .then(this.attemptToClaimStatesFillPromiseStateByState(SAPLING_PROXY_STATES::get, false))
+                .then(this.attemptToClaimStatesFillPromiseStateByState(SAPLING_FALLBACK_STATES::get, true))
         );
     }
 
@@ -49,5 +50,7 @@ public class SaplingRequestProcessor extends StandardBlockRequestProcessor {
     );
 
     public static final List<Block> SAFE_FALLBACK_BLOCKS = Stream.concat(Stream.of(Blocks.OAK_SAPLING), StreamSupport.stream(VanillaOnlyBlockRegistry.get().spliterator(), false).filter(block -> block.getClass().equals(SaplingBlock.class))).distinct().toList();
+
+    public static final DynamicClaimableStates SAPLING_FALLBACK_STATES = SingletonBlockStateDynamicClaimableStates.forFallback(() -> SAFE_FALLBACK_BLOCKS.stream().flatMap(block -> block.getStateDefinition().getPossibleStates().stream()).toList());
 
 }
