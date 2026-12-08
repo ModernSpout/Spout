@@ -84,7 +84,8 @@ public class BreathingAmphibiousStalkedPlantStalkBlock extends BreathingAmphibio
     public boolean canBottomBePlacedAt(final BlockGetter level, final BlockPos pos) {
         // Verify that the block itself is air or regular water
         BlockState state = level.getBlockState(pos);
-        if ((!this.canBottomBeAir() && state.isAir()) || (!this.canBottomBeWater() && state.is(Blocks.WATER))) {
+        FluidState fluidState = level.getFluidState(pos);
+        if ((!this.canBottomBeAir() && state.isAir()) || (!this.canBottomBeWater() && fluidState.is(Fluids.WATER))) {
             return false;
         }
         // Verify that there is eventually enough air above, with only air or water in between
@@ -106,10 +107,13 @@ public class BreathingAmphibiousStalkedPlantStalkBlock extends BreathingAmphibio
                 if (!this.canMiddleBeAir()) {
                     return false;
                 }
-            } else if (!aboveState.is(Blocks.WATER)) {
-                return false;
-            } else if (!this.canMiddleBeWater()) {
-                return false;
+            } else {
+                FluidState aboveFluidState = level.getFluidState(above);
+                if (!aboveFluidState.is(Fluids.WATER)) {
+                    return false;
+                } else if (!this.canMiddleBeWater()) {
+                    return false;
+                }
             }
             above = above.above();
         }
@@ -140,7 +144,7 @@ public class BreathingAmphibiousStalkedPlantStalkBlock extends BreathingAmphibio
     }
 
     public void placeBottomAt(final LevelAccessor level, final BlockPos pos, BlockState intendedState) {
-        BlockState bottomState = intendedState.setValue(BOTTOM, true).setValue(WATERLOGGED, level.getBlockState(pos).is(Blocks.WATER));
+        BlockState bottomState = intendedState.setValue(BOTTOM, true).setValue(WATERLOGGED, level.getFluidState(pos).is(Fluids.WATER));
         level.setBlock(pos, bottomState, Block.UPDATE_CLIENTS);
         this.placeMatchingBlocksAbove(level, pos, bottomState);
     }
@@ -163,7 +167,7 @@ public class BreathingAmphibiousStalkedPlantStalkBlock extends BreathingAmphibio
             return null;
         }
 
-        return super.getStateForPlacement(context).setValue(WATERLOGGED, !level.getBlockState(pos).isAir());
+        return super.getStateForPlacement(context).setValue(WATERLOGGED, level.getFluidState(pos).is(Fluids.WATER));
     }
 
     protected @Nullable BlockState getStateForPlacementSelf(final BlockPlaceContext context, final BlockState state) {
@@ -323,7 +327,7 @@ public class BreathingAmphibiousStalkedPlantStalkBlock extends BreathingAmphibio
                     break;
                 }
                 level.setBlockAndUpdate(changingPos, state.setValue(BOTTOM, false).setValue(WATERLOGGED, false));
-            } else if (oldChangingState.is(Blocks.WATER)) {
+            } else if (level.getFluidState(changingPos).is(Fluids.WATER)) {
                 level.setBlockAndUpdate(changingPos, state.setValue(BOTTOM, false).setValue(WATERLOGGED, true));
             } else {
                 break;

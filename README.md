@@ -281,6 +281,15 @@ all support the custom blocks and items.
         <li><a href="https://modrinth.com/mod/yacl">YetAnotherConfigLib (YACL)</a></li>
         <li><a href="https://modrinth.com/mod/zoomify">Zoomify (Zoom)</a></li>
     </ul>
+    ❌ <b>Not compatible</b>
+    <ul>
+        <li>
+            <a href="https://modrinth.com/mod/rrv">Reliable Recipe Viewer (RRV)</a>
+            <br>
+            I don't know why, but for some reason this mod modifies how blocks are placed,
+            and causes custom leaf litter blocks to be unplaceable.
+        </li>
+    </ul>
 </details>
 
 <!--
