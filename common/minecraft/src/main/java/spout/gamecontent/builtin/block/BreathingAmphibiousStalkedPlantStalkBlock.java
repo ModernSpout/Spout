@@ -28,6 +28,7 @@ import net.minecraft.world.phys.AABB;
 import org.jspecify.annotations.Nullable;
 import spout.gamecontent.builtin.block.tag.SpoutBlockTags;
 import spout.gamecontent.datadriven.block.subtypes.BlockStateFunction;
+import java.util.Optional;
 
 public class BreathingAmphibiousStalkedPlantStalkBlock extends BreathingAmphibiousStalkedPlantBlock implements SimpleWaterloggedBlock {
 
@@ -36,10 +37,32 @@ public class BreathingAmphibiousStalkedPlantStalkBlock extends BreathingAmphibio
 
     public final ResourceKey<Block> top;
     private @Nullable BreathingAmphibiousStalkedPlantTopBlock cachedTop;
+    public final boolean canBottomBeAir;
+    public final boolean canBottomBeWater;
+    public final boolean canMiddleBeAir;
+    public final boolean canMiddleBeWater;
+    public final int minHeight;
+    public final int maxHeight;
 
-    public BreathingAmphibiousStalkedPlantStalkBlock(final ResourceKey<Block> top, final BlockStateFunction<AABB> shape, final Properties properties) {
+    public BreathingAmphibiousStalkedPlantStalkBlock(
+        final ResourceKey<Block> top,
+        final BlockStateFunction<AABB> shape,
+        final Optional<Boolean> canBottomBeAir,
+        final Optional<Boolean> canBottomBeWater,
+        final Optional<Boolean> canMiddleBeAir,
+        final Optional<Boolean> canMiddleBeWater,
+        final Optional<Integer> minHeight,
+        final Optional<Integer> maxHeight,
+        final Properties properties
+    ) {
         super(shape, properties);
         this.top = top;
+        this.canBottomBeAir = canBottomBeAir.orElse(true);
+        this.canBottomBeWater = canBottomBeWater.orElse(true);
+        this.canMiddleBeAir = canMiddleBeAir.orElse(true);
+        this.canMiddleBeWater = canMiddleBeWater.orElse(true);
+        this.minHeight = minHeight.orElse(2);
+        this.maxHeight = maxHeight.orElse(4096);
         this.registerDefaultState(this.defaultBlockState().setValue(BOTTOM, true).setValue(WATERLOGGED, false));
     }
 
@@ -54,21 +77,21 @@ public class BreathingAmphibiousStalkedPlantStalkBlock extends BreathingAmphibio
     public boolean canSurvive(final BlockState state, final LevelReader level, final BlockPos pos) {
         if (!state.getValue(BOTTOM)) {
             if (state.getFluidState().is(Fluids.WATER)) {
-                if (!this.canMiddleBeWater()) {
+                if (!this.canMiddleBeWater) {
                     return false;
                 }
             } else {
-                if (!this.canMiddleBeAir()) {
+                if (!this.canMiddleBeAir) {
                     return false;
                 }
             }
         } else {
             if (state.getFluidState().is(Fluids.WATER)) {
-                if (!this.canBottomBeWater()) {
+                if (!this.canBottomBeWater) {
                     return false;
                 }
             } else {
-                if (!this.canBottomBeAir()) {
+                if (!this.canBottomBeAir) {
                     return false;
                 }
             }
@@ -85,7 +108,7 @@ public class BreathingAmphibiousStalkedPlantStalkBlock extends BreathingAmphibio
         // Verify that the block itself is air or regular water
         BlockState state = level.getBlockState(pos);
         FluidState fluidState = level.getFluidState(pos);
-        if ((!this.canBottomBeAir() && state.isAir()) || (!this.canBottomBeWater() && fluidState.is(Fluids.WATER))) {
+        if ((!this.canBottomBeAir && state.isAir()) || (!this.canBottomBeWater && fluidState.is(Fluids.WATER))) {
             return false;
         }
         // Verify that there is eventually enough air above, with only air or water in between
@@ -93,7 +116,7 @@ public class BreathingAmphibiousStalkedPlantStalkBlock extends BreathingAmphibio
         int height = 1;
         while (true) {
             height++;
-            if (height > this.getMaxHeight()) {
+            if (height > this.maxHeight) {
                 return false;
             }
             if (above.getY() > level.getMaxY()) {
@@ -101,46 +124,22 @@ public class BreathingAmphibiousStalkedPlantStalkBlock extends BreathingAmphibio
             }
             BlockState aboveState = level.getBlockState(above);
             if (aboveState.isAir()) {
-                if (height >= this.getMinHeight()) {
+                if (height >= this.minHeight) {
                     return true;
                 }
-                if (!this.canMiddleBeAir()) {
+                if (!this.canMiddleBeAir) {
                     return false;
                 }
             } else {
                 FluidState aboveFluidState = level.getFluidState(above);
                 if (!aboveFluidState.is(Fluids.WATER)) {
                     return false;
-                } else if (!this.canMiddleBeWater()) {
+                } else if (!this.canMiddleBeWater) {
                     return false;
                 }
             }
             above = above.above();
         }
-    }
-
-    public boolean canBottomBeAir() {
-        return true;
-    }
-
-    public boolean canBottomBeWater() {
-        return true;
-    }
-
-    public boolean canMiddleBeAir() {
-        return true;
-    }
-
-    public boolean canMiddleBeWater() {
-        return true;
-    }
-
-    public int getMinHeight() {
-        return 2;
-    }
-
-    public int getMaxHeight() {
-        return 4096;
     }
 
     public void placeBottomAt(final LevelAccessor level, final BlockPos pos, BlockState intendedState) {
@@ -177,7 +176,7 @@ public class BreathingAmphibiousStalkedPlantStalkBlock extends BreathingAmphibio
     public @Nullable BlockPos getTopPos(final LevelReader level, final BlockPos pos) {
         BlockPos.MutableBlockPos checked = new BlockPos.MutableBlockPos(pos.getX(), pos.getY() + 1, pos.getZ());
         while (true) {
-            if (checked.getY() - pos.getY() >= this.getMaxHeight()) {
+            if (checked.getY() - pos.getY() >= maxHeight) {
                 return null;
             }
             if (checked.getY() > level.getMaxY()) {
@@ -314,7 +313,7 @@ public class BreathingAmphibiousStalkedPlantStalkBlock extends BreathingAmphibio
         int height = 1;
         while (true) {
             height++;
-            if (height > this.getMaxHeight()) {
+            if (height > maxHeight) {
                 break;
             }
             if (changingPos.getY() > level.getMaxY()) {
@@ -322,7 +321,7 @@ public class BreathingAmphibiousStalkedPlantStalkBlock extends BreathingAmphibio
             }
             BlockState oldChangingState = level.getBlockState(changingPos);
             if (oldChangingState.isAir()) {
-                if (height >= this.getMinHeight()) {
+                if (height >= minHeight) {
                     level.setBlockAndUpdate(changingPos, this.getMatchingTopState(state, this.getTop().defaultBlockState()));
                     break;
                 }

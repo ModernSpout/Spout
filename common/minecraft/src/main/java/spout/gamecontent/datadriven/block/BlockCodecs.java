@@ -8,6 +8,7 @@ import com.mojang.datafixers.util.Function6;
 import com.mojang.datafixers.util.Function7;
 import com.mojang.datafixers.util.Function8;
 import com.mojang.datafixers.util.Function9;
+import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -55,6 +56,7 @@ import spout.gamecontent.builtin.block.ColoredFallingStairBlock;
 import spout.gamecontent.builtin.block.DataDrivenShapeBlock;
 import spout.gamecontent.datadriven.block.subtypes.BlockStateFunction;
 import spout.util.mojang.codec.AABBCodec;
+import java.util.Optional;
 import java.util.function.BiFunction;
 import java.util.function.Function;
 
@@ -225,6 +227,30 @@ public final class BlockCodecs {
 
     public static <B extends Block> App<RecordCodecBuilder.Mu<B>, BlockSetType> blockSetTypeApp(Function<B, BlockSetType> getter) {
         return blockSetTypeMapCodec().forGetter(getter);
+    }
+
+    public static <B extends BreathingAmphibiousStalkedPlantStalkBlock> App<RecordCodecBuilder.Mu<B>, Optional<Boolean>> breathingAmphibiousStalkedPlantStalkCanBottomBeAirApp() {
+        return Codec.BOOL.optionalFieldOf("can_bottom_be_air").forGetter(b -> Optional.of(b.canBottomBeAir));
+    }
+
+    public static <B extends BreathingAmphibiousStalkedPlantStalkBlock> App<RecordCodecBuilder.Mu<B>, Optional<Boolean>> breathingAmphibiousStalkedPlantStalkCanBottomBeWaterApp() {
+        return Codec.BOOL.optionalFieldOf("can_bottom_be_water").forGetter(b -> Optional.of(b.canBottomBeWater));
+    }
+
+    public static <B extends BreathingAmphibiousStalkedPlantStalkBlock> App<RecordCodecBuilder.Mu<B>, Optional<Boolean>> breathingAmphibiousStalkedPlantStalkCanMiddleBeAirApp() {
+        return Codec.BOOL.optionalFieldOf("can_middle_be_air").forGetter(b -> Optional.of(b.canMiddleBeAir));
+    }
+
+    public static <B extends BreathingAmphibiousStalkedPlantStalkBlock> App<RecordCodecBuilder.Mu<B>, Optional<Boolean>> breathingAmphibiousStalkedPlantStalkCanMiddleBeWaterApp() {
+        return Codec.BOOL.optionalFieldOf("can_middle_be_water").forGetter(b -> Optional.of(b.canMiddleBeWater));
+    }
+
+    public static <B extends BreathingAmphibiousStalkedPlantStalkBlock> App<RecordCodecBuilder.Mu<B>, Optional<Integer>> breathingAmphibiousStalkedPlantStalkMinHeightApp() {
+        return Codec.INT.optionalFieldOf("min_height").forGetter(b -> Optional.of(b.minHeight));
+    }
+
+    public static <B extends BreathingAmphibiousStalkedPlantStalkBlock> App<RecordCodecBuilder.Mu<B>, Optional<Integer>> breathingAmphibiousStalkedPlantStalkMaxHeightApp() {
+        return Codec.INT.optionalFieldOf("max_height").forGetter(b -> Optional.of(b.maxHeight));
     }
 
     public static <B extends BreathingAmphibiousStalkedPlantStalkBlock> App<RecordCodecBuilder.Mu<B>, ResourceKey<Block>> breathingAmphibiousStalkedPlantStalkTopApp() {

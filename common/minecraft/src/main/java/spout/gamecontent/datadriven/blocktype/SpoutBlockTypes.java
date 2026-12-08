@@ -772,6 +772,12 @@ public final class SpoutBlockTypes {
     public static final SpoutBlockType BREATHING_AMPHIBIOUS_STALKED_PLANT_STALK = registerSpout("breathing_amphibious_stalked_plant_stalk", BlockCodecs.simpleCodec(
         BlockCodecs.breathingAmphibiousStalkedPlantStalkTopApp(),
         BlockCodecs.dataDrivenShapeApp(),
+        BlockCodecs.breathingAmphibiousStalkedPlantStalkCanBottomBeAirApp(),
+        BlockCodecs.breathingAmphibiousStalkedPlantStalkCanBottomBeWaterApp(),
+        BlockCodecs.breathingAmphibiousStalkedPlantStalkCanMiddleBeAirApp(),
+        BlockCodecs.breathingAmphibiousStalkedPlantStalkCanMiddleBeWaterApp(),
+        BlockCodecs.breathingAmphibiousStalkedPlantStalkMinHeightApp(),
+        BlockCodecs.breathingAmphibiousStalkedPlantStalkMaxHeightApp(),
         BreathingAmphibiousStalkedPlantStalkBlock::new
     ), BreathingAmphibiousStalkedPlantStalkBlock.class);
     public static final SpoutBlockType BREATHING_AMPHIBIOUS_STALKED_PLANT_TOP = registerSpout("breathing_amphibious_stalked_plant_top", BlockCodecs.simpleCodec(
@@ -781,10 +787,18 @@ public final class SpoutBlockTypes {
     ), BreathingAmphibiousStalkedPlantTopBlock.class);
     public static final SpoutBlockType CATTAIL_STALK = registerSpout("cattail_stalk", BlockCodecs.simpleCodec(
         BlockCodecs.breathingAmphibiousStalkedPlantStalkTopApp(),
+        BlockCodecs.dataDrivenShapeApp(),
+        BlockCodecs.breathingAmphibiousStalkedPlantStalkCanBottomBeAirApp(),
+        BlockCodecs.breathingAmphibiousStalkedPlantStalkCanBottomBeWaterApp(),
+        BlockCodecs.breathingAmphibiousStalkedPlantStalkCanMiddleBeAirApp(),
+        BlockCodecs.breathingAmphibiousStalkedPlantStalkCanMiddleBeWaterApp(),
+        BlockCodecs.breathingAmphibiousStalkedPlantStalkMinHeightApp(),
+        BlockCodecs.breathingAmphibiousStalkedPlantStalkMaxHeightApp(),
         CattailStalkBlock::new
     ), CattailStalkBlock.class);
     public static final SpoutBlockType CATTAIL_TOP = registerSpout("cattail_top", BlockCodecs.simpleCodec(
         BlockCodecs.breathingAmphibiousStalkedPlantTopStalkApp(),
+        BlockCodecs.dataDrivenShapeApp(),
         CattailTopBlock::new
     ), CattailTopBlock.class);
     public static final SpoutBlockType LONG_HANGING_PLANT = registerSpout("long_hanging_plant", BlockCodecs.simpleCodec(
