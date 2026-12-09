@@ -16,7 +16,7 @@
      );
      public static final List<RegistryDataLoader.RegistryData<?>> DIMENSION_REGISTRIES = List.of(
          new RegistryDataLoader.RegistryData<>(Registries.LEVEL_STEM, LevelStem.CODEC)
-@@ -242,12 +_,30 @@
+@@ -243,12 +_,30 @@
                      RegistryOps.RegistryInfoLookup contextAndNewRegistries = createContext(contextRegistries, loadTasks);
                      int taskCount = loadTasks.size();
                      CompletableFuture<?>[] loadCompletions = new CompletableFuture[taskCount];

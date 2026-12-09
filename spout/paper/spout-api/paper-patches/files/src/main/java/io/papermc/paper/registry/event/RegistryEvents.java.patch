@@ -1,8 +1,8 @@
 --- a/src/main/java/io/papermc/paper/registry/event/RegistryEvents.java
 +++ b/src/main/java/io/papermc/paper/registry/event/RegistryEvents.java
-@@ -69,6 +_,14 @@
-     public static final RegistryEventProvider<SulfurCube.Archetype, SulfurCubeArchetypeRegistryEntry.Builder> SULFUR_CUBE_ARCHETYPE = create(RegistryKey.SULFUR_CUBE_ARCHETYPE);
-     public static final RegistryEventProvider<Dialog, DialogRegistryEntry.Builder> DIALOG = create(RegistryKey.DIALOG);
+@@ -75,6 +_,14 @@
+     public static final RegistryEventProvider<WorldClock, WorldClockRegistryEntry.Builder> WORLD_CLOCK = create(RegistryKey.WORLD_CLOCK);
+     public static final RegistryEventProvider<Timeline, TimelineRegistryEntry.Builder> TIMELINE = create(RegistryKey.TIMELINE);
      // End generate - RegistryEvents
 +    // Spout start - More data-driven - Paper registry API - Types - API part - Add event providers
 +    public static final RegistryEventProvider<?, spout.api.gamecontent.datadriven.blocktype.registry.BlockTypeTypeRegistryEntry.Builder> BLOCK_TYPE_TYPE = RegistryEventProviderImpl.create(RegistryKey.BLOCK_TYPE_TYPE);

@@ -89,7 +89,7 @@
                  capability("com.destroystokyo.paper:paper-api:${project.version}")
                  capability("org.spigotmc:spigot-api:${project.version}")
                  capability("org.bukkit:bukkit:${project.version}")
-@@ -194,11 +_,18 @@
+@@ -189,11 +_,18 @@
      @get:Inject
      abstract val fileSystemOperations: FileSystemOperations
  }
@@ -109,7 +109,7 @@
      options.use()
      options.isDocFilesSubDirs = true
      options.links(
-@@ -220,16 +_,20 @@
+@@ -215,16 +_,20 @@
      doFirst {
          options.addStringOption(
              "sourcepath",
@@ -133,7 +133,7 @@
                  include("**/doc-files/**")
              }
              into("build/docs/javadoc")
-@@ -259,3 +_,16 @@
+@@ -254,3 +_,16 @@
  tasks.check {
      dependsOn(scanJarForBadCalls)
  }
