@@ -86,6 +86,19 @@
      public static Item byId(final int id) {
          return BuiltInRegistries.ITEM.byId(id);
      }
+@@ -170,6 +_,12 @@
+         return this.builtInRegistryHolder.components();
+     }
+ 
++    // Spout start - Client view / Packet mapping / Item stacks / Send component patch based on vanilla prototype
++    public @Nullable DataComponentMap spout$vanillaComponents() {
++        return this.builtInRegistryHolder.spout$vanillaComponents();
++    }
++    // Spout end - Client view / Packet mapping / Item stacks / Send component patch based on vanilla prototype
++
+     public int getDefaultMaxStackSize() {
+         return this.components().getOrDefault(DataComponents.MAX_STACK_SIZE, 1);
+     }
 @@ -389,15 +_,20 @@
          return false;
      }
@@ -111,3 +124,21 @@
          private DependantName<Item, String> descriptionId = ITEM_DESCRIPTION_ID;
          private final DependantName<Item, Identifier> model = ResourceKey::identifier;
  
+@@ -704,6 +_,17 @@
+             this.componentInitializer = this.componentInitializer.add(type, value);
+             return this;
+         }
++
++        // Spout start - Client view / Packet mapping / Item stacks / Send component patch based on vanilla prototype
++        public <T> Item.Properties spout$nonVanillaComponent(final DataComponentType<T> type, final T value) {
++            this.componentInitializer = this.componentInitializer.andThen((components, _, _) -> {
++                components.spout$startEditingNonVanilla();
++                components.set(type, value);
++                components.spout$stopEditingNonVanilla();
++            });
++            return this;
++        }
++        // Spout end - Client view / Packet mapping / Item stacks / Send component patch based on vanilla prototype
+ 
+         public <T> Item.Properties delayedComponent(final DataComponentType<T> type, final DataComponentInitializers.SingleComponentInitializer<T> initializer) {
+             this.componentInitializer = this.componentInitializer.andThen(initializer.asInitializer(type));

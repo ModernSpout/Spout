@@ -1,0 +1,73 @@
+--- a/net/minecraft/core/component/DataComponentMap.java
++++ b/net/minecraft/core/component/DataComponentMap.java
+@@ -124,6 +_,10 @@
+ 
+     class Builder {
+         private final Reference2ObjectMap<DataComponentType<?>, Object> map = new Reference2ObjectArrayMap<>();
++        // Spout start - Client view / Packet mapping / Item stacks / Send component patch based on vanilla prototype
++        private boolean spout$editingNonVanillaOnly = false;
++        private @Nullable Reference2ObjectMap<DataComponentType<?>, Object> spout$vanillaMap = null;
++        // Spout end - Client view / Packet mapping / Item stacks / Send component patch based on vanilla prototype
+         private Consumer<DataComponentMap> validator = components -> {};
+ 
+         private Builder() {
+@@ -137,14 +_,29 @@
+         <T> void setUnchecked(final DataComponentType<T> type, final @Nullable Object value) {
+             if (value != null) {
+                 this.map.put(type, value);
++                // Spout start - Client view / Packet mapping / Item stacks / Send component patch based on vanilla prototype
++                if (this.spout$vanillaMap != null && !this.spout$editingNonVanillaOnly) {
++                    this.spout$vanillaMap.put(type, value);
++                }
++                // Spout end - Client view / Packet mapping / Item stacks / Send component patch based on vanilla prototype
+             } else {
+                 this.map.remove(type);
++                // Spout start - Client view / Packet mapping / Item stacks / Send component patch based on vanilla prototype
++                if (this.spout$vanillaMap != null && !this.spout$editingNonVanillaOnly) {
++                    this.spout$vanillaMap.remove(type);
++                }
++                // Spout end - Client view / Packet mapping / Item stacks / Send component patch based on vanilla prototype
+             }
+         }
+ 
+         public DataComponentMap.Builder addAll(final DataComponentMap map) {
+             for (TypedDataComponent<?> entry : map) {
+                 this.map.put(entry.type(), entry.value());
++                // Spout start - Client view / Packet mapping / Item stacks / Send component patch based on vanilla prototype
++                if (this.spout$vanillaMap != null && !this.spout$editingNonVanillaOnly) {
++                    this.spout$vanillaMap.put(entry.type(), entry.value());
++                }
++                // Spout end - Client view / Packet mapping / Item stacks / Send component patch based on vanilla prototype
+             }
+ 
+             return this;
+@@ -160,6 +_,29 @@
+             this.validator.accept(result);
+             return result;
+         }
++
++        // Spout start - Client view / Packet mapping / Item stacks / Send component patch based on vanilla prototype
++        public void spout$startEditingNonVanilla() {
++            this.spout$editingNonVanillaOnly = true;
++            // Store the vanilla map separately
++            if (this.spout$vanillaMap == null) {
++                this.spout$vanillaMap = new Reference2ObjectArrayMap<>(this.map);
++            }
++        }
++
++        public void spout$stopEditingNonVanilla() {
++            this.spout$editingNonVanillaOnly = false;
++        }
++
++        public @Nullable DataComponentMap spout$buildVanillaIfNecessary() {
++            if (this.spout$vanillaMap == null) {
++                return null;
++            }
++            DataComponentMap result = buildFromMapTrusted(this.spout$vanillaMap);
++            this.validator.accept(result);
++            return result;
++        }
++        // Spout end - Client view / Packet mapping / Item stacks / Send component patch based on vanilla prototype
+ 
+         private static DataComponentMap buildFromMapTrusted(final Map<DataComponentType<?>, Object> map) {
+             if (map.isEmpty()) {

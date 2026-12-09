@@ -21,7 +21,7 @@
                  int count = input.readVarInt();
                  if (count <= 0) {
                      return ItemStack.EMPTY;
-@@ -182,16 +_,75 @@
+@@ -182,21 +_,80 @@
  
                  Holder<Item> item = Item.STREAM_CODEC.decode(input);
                  DataComponentPatch patch = patchCodec.decode(input);
@@ -99,3 +99,22 @@
                      // Paper start - adventure; conditionally render translatable components
                      boolean prev = net.minecraft.network.chat.ComponentSerialization.DONT_RENDER_TRANSLATABLES.get();
                      try (final io.papermc.paper.util.SafeAutoClosable ignored = io.papermc.paper.util.sanitizer.ItemObfuscationSession.withContext(c -> c.itemStack(itemStack))) { // pass the itemstack as context to the obfuscation session
+                         net.minecraft.network.chat.ComponentSerialization.DONT_RENDER_TRANSLATABLES.set(true);
+-                    patchCodec.encode(output, itemStack.components.asPatch());
++                    patchCodec.encode(output, itemStack.components.spout$asVanillaPatch(itemStack.getItem())); // Spout - Client view / Packet mapping / Item stacks / Send component patch based on vanilla prototype
+                     } finally {
+                         net.minecraft.network.chat.ComponentSerialization.DONT_RENDER_TRANSLATABLES.set(prev);
+                     }
+@@ -242,6 +_,12 @@
+     public DataComponentPatch getComponentsPatch() {
+         return !this.isEmpty() ? this.components.asPatch() : DataComponentPatch.EMPTY;
+     }
++
++    // Spout start - Client view / Packet mapping / Item stacks / Send component patch based on vanilla prototype
++    public DataComponentPatch spout$getVanillaComponentsPatch() {
++        return !this.isEmpty() ? this.components.spout$asVanillaPatch(this.getItem()) : DataComponentPatch.EMPTY;
++    }
++    // Spout end - Client view / Packet mapping / Item stacks / Send component patch based on vanilla prototype
+ 
+     public DataComponentMap immutableComponents() {
+         return !this.isEmpty() ? this.components.toImmutableMap() : DataComponentMap.EMPTY;

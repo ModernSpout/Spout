@@ -1,0 +1,40 @@
+--- a/net/minecraft/core/component/PatchedDataComponentMap.java
++++ b/net/minecraft/core/component/PatchedDataComponentMap.java
+@@ -208,6 +_,37 @@
+         return new DataComponentPatch(this.patch);
+     }
+ 
++    // Spout start - Client view / Packet mapping / Item stacks / Send component patch based on vanilla prototype
++    public DataComponentPatch spout$asVanillaPatch(net.minecraft.world.item.Item item) {
++        DataComponentMap vanillaComponents = item.spout$vanillaComponents();
++        if (vanillaComponents == null) {
++            return this.asPatch();
++        }
++        DataComponentPatch.Builder builder = DataComponentPatch.builder();
++        java.util.HashSet<net.minecraft.core.component.DataComponentType<?>> types = new java.util.HashSet<>(vanillaComponents.keySet());
++        types.addAll(this.patch.keySet());
++        types.addAll(this.prototype.keySet());
++        for (DataComponentType<?> type : types) {
++            Object vanillaValue = vanillaComponents.get(type);
++            Object patchedValue = this.patch.get(type);
++            if (patchedValue == null) {
++                patchedValue = this.prototype.get(type);
++            }
++
++            if (Objects.equals(vanillaValue, patchedValue)) {
++                continue;
++            }
++
++            if (Removed.isRemoved(patchedValue)) {
++                builder.remove(type);
++            } else {
++                builder.set((DataComponentType) type, patchedValue);
++            }
++        }
++        return builder.build();
++    }
++    // Spout end - Client view / Packet mapping / Item stacks / Send component patch based on vanilla prototype
++
+     public PatchedDataComponentMap copy() {
+         this.copyOnWrite = true;
+         return new PatchedDataComponentMap(this.prototype, this.patch, true);

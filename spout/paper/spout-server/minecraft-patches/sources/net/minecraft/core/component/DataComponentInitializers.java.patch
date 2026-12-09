@@ -1,0 +1,28 @@
+--- a/net/minecraft/core/component/DataComponentInitializers.java
++++ b/net/minecraft/core/component/DataComponentInitializers.java
+@@ -70,7 +_,7 @@
+         elementBuilders.builders.forEach((elementKey, elementBuilder) -> {
+             Holder.Reference<T> element = registry.getOrThrow((ResourceKey<T>)elementKey);
+             DataComponentMap components = elementBuilder.build();
+-            entries.add(new DataComponentInitializers.BakedEntry<>(element, components));
++            entries.add(new DataComponentInitializers.BakedEntry<>(element, components, elementBuilder.spout$buildVanillaIfNecessary())); // Spout - Client view / Packet mapping / Item stacks / Send component patch based on vanilla prototype
+             elementsWithComponents.add(element);
+         });
+         registry.listElements()
+@@ -98,9 +_,14 @@
+         };
+     }
+ 
+-    private record BakedEntry<T>(Holder.Reference<T> element, DataComponentMap components) {
++    // Spout start - Client view / Packet mapping / Item stacks / Send component patch based on vanilla prototype
++    private record BakedEntry<T>(Holder.Reference<T> element, DataComponentMap components, @org.jspecify.annotations.Nullable DataComponentMap spout$vanillaComponents) {
++        public BakedEntry(Holder.Reference<T> element, DataComponentMap components) {
++            this(element, components, null);
++        }
++        // Spout end - Client view / Packet mapping / Item stacks / Send component patch based on vanilla prototype
+         public void apply() {
+-            this.element.bindComponents(this.components);
++            this.element.bindComponents(this.components, spout$vanillaComponents); // Spout - Client view / Packet mapping / Item stacks / Send component patch based on vanilla prototype
+         }
+     }
+ 

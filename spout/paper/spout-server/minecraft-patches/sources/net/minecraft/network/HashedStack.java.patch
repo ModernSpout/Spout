@@ -34,3 +34,12 @@
          .map(
              actualItem -> DataFixUtils.orElse((Optional<? extends HashedStack>)actualItem, EMPTY),
              hashedStack -> hashedStack instanceof HashedStack.ActualItem actualItem ? Optional.of(actualItem) : Optional.empty()
+@@ -50,7 +_,7 @@
+         public boolean matches(final ItemStack itemStack, final HashedPatchMap.HashGenerator hasher) {
+             return this.count == itemStack.getCount()
+                 && this.item.equals(itemStack.typeHolder())
+-                && this.components.matches(itemStack.getComponentsPatch(), hasher);
++                && (this.components.matches(itemStack.getComponentsPatch(), hasher) || this.components.matches(itemStack.spout$getVanillaComponentsPatch(), hasher)); // Spout - Client view / Packet mapping / Item stacks / Send component patch based on vanilla prototype
+         }
+     }
+ }

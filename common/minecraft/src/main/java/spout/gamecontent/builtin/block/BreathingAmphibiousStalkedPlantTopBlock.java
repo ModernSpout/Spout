@@ -26,7 +26,11 @@ public class BreathingAmphibiousStalkedPlantTopBlock extends BreathingAmphibious
     public final ResourceKey<Block> stalk;
     private @Nullable BreathingAmphibiousStalkedPlantStalkBlock cachedStalk;
 
-    public BreathingAmphibiousStalkedPlantTopBlock(final ResourceKey<Block> stalk, final BlockStateFunction<AABB> shape, final Properties properties) {
+    public BreathingAmphibiousStalkedPlantTopBlock(
+        final ResourceKey<Block> stalk,
+        final BlockStateFunction<AABB> shape,
+        final Properties properties
+    ) {
         super(shape, properties);
         this.stalk = stalk;
     }
