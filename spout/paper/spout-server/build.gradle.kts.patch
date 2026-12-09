@@ -85,7 +85,7 @@
  dependencies {
 -    implementation(project(":paper-api"))
 +    implementation(project(":spout-api")) // Spout - Project setup - Set up Gradle project
-     implementation(platform("ca.spottedleaf.leafpile:bom:1.3.2"))
+     implementation(platform("ca.spottedleaf.leafpile:bom:1.3.3"))
      implementation("ca.spottedleaf.leafpile:common")
      implementation("ca.spottedleaf.leafpile:concurrentutil")
 @@ -167,26 +_,37 @@

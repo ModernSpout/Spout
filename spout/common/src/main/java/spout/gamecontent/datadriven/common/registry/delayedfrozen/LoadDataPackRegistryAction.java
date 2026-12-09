@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.Executor;
 import com.mojang.serialization.Codec;
+import io.papermc.paper.plugin.lifecycle.event.registrar.ReloadableRegistrarEvent;
 import net.minecraft.core.Registry;
 import net.minecraft.resources.RegistryDataLoader;
 import net.minecraft.resources.RegistryValidator;
@@ -19,7 +20,7 @@ public interface LoadDataPackRegistryAction<T> extends BeforeDelayedRegistryFree
     @Override
     default CompletableFuture<?> runBeforeDelayedRegistryFreezing(CloseableResourceManager resources, Executor mainThreadExecutor) {
         RegistryDataLoader.RegistryData<T> registryData = new RegistryDataLoader.RegistryData<>(this.getRegistryKey(), this.getCodec(), RegistryValidator.none());
-        return RegistryDataLoader.load(resources, java.util.Collections.emptyList(), List.of(registryData), mainThreadExecutor);
+        return RegistryDataLoader.load(resources, java.util.Collections.emptyList(), List.of(registryData), mainThreadExecutor, ReloadableRegistrarEvent.Cause.INITIAL);
     }
 
 }
