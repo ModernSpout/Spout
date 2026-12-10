@@ -17,7 +17,6 @@ import net.minecraft.world.level.chunk.PalettedContainer;
 import net.minecraft.world.level.chunk.SingleValuePalette;
 import spout.clientview.model.ClientView;
 import spout.clientview.model.awarenesslevel.AwarenessLevel;
-import spout.clientview.model.awarenesslevel.AwarenessLevels;
 import spout.clientview.packetmapping.blockstate.apply.BlockStateInPacketMapper;
 import spout.clientview.packetmapping.blockstate.apply.BlockStateMappingStep;
 import spout.clientview.packetmapping.blockstate.apply.BlockStateMappingsApplicationContext;
@@ -166,7 +165,6 @@ public final class BlockStateInChunkPacketMapper {
                             return true;
                         }
                     }
-                    reader.stopReadingBitStorage();
                 }
             }
         }
