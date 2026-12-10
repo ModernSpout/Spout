@@ -1,11 +1,24 @@
 package spout.clientview.packetmapping.blockstate.apply.chunk;
 
+import it.unimi.dsi.fastutil.ints.IntArrayList;
+import it.unimi.dsi.fastutil.ints.IntList;
+
 public class PaletteIndexedSectionContents implements SectionContents {
 
     /**
      * The palette of this section contents.
      */
     public final DoubleMappedBlockStateIdPalette palette;
+
+    /**
+     * A mapping of each original palette index to the index in {@link #palette}.
+     *
+     * <p>
+     * This is necessary because the original palette may contain duplicates,
+     * and we de-duplicate it.
+     * </p>
+     */
+    public IntList paletteIndexByOriginalPaletteIndex = new IntArrayList(32);
 
     /**
      * A mapping (as an array of length 4096) of each block index to an index in the {@link #palette}.
@@ -43,10 +56,16 @@ public class PaletteIndexedSectionContents implements SectionContents {
         // Read the palette
         int paletteSize = reader.readVarInt();
         for (int i = 0; i < paletteSize; i++) {
-            this.palette.add(reader.readVarInt());
+            this.paletteIndexByOriginalPaletteIndex.add(this.palette.add(reader.readVarInt()));
         }
-        // Read the palette indices
+        // Read the original palette indices
         this.readFromDataArrayOfLongsIntoPaletteIndices(reader, bitsPerEntry);
+        // Transform the original palette indices to new palette indices, if necessary
+        if (this.paletteIndexByOriginalPaletteIndex.size() != this.palette.size()) {
+            for (int blockIndex = 0; blockIndex < 4096; blockIndex++) {
+                this.blockIndexToPaletteIndex[blockIndex] = this.paletteIndexByOriginalPaletteIndex.getInt(this.blockIndexToPaletteIndex[blockIndex]);
+            }
+        }
     }
 
     /**
@@ -73,6 +92,7 @@ public class PaletteIndexedSectionContents implements SectionContents {
     @Override
     public void clear() {
         this.palette.clear();
+        this.paletteIndexByOriginalPaletteIndex.clear();
     }
 
 }
