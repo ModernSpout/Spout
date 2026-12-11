@@ -8,4 +8,4 @@
 +    public final BlockSetType type; // Spout - Common class tweakers - Make accessible
  
      protected BasePressurePlateBlock(final BlockBehaviour.Properties properties, final BlockSetType type) {
-         super(properties.sound(type.soundType()));
+         super(properties.sound(type.blockSoundSet()));

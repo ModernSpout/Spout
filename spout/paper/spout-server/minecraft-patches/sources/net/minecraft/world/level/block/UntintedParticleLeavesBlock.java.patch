@@ -1,6 +1,6 @@
 --- a/net/minecraft/world/level/block/UntintedParticleLeavesBlock.java
 +++ b/net/minecraft/world/level/block/UntintedParticleLeavesBlock.java
-@@ -9,7 +_,7 @@
+@@ -10,7 +_,7 @@
  import net.minecraft.world.level.block.state.BlockBehaviour;
  
  public class UntintedParticleLeavesBlock extends FallingParticlesLeavesBlock {

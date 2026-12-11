@@ -1,13 +1,11 @@
 classTweaker v1 official
 
-accessible class net/minecraft/core/registries/BuiltInRegistries$RegistryBootstrap
 accessible field net/minecraft/client/multiplayer/MultiPlayerGameMode localPlayerMode Lnet/minecraft/world/level/GameType;
+accessible field net/minecraft/core/registries/BuiltInRegistries BUILDER Lnet/minecraft/core/registries/BuiltinRegistryBuilder;
 accessible field net/minecraft/world/item/Item$Properties componentInitializer Lnet/minecraft/core/component/DataComponentInitializers$Initializer;
 accessible field net/minecraft/world/item/Item$Properties id Lnet/minecraft/resources/ResourceKey;
 accessible field net/minecraft/world/item/Item$Properties requiredFeatures Lnet/minecraft/world/flag/FeatureFlagSet;
 accessible field net/minecraft/world/flag/FeatureFlagRegistry names Ljava/util/Map;
-accessible field net/minecraft/world/level/block/AmethystClusterBlock height F
-accessible field net/minecraft/world/level/block/AmethystClusterBlock width F
 accessible field net/minecraft/world/level/block/AttachedStemBlock fruit Lnet/minecraft/resources/ResourceKey;
 accessible field net/minecraft/world/level/block/AttachedStemBlock stem Lnet/minecraft/resources/ResourceKey;
 accessible field net/minecraft/world/level/block/AttachedStemBlock seed Lnet/minecraft/resources/ResourceKey;
@@ -29,11 +27,13 @@ accessible field net/minecraft/world/level/block/CoralFanBlock deadBlock Lnet/mi
 accessible field net/minecraft/world/level/block/CoralPlantBlock deadBlock Lnet/minecraft/world/level/block/Block;
 accessible field net/minecraft/world/level/block/CoralWallFanBlock deadBlock Lnet/minecraft/world/level/block/Block;
 accessible field net/minecraft/world/level/block/DropExperienceBlock xpRange Lnet/minecraft/util/valueproviders/IntProvider;
+accessible field net/minecraft/world/level/block/DropExperienceEntityBlock xpRange Lnet/minecraft/util/valueproviders/IntProvider;
 accessible field net/minecraft/world/level/block/EyeblossomBlock type Lnet/minecraft/world/level/block/EyeblossomBlock$Type;
 accessible field net/minecraft/world/level/block/EyeblossomBlock$Type open Z
 accessible field net/minecraft/world/level/block/FenceGateBlock type Lnet/minecraft/world/level/block/state/properties/WoodType;
 accessible field net/minecraft/world/level/block/LayeredCauldronBlock precipitationType Lnet/minecraft/world/level/biome/Biome$Precipitation;
 accessible field net/minecraft/world/level/block/AbstractCauldronBlock interactions Lnet/minecraft/core/cauldron/CauldronInteraction$Dispatcher;
+accessible field net/minecraft/world/level/block/LeavesBlock ambientLeavesBlockSoundPlayer Ljava/util/Optional;
 accessible field net/minecraft/world/level/block/LiquidBlock fluid Lnet/minecraft/world/level/material/FlowingFluid;
 accessible field net/minecraft/world/level/block/MushroomBlock feature Lnet/minecraft/resources/ResourceKey;
 accessible field net/minecraft/world/level/block/NetherFungusBlock feature Lnet/minecraft/resources/ResourceKey;
@@ -59,10 +59,10 @@ accessible field net/minecraft/world/level/block/SpeleothemBlock blockToGrowOn L
 accessible field net/minecraft/world/level/block/TorchBlock flameParticle Lnet/minecraft/core/particles/SimpleParticleType;
 accessible field net/minecraft/world/level/block/TrapDoorBlock type Lnet/minecraft/world/level/block/state/properties/BlockSetType;
 accessible field net/minecraft/world/level/block/UntintedParticleLeavesBlock leafParticle Lnet/minecraft/core/particles/ParticleOptions;
-accessible field net/minecraft/world/level/block/LeavesBlock ambientLeavesBlockSoundPlayer Lnet/minecraft/world/level/block/sounds/AmbientLeavesBlockSoundPlayer;
 accessible field net/minecraft/world/level/block/TripWireBlock hook Lnet/minecraft/world/level/block/Block;
 accessible field net/minecraft/world/level/block/FarmlandBlock baseBlock Lnet/minecraft/world/level/block/Block;
 accessible field net/minecraft/world/level/block/FlowerBedBlock shapeHeight I
+accessible field net/minecraft/world/level/block/state/BlockBehaviour$Properties blockSoundSet Ljava/util/Optional;
 accessible field net/minecraft/world/level/block/state/BlockBehaviour$Properties bounceRestitution F
 accessible field net/minecraft/world/level/block/state/BlockBehaviour$Properties canOcclude Z
 accessible field net/minecraft/world/level/block/state/BlockBehaviour$Properties destroyTime F
@@ -92,12 +92,9 @@ accessible field net/minecraft/world/level/block/state/BlockBehaviour$Properties
 accessible field net/minecraft/world/level/block/state/BlockBehaviour$Properties replaceable Z
 accessible field net/minecraft/world/level/block/state/BlockBehaviour$Properties requiredFeatures Lnet/minecraft/world/flag/FeatureFlagSet;
 accessible field net/minecraft/world/level/block/state/BlockBehaviour$Properties requiresCorrectToolForDrops Z
-accessible field net/minecraft/world/level/block/state/BlockBehaviour$Properties soundType Lnet/minecraft/world/level/block/SoundType;
 accessible field net/minecraft/world/level/block/state/BlockBehaviour$Properties spawnTerrainParticles Z
 accessible field net/minecraft/world/level/block/state/BlockBehaviour$Properties speedFactor F
 accessible field net/minecraft/world/level/block/state/properties/IntegerProperty max I
-accessible method net/minecraft/core/registries/BuiltInRegistries internalRegister (Lnet/minecraft/resources/ResourceKey;Lnet/minecraft/core/WritableRegistry;Lnet/minecraft/core/registries/BuiltInRegistries$RegistryBootstrap;)Lnet/minecraft/core/WritableRegistry;
-accessible method net/minecraft/core/registries/BuiltInRegistries registerSimple (Lnet/minecraft/resources/ResourceKey;Lnet/minecraft/core/registries/BuiltInRegistries$RegistryBootstrap;)Lnet/minecraft/core/Registry;
 accessible method net/minecraft/world/item/Item getPlayerPOVHitResult (Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/level/ClipContext$Fluid;)Lnet/minecraft/world/phys/BlockHitResult;
 accessible method net/minecraft/world/level/block/AttachedStemBlock <init> (Lnet/minecraft/resources/ResourceKey;Lnet/minecraft/resources/ResourceKey;Lnet/minecraft/resources/ResourceKey;Lnet/minecraft/tags/TagKey;Lnet/minecraft/world/level/block/state/BlockBehaviour$Properties;)V
 accessible method net/minecraft/world/level/block/AzaleaBlock <init> (Lnet/minecraft/world/level/block/state/BlockBehaviour$Properties;)V

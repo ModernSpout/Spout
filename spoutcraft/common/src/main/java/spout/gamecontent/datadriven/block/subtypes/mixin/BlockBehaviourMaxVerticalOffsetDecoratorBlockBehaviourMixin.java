@@ -3,13 +3,13 @@ package spout.gamecontent.datadriven.block.subtypes.mixin;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.gen.Invoker;
-import spout.gamecontent.datadriven.block.subtypes.BlockBehaviourMaxVerticalOffsetAccessor;
+import spout.gamecontent.datadriven.block.subtypes.BlockBehaviourMaxVerticalOffsetDecorator;
 
 /**
- * Mixin applying {@link BlockBehaviourMaxVerticalOffsetAccessor}.
+ * Mixin applying {@link BlockBehaviourMaxVerticalOffsetDecorator}.
  */
 @Mixin(BlockBehaviour.class)
-public abstract class BlockBehaviourMaxVerticalOffsetAccessorBlockBehaviourMixin implements BlockBehaviourMaxVerticalOffsetAccessor {
+public abstract class BlockBehaviourMaxVerticalOffsetDecoratorBlockBehaviourMixin implements BlockBehaviourMaxVerticalOffsetDecorator {
 
     @Invoker("getMaxVerticalOffset")
     public abstract float invokeGetMaxVerticalOffset();

@@ -31,6 +31,6 @@ public final class BuiltInBlockStateMappingMacroTypeRegistry {
     /**
      * A registry for block state mapping macro types.
      */
-    public static final Registry<BlockStateMappingMacroType> BLOCK_STATE_MAPPING_MACRO_TYPE = BuiltInRegistries.registerSimple(BuiltInBlockStateMappingMacroTypeRegistryKey.BLOCK_STATE_MAPPING_MACRO_TYPE, BlockStateMappingMacroTypes::bootstrap);
+    public static final Registry<BlockStateMappingMacroType> BLOCK_STATE_MAPPING_MACRO_TYPE = BuiltInRegistries.BUILDER.registerSimple(BuiltInBlockStateMappingMacroTypeRegistryKey.BLOCK_STATE_MAPPING_MACRO_TYPE, BlockStateMappingMacroTypes::bootstrap);
 
 }

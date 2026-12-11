@@ -8,13 +8,7 @@
  
  public class EntityDataSerializers {
      private static final CrudeIncrementalIntIdentityHashBiMap<EntityDataSerializer<?>> SERIALIZERS = CrudeIncrementalIntIdentityHashBiMap.create(16);
-@@ -88,12 +_,12 @@
-             return value.copy();
-         }
-     };
--    public static final EntityDataSerializer<BlockState> BLOCK_STATE = EntityDataSerializer.forValueType(ByteBufCodecs.idMapper(Block.BLOCK_STATE_REGISTRY));
-+    public static final EntityDataSerializer<BlockState> BLOCK_STATE = EntityDataSerializer.forValueType(ByteBufCodecs.idMapper(MappedBlockStateRegistry.get())); // Spout - Block mapping - Implementation part - Apply to entity block states
-     private static final StreamCodec<ByteBuf, Optional<BlockState>> OPTIONAL_BLOCK_STATE_CODEC = new StreamCodec<ByteBuf, Optional<BlockState>>() {
+@@ -93,7 +_,7 @@
          @Override
          public void encode(final ByteBuf output, final Optional<BlockState> value) {
              if (value.isPresent()) {

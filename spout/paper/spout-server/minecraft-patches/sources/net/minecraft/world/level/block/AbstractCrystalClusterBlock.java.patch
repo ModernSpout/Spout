@@ -1,0 +1,38 @@
+--- a/net/minecraft/world/level/block/AbstractCrystalClusterBlock.java
++++ b/net/minecraft/world/level/block/AbstractCrystalClusterBlock.java
+@@ -22,15 +_,34 @@
+ import net.minecraft.world.phys.shapes.VoxelShape;
+ import org.jspecify.annotations.Nullable;
+ 
+-public abstract class AbstractCrystalClusterBlock extends Block implements SimpleWaterloggedBlock {
++public abstract class AbstractCrystalClusterBlock extends Block implements SimpleWaterloggedBlock, spout.gamecontent.datadriven.block.AbstractCrystalClusterBlockSizeDecorator { // Spout - Game content / Data-driven / Blocks - Expose crystal cluster block properties
+     public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
+     public static final EnumProperty<Direction> FACING = BlockStateProperties.FACING;
+     private final Map<Direction, VoxelShape> shapes;
+ 
++    // Spout start - Game content / Data-driven / Blocks - Expose crystal cluster block properties
++    public final float spout$height;
++    public final float spout$width;
++
++    @Override
++    public float spout$getHeight() {
++        return this.spout$height;
++    }
++
++    @Override
++    public float spout$getWidth() {
++        return this.spout$width;
++    }
++    // Spout end - Game content / Data-driven / Blocks - Expose crystal cluster block properties
++
+     public AbstractCrystalClusterBlock(final float height, final float width, final BlockBehaviour.Properties props) {
+         super(props);
+         this.registerDefaultState(this.defaultBlockState().setValue(WATERLOGGED, false).setValue(FACING, Direction.UP));
+         this.shapes = Shapes.rotateAll(Block.boxZ(width, 16.0F - height, 16.0));
++        // Spout start - Game content / Data-driven / Blocks - Store crystal cluster block properties
++        this.spout$height = height;
++        this.spout$width = width;
++        // Spout end - Game content / Data-driven / Blocks - Store crystal cluster block properties
+     }
+ 
+     @Override

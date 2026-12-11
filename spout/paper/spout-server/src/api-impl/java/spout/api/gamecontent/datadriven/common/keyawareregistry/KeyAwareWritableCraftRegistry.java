@@ -18,7 +18,7 @@ import java.util.function.Consumer;
  */
 public class KeyAwareWritableCraftRegistry<M, T extends Keyed, B extends SettableKeyAwareRegistryEntryNMS & PaperRegistryBuilder<M, T>> extends WritableCraftRegistry<M, T, B> {
 
-    public KeyAwareWritableCraftRegistry(final MappedRegistry<M> registry, final RegistryEntryMeta.Buildable<M, T, B> meta) {
+    public KeyAwareWritableCraftRegistry(final MappedRegistry<M> registry, final RegistryEntryMeta.Buildable<M, T, ?, B> meta) {
         super(registry, meta);
     }
 
@@ -45,14 +45,14 @@ public class KeyAwareWritableCraftRegistry<M, T extends Keyed, B extends Settabl
                     @Override
                     public B empty() {
                         B builder = factory.empty();
-                        builder.setKeyNMS(PaperAdventure.asVanilla(key));
+                        builder.setKeyNMS(PaperAdventure.asVanilla(key.key()));
                         return builder;
                     }
 
                     @Override
                     public B copyFrom(final TypedKey<T> key) {
                         B builder = factory.empty();
-                        builder.setKeyNMS(PaperAdventure.asVanilla(key));
+                        builder.setKeyNMS(PaperAdventure.asVanilla(key.key()));
                         return builder;
                     }
 

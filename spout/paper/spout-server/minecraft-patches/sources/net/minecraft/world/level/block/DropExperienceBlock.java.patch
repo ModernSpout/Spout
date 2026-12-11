@@ -1,7 +1,7 @@
 --- a/net/minecraft/world/level/block/DropExperienceBlock.java
 +++ b/net/minecraft/world/level/block/DropExperienceBlock.java
-@@ -8,7 +_,7 @@
- import net.minecraft.world.level.block.state.BlockState;
+@@ -10,7 +_,7 @@
+ import org.jspecify.annotations.Nullable;
  
  public class DropExperienceBlock extends Block {
 -    private final IntProvider xpRange;

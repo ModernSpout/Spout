@@ -355,6 +355,8 @@ public final class VisualDuplicates {
         unionFind.mergeAllStatesWithOtherValuesOfProperties(Blocks.HOPPER, BlockStateProperties.ENABLED);
         // Growing plant head
         getBlocksOfType(GrowingPlantHeadBlock.class).forEach(block -> unionFind.mergeAllStatesWithOtherValuesOfProperties(block, BlockStateProperties.AGE_25));
+        // Icicle
+        unionFind.mergeAllStatesWithOtherValuesOfProperties(Blocks.ICICLE, BlockStateProperties.ATTACHED);
         // Infested
         unionFind.mergeDefaults(Blocks.INFESTED_CHISELED_STONE_BRICKS, Blocks.CHISELED_STONE_BRICKS);
         unionFind.mergeDefaults(Blocks.INFESTED_COBBLESTONE, Blocks.COBBLESTONE);

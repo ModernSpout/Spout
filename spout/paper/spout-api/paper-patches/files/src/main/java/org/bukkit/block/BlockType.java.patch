@@ -1,6 +1,15 @@
 --- a/src/main/java/org/bukkit/block/BlockType.java
 +++ b/src/main/java/org/bukkit/block/BlockType.java
-@@ -2995,4 +_,17 @@
+@@ -138,7 +_,7 @@
+  * Represents a block type.
+  */
+ @NullMarked
+-public interface BlockType extends RegistryElement<BlockType>, Keyed, Translatable, net.kyori.adventure.translation.Translatable, io.papermc.paper.world.flag.FeatureDependant { // Paper - add translatable & feature flag API
++public interface BlockType extends RegistryElement.Modifiable<BlockType, spout.api.gamecontent.datadriven.block.registry.BlockTypeRegistryEntry, spout.api.gamecontent.datadriven.block.registry.BlockTypeRegistryEntry.Builder>, Keyed, Translatable, net.kyori.adventure.translation.Translatable, io.papermc.paper.world.flag.FeatureDependant { // Paper - add translatable & feature flag API // Spout - More data-driven - Paper registry API - Types - API part - Define registry keys
+ 
+     /**
+      * Typed represents a subtype of {@link BlockType}s that have a known block
+@@ -3048,4 +_,17 @@
       * @return the associated instrument
       */
      Instrument getInstrument();

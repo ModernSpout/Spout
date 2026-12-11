@@ -66,7 +66,7 @@ public final class DelayedRegistryFreezing {
                 if (pair.rightBoolean()) {
                     PaperRegistryListenerManager.INSTANCE.runFreezeListeners((ResourceKey) key, BuiltInRegistries.STATIC_ACCESS_CONVERSIONS); // Paper
                 }
-                ((Registry<?>) BuiltInRegistries.WRITABLE_REGISTRY.getValue((ResourceKey) key)).freeze();
+                ((Registry<?>) BuiltInRegistries.BUILDER.registry.getValue((ResourceKey) key)).freeze();
             });
         });
     }

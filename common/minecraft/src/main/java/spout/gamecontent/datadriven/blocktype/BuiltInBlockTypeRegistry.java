@@ -29,6 +29,6 @@ public final class BuiltInBlockTypeRegistry {
     /**
      * A registry for block types.
      */
-    public static final Registry<SpoutBlockType> BLOCK_TYPE = BuiltInRegistries.registerSimple(BuiltInBlockTypeRegistryKey.BLOCK_TYPE, SpoutBlockTypes::bootstrap);
+    public static final Registry<SpoutBlockType> BLOCK_TYPE = BuiltInRegistries.BUILDER.registerSimple(BuiltInBlockTypeRegistryKey.BLOCK_TYPE, SpoutBlockTypes::bootstrap);
 
 }

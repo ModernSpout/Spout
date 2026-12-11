@@ -29,6 +29,6 @@ public final class BuiltInAwarenessLevelRegistry {
     /**
      * A registry for awareness levels.
      */
-    public static final Registry<AwarenessLevel> AWARENESS_LEVEL = BuiltInRegistries.registerSimple(BuiltInAwarenessLevelRegistryKey.AWARENESS_LEVEL, AwarenessLevels::bootstrap);
+    public static final Registry<AwarenessLevel> AWARENESS_LEVEL = BuiltInRegistries.BUILDER.registerSimple(BuiltInAwarenessLevelRegistryKey.AWARENESS_LEVEL, AwarenessLevels::bootstrap);
 
 }

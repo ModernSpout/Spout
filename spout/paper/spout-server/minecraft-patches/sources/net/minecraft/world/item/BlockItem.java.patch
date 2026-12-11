@@ -1,6 +1,6 @@
 --- a/net/minecraft/world/item/BlockItem.java
 +++ b/net/minecraft/world/item/BlockItem.java
-@@ -39,6 +_,15 @@
+@@ -40,6 +_,15 @@
  
      @Override
      public InteractionResult useOn(final UseOnContext context) {
@@ -16,7 +16,7 @@
          InteractionResult placeResult = this.place(new BlockPlaceContext(context));
          if (placeResult.consumesAction()) {
              return placeResult;
-@@ -52,6 +_,11 @@
+@@ -53,6 +_,11 @@
                      : placeResult;
              }
          }
@@ -28,7 +28,7 @@
      }
  
      public InteractionResult place(final BlockPlaceContext placeContext) {
-@@ -253,4 +_,24 @@
+@@ -258,4 +_,24 @@
              stack.set(DataComponents.BLOCK_ENTITY_DATA, TypedEntityData.of(type, output.buildResult()));
          }
      }

@@ -1,7 +1,7 @@
 package spout.clientui.resourcepack.loadingoverlay.mixin;
 
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.screens.LoadingOverlay;
 import net.minecraft.resources.Identifier;
 import org.spongepowered.asm.mixin.Mixin;
@@ -19,7 +19,7 @@ public abstract class ChangePositionsOfSpoutLogoLoadingOverlayMixin {
     private static final double ADJUSTED_GRAPHICS_WIDTH_FACTOR = 0.4; // Original is 0.25
     private static final double ADJUSTED_GRAPHICS_Y_FACTOR = 0.85; // Original is 1
 
-    private static void adjustedGraphicsBlit(GuiGraphicsExtractor graphics, RenderPipeline renderPipeline, Identifier texture, int color, int ordinal) {
+    private static void adjustedGraphicsBlit(GuiGraphicsExtractor graphics, GuiPipeline guiPipeline, Identifier texture, int color, int ordinal) {
 
         // Adjust parameters
         int contentX = (int) ((double) graphics.guiWidth() * 0.5F);
@@ -31,9 +31,9 @@ public abstract class ChangePositionsOfSpoutLogoLoadingOverlayMixin {
 
         // Draw
         if (ordinal == 0) {
-            graphics.blit(renderPipeline, texture, contentX - logoWidthHalf, ((int) ((logoY - logoHeightHalf) * ADJUSTED_GRAPHICS_Y_FACTOR)), -0.0625F, 0.0F, logoWidthHalf, (int) logoHeight, 120, 60, 120, 120, color);
+            graphics.blit(guiPipeline, texture, contentX - logoWidthHalf, ((int) ((logoY - logoHeightHalf) * ADJUSTED_GRAPHICS_Y_FACTOR)), -0.0625F, 0.0F, logoWidthHalf, (int) logoHeight, 120, 60, 120, 120, color);
         } else {
-            graphics.blit(renderPipeline, texture, contentX, ((int) ((logoY - logoHeightHalf) * ADJUSTED_GRAPHICS_Y_FACTOR)), 0.0625F, 60.0F, logoWidthHalf, (int) logoHeight, 120, 60, 120, 120, color);
+            graphics.blit(guiPipeline, texture, contentX, ((int) ((logoY - logoHeightHalf) * ADJUSTED_GRAPHICS_Y_FACTOR)), 0.0625F, 60.0F, logoWidthHalf, (int) logoHeight, 120, 60, 120, 120, color);
         }
 
     }
@@ -42,13 +42,13 @@ public abstract class ChangePositionsOfSpoutLogoLoadingOverlayMixin {
         method = "extractRenderState",
         at = @At(
             value = "INVOKE",
-            target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blit(Lcom/mojang/renderpearl/api/pipeline/RenderPipeline;Lnet/minecraft/resources/Identifier;IIFFIIIIIII)V",
+            target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blit(Lnet/minecraft/client/gui/GuiPipeline;Lnet/minecraft/resources/Identifier;IIFFIIIIIII)V",
             ordinal = 0
         )
     )
     private void redirectBlitFirst(
         GuiGraphicsExtractor graphics,
-        RenderPipeline renderPipeline,
+        GuiPipeline guiPipeline,
         Identifier texture,
         int x, int y,
         float u, float v,
@@ -58,9 +58,9 @@ public abstract class ChangePositionsOfSpoutLogoLoadingOverlayMixin {
         int color
     ) {
         if (texture.equals(SpoutLogo.IDENTIFIER)) {
-            adjustedGraphicsBlit(graphics, renderPipeline, texture, color, 0);
+            adjustedGraphicsBlit(graphics, guiPipeline, texture, color, 0);
         } else {
-            graphics.blit(renderPipeline, texture, x, y, u, v, width, height, srcWidth, srcHeight, textureWidth, textureHeight, color);
+            graphics.blit(guiPipeline, texture, x, y, u, v, width, height, srcWidth, srcHeight, textureWidth, textureHeight, color);
         }
     }
 
@@ -68,13 +68,13 @@ public abstract class ChangePositionsOfSpoutLogoLoadingOverlayMixin {
         method = "extractRenderState",
         at = @At(
             value = "INVOKE",
-            target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blit(Lcom/mojang/renderpearl/api/pipeline/RenderPipeline;Lnet/minecraft/resources/Identifier;IIFFIIIIIII)V",
+            target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blit(Lnet/minecraft/client/gui/GuiPipeline;Lnet/minecraft/resources/Identifier;IIFFIIIIIII)V",
             ordinal = 1
         )
     )
     private void redirectBlitSecond(
         GuiGraphicsExtractor graphics,
-        RenderPipeline renderPipeline,
+        GuiPipeline guiPipeline,
         Identifier texture,
         int x, int y,
         float u, float v,
@@ -84,9 +84,9 @@ public abstract class ChangePositionsOfSpoutLogoLoadingOverlayMixin {
         int color
     ) {
         if (texture.equals(SpoutLogo.IDENTIFIER)) {
-            adjustedGraphicsBlit(graphics, renderPipeline, texture, color, 1);
+            adjustedGraphicsBlit(graphics, guiPipeline, texture, color, 1);
         } else {
-            graphics.blit(renderPipeline, texture, x, y, u, v, width, height, srcWidth, srcHeight, textureWidth, textureHeight, color);
+            graphics.blit(guiPipeline, texture, x, y, u, v, width, height, srcWidth, srcHeight, textureWidth, textureHeight, color);
         }
     }
 

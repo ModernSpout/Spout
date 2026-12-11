@@ -1,6 +1,6 @@
 --- a/net/minecraft/stats/ServerRecipeBook.java
 +++ b/net/minecraft/stats/ServerRecipeBook.java
-@@ -79,7 +_,7 @@
+@@ -78,7 +_,7 @@
          }
  
          if (!recipesToAdd.isEmpty() && player.connection != null) { // SPIGOT-4478 during PlayerLoginEvent
@@ -9,7 +9,7 @@
          }
  
          return recipesToAdd.size();
-@@ -125,7 +_,7 @@
+@@ -124,7 +_,7 @@
              this.displayResolver.displaysForRecipe(id, r -> recipesToSend.add(new ClientboundRecipeBookAddPacket.Entry(r, false, this.highlight.contains(id))));
          }
  

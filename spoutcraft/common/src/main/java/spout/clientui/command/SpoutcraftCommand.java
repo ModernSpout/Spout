@@ -4,7 +4,7 @@ import com.mojang.brigadier.Command;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import net.minecraft.ChatFormatting;
-import net.minecraft.client.multiplayer.ClientSuggestionProvider;
+import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.network.chat.Component;
 import spout.clientview.clientmod.protocol.ClientModStateHandler;
 import spout.util.minecraft.chat.SendSystemChatUtil;
@@ -21,9 +21,9 @@ public final class SpoutcraftCommand {
         throw new UnsupportedOperationException();
     }
 
-    public static void register(CommandDispatcher<ClientSuggestionProvider> dispatcher) {
+    public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
         dispatcher.register(
-            LiteralArgumentBuilder.<ClientSuggestionProvider>literal(NAME)
+            LiteralArgumentBuilder.<CommandSourceStack>literal(NAME)
                 .executes(context -> {
                     showInfo();
                     return Command.SINGLE_SUCCESS;

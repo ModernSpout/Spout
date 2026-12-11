@@ -3,8 +3,7 @@
   "package": "spout.gamecontent.datadriven.block.subtypes.mixin",
   "compatibilityLevel": "JAVA_25",
   "mixins": [
-    "BlockBehaviourMaxVerticalOffsetAccessorBlockBehaviourMixin",
-    "FallbackForNonVanillaBlockSetTypesMixin"
+    "BlockBehaviourMaxVerticalOffsetDecoratorBlockBehaviourMixin"
   ],
   "injectors": {
     "defaultRequire": 1

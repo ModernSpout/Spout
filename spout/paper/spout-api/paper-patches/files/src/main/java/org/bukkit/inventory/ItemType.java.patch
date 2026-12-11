@@ -1,6 +1,15 @@
 --- a/src/main/java/org/bukkit/inventory/ItemType.java
 +++ b/src/main/java/org/bukkit/inventory/ItemType.java
-@@ -3652,4 +_,17 @@
+@@ -48,7 +_,7 @@
+  * Represents an item type.
+  */
+ @NullMarked
+-public interface ItemType extends RegistryElement<ItemType>, Keyed, Translatable, net.kyori.adventure.translation.Translatable, io.papermc.paper.world.flag.FeatureDependant { // Paper - add Translatable & feature flag API
++public interface ItemType extends RegistryElement.Modifiable<ItemType, spout.api.gamecontent.datadriven.item.registry.ItemTypeRegistryEntry, spout.api.gamecontent.datadriven.item.registry.ItemTypeRegistryEntry.Builder>, Keyed, Translatable, net.kyori.adventure.translation.Translatable, io.papermc.paper.world.flag.FeatureDependant { // Paper - add Translatable & feature flag API // Spout - More data-driven - Paper registry API - Types - API part - Define registry keys
+ 
+     /**
+      * Typed represents a subtype of {@link ItemType}s that have a known item meta type
+@@ -3709,4 +_,17 @@
       */
      @ApiStatus.Experimental
      @Unmodifiable Set<DataComponentType> getDefaultDataTypes();

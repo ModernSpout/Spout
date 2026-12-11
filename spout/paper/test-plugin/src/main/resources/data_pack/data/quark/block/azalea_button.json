@@ -1,6 +1,6 @@
 {
   "type": "minecraft:button",
-  "block_set_type": "birch",
+  "block_set_type": "default_wood",
   "ticks_to_stay_pressed": 30,
   "properties": {
     "map_color": "minecraft:color_light_green",

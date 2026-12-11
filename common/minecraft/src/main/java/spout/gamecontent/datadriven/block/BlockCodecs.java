@@ -20,6 +20,8 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.ColorRGBA;
 import net.minecraft.util.ExtraCodecs;
+import net.minecraft.util.valueproviders.IntProvider;
+import net.minecraft.util.valueproviders.IntProviders;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.component.SuspiciousStewEffects;
@@ -29,6 +31,8 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.ChestBlock;
 import net.minecraft.world.level.block.ColoredFallingBlock;
 import net.minecraft.world.level.block.DoorBlock;
+import net.minecraft.world.level.block.DropExperienceBlock;
+import net.minecraft.world.level.block.DropExperienceEntityBlock;
 import net.minecraft.world.level.block.FallingParticlesLeavesBlock;
 import net.minecraft.world.level.block.FlowerBlock;
 import net.minecraft.world.level.block.InfestedBlock;
@@ -55,6 +59,7 @@ import spout.gamecontent.builtin.block.ColoredFallingSlabBlock;
 import spout.gamecontent.builtin.block.ColoredFallingStairBlock;
 import spout.gamecontent.builtin.block.DataDrivenShapeBlock;
 import spout.gamecontent.datadriven.block.subtypes.BlockStateFunction;
+import spout.gamecontent.datadriven.block.subtypes.SubtypeCodecs;
 import spout.util.mojang.codec.AABBCodec;
 import java.util.Optional;
 import java.util.function.BiFunction;
@@ -222,7 +227,7 @@ public final class BlockCodecs {
     }
 
     public static MapCodec<BlockSetType> blockSetTypeMapCodec() {
-        return BlockSetType.CODEC.fieldOf("block_set_type");
+        return SubtypeCodecs.BLOCK_SET_TYPE_CODEC.fieldOf("block_set_type");
     }
 
     public static <B extends Block> App<RecordCodecBuilder.Mu<B>, BlockSetType> blockSetTypeApp(Function<B, BlockSetType> getter) {
@@ -275,6 +280,18 @@ public final class BlockCodecs {
 
     public static <B extends DataDrivenShapeBlock> App<RecordCodecBuilder.Mu<B>, BlockStateFunction<AABB>> dataDrivenShapeApp() {
         return BlockStateFunction.codec(AABBCodec.CODEC.codec()).fieldOf("shape").forGetter(DataDrivenShapeBlock::getShape);
+    }
+
+    public static MapCodec<IntProvider> dropExperienceXpRangeCodec() {
+        return IntProviders.CODEC.fieldOf("xp_range");
+    }
+
+    public static <B extends DropExperienceBlock> App<RecordCodecBuilder.Mu<B>, IntProvider> dropExperienceXpRangeApp() {
+        return dropExperienceXpRangeCodec().forGetter(b -> b.xpRange);
+    }
+
+    public static <B extends DropExperienceEntityBlock> App<RecordCodecBuilder.Mu<B>, IntProvider> dropExperienceEntityXpRangeApp() {
+        return dropExperienceXpRangeCodec().forGetter(b -> b.xpRange);
     }
 
     public static MapCodec<ColorRGBA> fallingDustColorMapCodec() {
@@ -334,7 +351,7 @@ public final class BlockCodecs {
     }
 
     public static <B extends SaplingBlock> App<RecordCodecBuilder.Mu<B>, TreeGrower> saplingTreeGrowerApp() {
-        return TreeGrower.CODEC.fieldOf("tree").forGetter(b -> b.treeGrower);
+        return SubtypeCodecs.TREE_GROWER_CODEC.fieldOf("tree").forGetter(b -> b.treeGrower);
     }
 
     public static <B extends AbstractSkullBlock> App<RecordCodecBuilder.Mu<B>, SkullBlock.Type> skullKindApp() {
@@ -399,7 +416,7 @@ public final class BlockCodecs {
     }
 
     public static MapCodec<WoodType> woodTypeMapCodec() {
-        return WoodType.CODEC.fieldOf("wood_type");
+        return SubtypeCodecs.WOOD_TYPE_CODEC.fieldOf("wood_type");
     }
 
     public static <B extends Block> App<RecordCodecBuilder.Mu<B>, WoodType> woodTypeApp(Function<B, WoodType> getter) {

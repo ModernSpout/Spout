@@ -11,7 +11,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.flag.FeatureFlagSet;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.material.MapColor;
@@ -23,6 +23,7 @@ import spout.gamecontent.datadriven.block.subtypes.BlockStateFunction;
 import spout.gamecontent.datadriven.block.subtypes.KnownStatePredicate;
 import spout.util.mojang.codec.CodecUtil;
 import java.util.Objects;
+import java.util.Optional;
 
 /**
  * Implements a codec for {@link BlockBehaviour.Properties}.
@@ -41,7 +42,9 @@ public class BlockPropertiesCodec {
             RecordBuilder<T> builder = ops.mapBuilder();
             builder.add("map_color", BlockStateFunction.wrap(block, input.mapColor), SubtypeCodecs.MAP_COLOR_FUNCTION_CODEC);
             builder.add("has_collision", ops.createBoolean(input.hasCollision));
-            builder.add("sound_type", input.soundType, SubtypeCodecs.SOUND_TYPE_CODEC);
+            if (input.blockSoundSet.isPresent()) {
+                builder.add("block_sound_set", input.blockSoundSet.get(), SubtypeCodecs.BLOCK_SOUND_SET_CODEC);
+            }
             builder.add("light_emission", BlockStateFunction.wrap(block, input.lightEmission), SubtypeCodecs.LIGHT_EMISSION_CODEC);
             builder.add("explosion_resistance", ops.createFloat(input.explosionResistance));
             builder.add("destroy_time", ops.createFloat(input.destroyTime));
@@ -98,13 +101,13 @@ public class BlockPropertiesCodec {
                     }
                     properties.hasCollision = hasCollision.getOrThrow();
                 }
-                T soundTypeInput = mapLike.get("sound_type");
-                if (soundTypeInput != null) {
-                    DataResult<SoundType> soundType = SubtypeCodecs.SOUND_TYPE_CODEC.decode(ops, soundTypeInput).map(Pair::getFirst);
-                    if (soundType.isError()) {
-                        return soundType.map($ -> null);
+                T blockSoundSetInput = mapLike.get("block_sound_set");
+                if (blockSoundSetInput != null) {
+                    DataResult<ResourceKey<BlockSoundSet>> blockSoundSet = SubtypeCodecs.BLOCK_SOUND_SET_CODEC.decode(ops, blockSoundSetInput).map(Pair::getFirst);
+                    if (blockSoundSet.isError()) {
+                        return blockSoundSet.map($ -> null);
                     }
-                    properties.soundType = soundType.getOrThrow();
+                    properties.blockSoundSet = Optional.of(blockSoundSet.getOrThrow());
                 }
                 T lightEmissionInput = mapLike.get("light_emission");
                 if (lightEmissionInput != null) {

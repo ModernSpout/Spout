@@ -1,0 +1,23 @@
+--- a/net/minecraft/world/level/block/StainedGlassBlock.java
++++ b/net/minecraft/world/level/block/StainedGlassBlock.java
+@@ -4,7 +_,7 @@
+ import net.minecraft.world.item.DyeColor;
+ import net.minecraft.world.level.block.state.BlockBehaviour;
+ 
+-public class StainedGlassBlock extends TransparentBlock implements BeaconBeamBlock {
++public class StainedGlassBlock extends TransparentBlock implements BeaconBeamBlock, spout.gamecontent.datadriven.block.DyeColorDecorator { // Spout - Game content / Data-driven / Blocks - Expose stained glass block dye color
+     private static final ColorCollection<Integer> BEAM_DYE_COLORS = CommonColors.TEXTURE_TINT_COLORS;
+     private final DyeColor color;
+ 
+@@ -17,4 +_,11 @@
+     public int getColor() {
+         return BEAM_DYE_COLORS.pick(this.color);
+     }
++
++    // Spout start - Game content / Data-driven / Blocks - Expose stained glass block dye color
++    @Override
++    public DyeColor spout$getDyeColor() {
++        return this.color;
++    }
++    // Spout end - Game content / Data-driven / Blocks - Expose stained glass block dye color
+ }

@@ -3,7 +3,7 @@
   "package": "spout.clientview.clientmod.registryidmapping.mixin",
   "compatibilityLevel": "JAVA_25",
   "mixins": [
-    "MapIdsByteBufCodecsMixin"
+    "RegistryEntryStreamCodecMixin"
   ],
   "injectors": {
     "defaultRequire": 1

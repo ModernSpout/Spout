@@ -1,6 +1,6 @@
 --- a/src/main/java/io/papermc/paper/registry/PaperRegistryListenerManager.java
 +++ b/src/main/java/io/papermc/paper/registry/PaperRegistryListenerManager.java
-@@ -157,6 +_,7 @@
+@@ -156,6 +_,7 @@
      }
  
      public <M, T extends Keyed, B extends PaperRegistryBuilder<M, T>> void runFreezeListeners(final ResourceKey<? extends Registry<M>> resourceKey, final Conversions conversions) {

@@ -3,7 +3,7 @@ package spout.api.gamecontent.datadriven.serversidetranslation;
 import io.papermc.paper.registry.HolderableBase;
 import net.minecraft.core.Holder;
 
-public class ServersideTranslationImpl extends HolderableBase<spout.gamecontent.datadriven.serversidetranslation.ServersideTranslation> implements ServersideTranslation {
+public class ServersideTranslationImpl extends HolderableBase<spout.gamecontent.datadriven.serversidetranslation.ServersideTranslation, ServersideTranslation> implements ServersideTranslation {
 
     public ServersideTranslationImpl(Holder<spout.gamecontent.datadriven.serversidetranslation.ServersideTranslation> holder) {
         super(holder);

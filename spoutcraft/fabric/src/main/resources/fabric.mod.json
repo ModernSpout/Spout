@@ -67,15 +67,11 @@
     {
       "config": "spoutcraft.spout.gamecontent.datadriven.mixins.json",
       "environment": "client"
-    },
-    {
-      "config": "spoutcraft.spout.gamecontent.datadriven.worldgen.tree.mixins.json",
-      "environment": "client"
     }
   ],
   "depends": {
     "fabricloader": ">=0.19.5",
-    "minecraft": "~26.3",
+    "minecraft": "~26.4",
     "java": ">=25"
   }
 }

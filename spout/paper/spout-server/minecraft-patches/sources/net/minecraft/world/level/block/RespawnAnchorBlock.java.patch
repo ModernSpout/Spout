@@ -1,6 +1,6 @@
 --- a/net/minecraft/world/level/block/RespawnAnchorBlock.java
 +++ b/net/minecraft/world/level/block/RespawnAnchorBlock.java
-@@ -208,7 +_,7 @@
+@@ -206,7 +_,7 @@
          return true;
      }
  

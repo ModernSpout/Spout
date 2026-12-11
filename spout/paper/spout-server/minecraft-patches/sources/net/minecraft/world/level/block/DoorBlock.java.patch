@@ -6,6 +6,6 @@
  
 -    protected DoorBlock(final BlockSetType type, final BlockBehaviour.Properties properties) {
 +    public DoorBlock(final BlockSetType type, final BlockBehaviour.Properties properties) { // Spout - Common class tweakers - Make accessible
-         super(properties.sound(type.soundType()));
+         super(properties.sound(type.blockSoundSet()));
          this.type = type;
          this.registerDefaultState(

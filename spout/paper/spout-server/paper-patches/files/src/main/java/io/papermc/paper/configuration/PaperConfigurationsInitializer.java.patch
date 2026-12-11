@@ -1,0 +1,108 @@
+--- a/src/main/java/io/papermc/paper/configuration/PaperConfigurationsInitializer.java
++++ b/src/main/java/io/papermc/paper/configuration/PaperConfigurationsInitializer.java
+@@ -26,9 +_,9 @@
+ import org.spongepowered.configurate.serialize.SerializationException;
+ 
+ import static com.google.common.base.Preconditions.checkState;
+-import static io.papermc.paper.configuration.PaperConfigurations.GLOBAL_CONFIG_FILE_NAME;
+-import static io.papermc.paper.configuration.PaperConfigurations.WORLD_CONFIG_FILE_NAME;
+-import static io.papermc.paper.configuration.PaperConfigurations.WORLD_DEFAULTS_CONFIG_FILE_NAME;
++import static io.papermc.paper.configuration.PaperConfigurations.PAPER_GLOBAL_CONFIG_FILE_NAME; // Spout - Configuration - Use PaperConfigurations as basis - Make sure original values are not used in unexpected places
++import static io.papermc.paper.configuration.PaperConfigurations.PAPER_WORLD_CONFIG_FILE_NAME; // Spout - Configuration - Use PaperConfigurations as basis - Make sure original values are not used in unexpected places
++import static io.papermc.paper.configuration.PaperConfigurations.PAPER_WORLD_DEFAULTS_CONFIG_FILE_NAME; // Spout - Configuration - Use PaperConfigurations as basis - Make sure original values are not used in unexpected places
+ import static io.papermc.paper.configuration.PaperConfigurations.createDirectoriesSymlinkAware;
+ 
+ public final class PaperConfigurationsInitializer {
+@@ -80,7 +_,7 @@
+      */
+     public static void load(final OptionSet options) throws IOException {
+         final Path configDirPath = ((File) options.valueOf("paper-settings-directory")).toPath();
+-        final GlobalConfiguration configuration = loadEarlyGlobalConfig(configDirPath.resolve(GLOBAL_CONFIG_FILE_NAME));
++        final GlobalConfiguration configuration = loadEarlyGlobalConfig(configDirPath.resolve(PAPER_GLOBAL_CONFIG_FILE_NAME)); // Spout - Configuration - Use PaperConfigurations as basis - Make sure original values are not used in unexpected places
+ 
+         // Migration only comes later, so we need to manually look into legacy files that haven't been converted yet
+         final Path legacyBukkitConfigPath = ((File) options.valueOf("bukkit-settings")).toPath();
+@@ -125,7 +_,7 @@
+         return configuration;
+     }
+ 
+-    public static PaperConfigurations create(final OptionSet options) throws Exception {
++    public static PaperConfigurations.OriginalPaperConfigurations create(final OptionSet options) throws Exception { // Spout - Configuration - Use PaperConfigurations as basis - Re-add original concrete class
+         final Path legacyBukkitConfigPath = ((File) options.valueOf("bukkit-settings")).toPath();
+         final Path legacySpigotConfigPath = ((File) options.valueOf("spigot-settings")).toPath();
+         final Path legacyPaperConfig = ((File) options.valueOf("paper-settings")).toPath();
+@@ -201,7 +_,7 @@
+     private static void convertLegacyBukkitConfig(final Path legacyConfig, final Path configDir) throws Exception {
+         createDirectoriesSymlinkAware(configDir);
+ 
+-        final YamlConfigurationLoader globalLoader = ConfigurationLoaders.naturallySortedWithoutHeader(configDir.resolve(GLOBAL_CONFIG_FILE_NAME));
++        final YamlConfigurationLoader globalLoader = ConfigurationLoaders.naturallySortedWithoutHeader(configDir.resolve(PAPER_GLOBAL_CONFIG_FILE_NAME)); // Spout - Configuration - Use PaperConfigurations as basis - Make sure original values are not used in unexpected places
+         final ConfigurationNode global = globalLoader.load();
+         final ConfigurationNode legacy = ConfigurationLoaders.naturallySortedWithoutHeader(legacyConfig).load();
+ 
+@@ -209,7 +_,7 @@
+         final ConfigurationNode worldBound = legacy.copy();
+         LegacyBukkitConfig.migrateWorldDefaults(worldBound);
+         if (!worldBound.empty()) {
+-            final YamlConfigurationLoader worldDefaultsLoader = ConfigurationLoaders.naturallySortedWithoutHeader(configDir.resolve(WORLD_DEFAULTS_CONFIG_FILE_NAME));
++            final YamlConfigurationLoader worldDefaultsLoader = ConfigurationLoaders.naturallySortedWithoutHeader(configDir.resolve(PAPER_WORLD_DEFAULTS_CONFIG_FILE_NAME)); // Spout - Configuration - Use PaperConfigurations as basis - Make sure original values are not used in unexpected places
+             final ConfigurationNode worldDefaults = worldDefaultsLoader.load();
+             overwriteDeferredValues(worldBound, worldDefaults);
+             setVersionIfAbsent(worldDefaults, WorldConfiguration.CURRENT_VERSION);
+@@ -220,15 +_,15 @@
+         global.mergeFrom(legacy);
+         setVersionIfAbsent(global, GlobalConfiguration.CURRENT_VERSION);
+         globalLoader.save(global);
+-        LOGGER.info("Converted bukkit.yml into {}", GLOBAL_CONFIG_FILE_NAME);
++        LOGGER.info("Converted bukkit.yml into {}", PAPER_GLOBAL_CONFIG_FILE_NAME); // Spout - Configuration - Use PaperConfigurations as basis - Make sure original values are not used in unexpected places
+     }
+ 
+     private static void convertLegacyPaperConfig(final Path legacyConfig, final Path configDir, final Path levelFolder, final Path spigotConfig) throws Exception {
+         createDirectoriesSymlinkAware(configDir);
+ 
+         final YamlConfigurationLoader legacyLoader = ConfigurationLoaders.naturallySortedWithoutHeader(legacyConfig);
+-        final YamlConfigurationLoader globalLoader = ConfigurationLoaders.naturallySortedWithoutHeader(configDir.resolve(GLOBAL_CONFIG_FILE_NAME));
+-        final YamlConfigurationLoader worldDefaultsLoader = ConfigurationLoaders.naturallySortedWithoutHeader(configDir.resolve(WORLD_DEFAULTS_CONFIG_FILE_NAME));
++        final YamlConfigurationLoader globalLoader = ConfigurationLoaders.naturallySortedWithoutHeader(configDir.resolve(PAPER_GLOBAL_CONFIG_FILE_NAME)); // Spout - Configuration - Use PaperConfigurations as basis - Make sure original values are not used in unexpected places
++        final YamlConfigurationLoader worldDefaultsLoader = ConfigurationLoaders.naturallySortedWithoutHeader(configDir.resolve(PAPER_WORLD_DEFAULTS_CONFIG_FILE_NAME)); // Spout - Configuration - Use PaperConfigurations as basis - Make sure original values are not used in unexpected places
+ 
+         final ConfigurationNode legacy = legacyLoader.load();
+         checkState(!legacy.virtual(), "can't be virtual");
+@@ -260,7 +_,7 @@
+                 legacyWorldNode.node(Configuration.LEGACY_CONFIG_VERSION_FIELD).raw(version);
+                 LegacyPaperWorldConfig.transformation().apply(legacyWorldNode);
+                 LegacyPaperWorldConfig.toNewFormat().apply(legacyWorldNode);
+-                ConfigurationLoaders.naturallySortedWithoutHeader(resolveWorldConfigDirectory(levelFolder, world.toString()).resolve(WORLD_CONFIG_FILE_NAME)).save(legacyWorldNode); // save converted node to new location
++                ConfigurationLoaders.naturallySortedWithoutHeader(resolveWorldConfigDirectory(levelFolder, world.toString()).resolve(PAPER_WORLD_CONFIG_FILE_NAME)).save(legacyWorldNode); // save converted node to new location // Spout - Configuration - Use PaperConfigurations as basis - Make sure original values are not used in unexpected places
+             } catch (final ConfigurateException ex) {
+                 LOGGER.error("Failed to convert legacy world config", ex);
+             }
+@@ -271,8 +_,8 @@
+         createDirectoriesSymlinkAware(configDir);
+ 
+         final YamlConfigurationLoader legacyLoader = ConfigurationLoaders.naturallySortedWithoutHeader(legacyConfig);
+-        final YamlConfigurationLoader globalLoader = ConfigurationLoaders.naturallySortedWithoutHeader(configDir.resolve(GLOBAL_CONFIG_FILE_NAME));
+-        final YamlConfigurationLoader worldDefaultsLoader = ConfigurationLoaders.naturallySortedWithoutHeader(configDir.resolve(WORLD_DEFAULTS_CONFIG_FILE_NAME));
++        final YamlConfigurationLoader globalLoader = ConfigurationLoaders.naturallySortedWithoutHeader(configDir.resolve(PAPER_GLOBAL_CONFIG_FILE_NAME)); // Spout - Configuration - Use PaperConfigurations as basis - Make sure original values are not used in unexpected places
++        final YamlConfigurationLoader worldDefaultsLoader = ConfigurationLoaders.naturallySortedWithoutHeader(configDir.resolve(PAPER_WORLD_DEFAULTS_CONFIG_FILE_NAME)); // Spout - Configuration - Use PaperConfigurations as basis - Make sure original values are not used in unexpected places
+ 
+         final ConfigurationNode legacy = legacyLoader.load();
+         checkState(!legacy.virtual(), "can't be virtual");
+@@ -314,7 +_,7 @@
+                     return; // don't create a world folder and config for ones with only removed options
+                 }
+ 
+-                final YamlConfigurationLoader worldLoader = ConfigurationLoaders.naturallySortedWithoutHeader(worldConfigDir.resolve(WORLD_CONFIG_FILE_NAME));
++                final YamlConfigurationLoader worldLoader = ConfigurationLoaders.naturallySortedWithoutHeader(worldConfigDir.resolve(PAPER_WORLD_CONFIG_FILE_NAME)); // Spout - Configuration - Use PaperConfigurations as basis - Make sure original values are not used in unexpected places
+                 final ConfigurationNode worldNode = worldLoader.load();
+                 worldNode.mergeFrom(legacyWorldNode);
+                 setVersionIfAbsent(worldNode, WorldConfiguration.CURRENT_VERSION);
+@@ -346,7 +_,7 @@
+             entry.getValue().removeChild(key);
+         }
+         if (!overridden.isEmpty()) {
+-            LOGGER.warn("'{}' can no longer be set per world, it is misc.{} in {} now. Dropped the values set for: {}", key, key, GLOBAL_CONFIG_FILE_NAME, String.join(", ", overridden));
++            LOGGER.warn("'{}' can no longer be set per world, it is misc.{} in {} now. Dropped the values set for: {}", key, key, PAPER_GLOBAL_CONFIG_FILE_NAME, String.join(", ", overridden)); // Spout - Configuration - Use PaperConfigurations as basis - Make sure original values are not used in unexpected places
+         }
+     }
+ 

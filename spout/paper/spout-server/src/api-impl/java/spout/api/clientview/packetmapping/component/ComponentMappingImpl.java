@@ -9,7 +9,7 @@ import spout.api.clientview.model.awarenesslevel.CraftAwarenessLevel;
 /**
  * The implementation for {@link ComponentMapping} and {@link ComponentMappingNMS}.
  */
-public final class ComponentMappingImpl extends HolderableBase<spout.clientview.packetmapping.component.ComponentMapping> implements ComponentMappingNMS {
+public final class ComponentMappingImpl extends HolderableBase<spout.clientview.packetmapping.component.ComponentMapping, ComponentMapping> implements ComponentMappingNMS {
 
     public ComponentMappingImpl(Holder<spout.clientview.packetmapping.component.ComponentMapping> holder) {
         super(holder);

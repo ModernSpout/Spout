@@ -1,0 +1,24 @@
+--- a/net/minecraft/network/protocol/game/ClientboundSetEntityDataPacket.java
++++ b/net/minecraft/network/protocol/game/ClientboundSetEntityDataPacket.java
+@@ -18,7 +_,11 @@
+         this(input.readVarInt(), unpack(input));
+     }
+ 
+-    private static void pack(final List<SynchedEntityData.DataValue<?>> items, final RegistryFriendlyByteBuf output) {
++    private static void pack(int id, final List<SynchedEntityData.DataValue<?>> items, final RegistryFriendlyByteBuf output) {
++        var ser = java.util.Arrays.stream(net.minecraft.network.syncher.EntityDataSerializers.class.getDeclaredFields())
++            .filter(field -> java.lang.reflect.Modifier.isPublic(field.getModifiers()) && java.lang.reflect.Modifier.isStatic(field.getModifiers()) && java.lang.reflect.Modifier.isFinal(field.getModifiers()))
++            .filter(field -> net.minecraft.network.syncher.EntityDataSerializer.class.isAssignableFrom(field.getType()))
++            .toList();
+         try (io.papermc.paper.util.sanitizer.ItemObfuscationSession ignored = io.papermc.paper.util.sanitizer.ItemObfuscationSession.start(io.papermc.paper.configuration.GlobalConfiguration.get().anticheat.obfuscation.items.binding.level)) { // Paper - data sanitization
+         for (SynchedEntityData.DataValue<?> item : items) {
+             item.write(output);
+@@ -41,7 +_,7 @@
+ 
+     private void write(final RegistryFriendlyByteBuf output) {
+         output.writeVarInt(this.id);
+-        pack(this.packedItems, output);
++        pack(this.id, this.packedItems, output);
+     }
+ 
+     @Override

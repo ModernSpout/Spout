@@ -1,6 +1,6 @@
 --- a/src/main/java/io/papermc/paper/registry/entry/RegistryEntryMeta.java
 +++ b/src/main/java/io/papermc/paper/registry/entry/RegistryEntryMeta.java
-@@ -113,6 +_,11 @@
+@@ -114,6 +_,11 @@
          @Override
          public org.bukkit.Registry<A> createApiRegistry(final Registry<M> nmsRegistry) {
              if (this.modificationApiSupport.canAdd()) {

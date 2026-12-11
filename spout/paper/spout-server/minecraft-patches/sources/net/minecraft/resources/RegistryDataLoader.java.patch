@@ -1,9 +1,9 @@
 --- a/net/minecraft/resources/RegistryDataLoader.java
 +++ b/net/minecraft/resources/RegistryDataLoader.java
-@@ -147,6 +_,15 @@
-         new RegistryDataLoader.RegistryData<>(Registries.DECORATED_POT_PATTERN, DecoratedPotPattern.CODEC),
-         new RegistryDataLoader.RegistryData<>(Registries.BLOCK_TRANSFORMER, BlockTransformer.DIRECT_CODEC),
-         new RegistryDataLoader.RegistryData<>(Registries.BLOCK_STATE_PROVIDER, BlockStateProvider.DIRECT_CODEC)
+@@ -154,6 +_,15 @@
+         new RegistryDataLoader.RegistryData<>(Registries.BLOCK_STATE_PROVIDER, BlockStateProvider.DIRECT_CODEC),
+         new RegistryDataLoader.RegistryData<>(Registries.BLOCK_SOUND_SET, BlockSoundSet.DIRECT_CODEC),
+         new RegistryDataLoader.RegistryData<>(Registries.DISPENSE_BEHAVIOR, DispenseBehavior.LIST_CODEC)
 +        // Spout start - Load additional registries
 +        ,
 +        new RegistryDataLoader.RegistryData<>(spout.gamecontent.datadriven.material.enuminjection.rewrite.registry.MaterialNameRewriterRegistryKey.MATERIAL_NAME_REWRITER, spout.gamecontent.datadriven.common.enuminjection.rewrite.EnumNameRewriter.codec()),
@@ -16,13 +16,12 @@
      );
      public static final List<RegistryDataLoader.RegistryData<?>> DIMENSION_REGISTRIES = List.of(
          new RegistryDataLoader.RegistryData<>(Registries.LEVEL_STEM, LevelStem.CODEC)
-@@ -243,12 +_,30 @@
-                     RegistryOps.RegistryInfoLookup contextAndNewRegistries = createContext(contextRegistries, loadTasks);
+@@ -261,11 +_,31 @@
                      int taskCount = loadTasks.size();
                      CompletableFuture<?>[] loadCompletions = new CompletableFuture[taskCount];
--
+ 
 -                    for (int i = 0; i < taskCount; i++) {
-+                    // Spout start - Client view / Packet mapping / Block states / Macros - Order loading registries
++                   // Spout start - Client view / Packet mapping / Block states / Macros - Order loading registries
 +                    boolean[] loadLater = new boolean[taskCount];
 +                    for (int i = 0; i < taskCount; i++) {
 +                        RegistryLoadTask<?> task = loadTasks.get(i);
@@ -33,7 +32,7 @@
 +                        // Spout end - Client view / Packet mapping / Block states / Macros - Order loading registries
                          loadCompletions[i] = loadTasks.get(i).load(contextAndNewRegistries, executor);
                      }
--
+ 
 -                    return CompletableFuture.allOf(loadCompletions)
 +                    // Spout start - Client view / Packet mapping / Block states / Macros - Order loading registries
 +                    CompletableFuture<Void> allLateLoadCompletions = new CompletableFuture<>();

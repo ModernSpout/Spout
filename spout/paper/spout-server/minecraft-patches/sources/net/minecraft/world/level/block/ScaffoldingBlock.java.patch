@@ -1,6 +1,6 @@
 --- a/net/minecraft/world/level/block/ScaffoldingBlock.java
 +++ b/net/minecraft/world/level/block/ScaffoldingBlock.java
-@@ -37,7 +_,7 @@
+@@ -39,7 +_,7 @@
      public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
      public static final BooleanProperty BOTTOM = BlockStateProperties.BOTTOM;
  

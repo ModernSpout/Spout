@@ -1,11 +1,15 @@
 --- a/net/minecraft/network/protocol/game/ClientboundAddTransientBlockPacket.java
 +++ b/net/minecraft/network/protocol/game/ClientboundAddTransientBlockPacket.java
-@@ -28,7 +_,7 @@
+@@ -27,7 +_,11 @@
  
      private void write(final RegistryFriendlyByteBuf output) {
          output.writeBlockPos(this.pos);
--        ByteBufCodecs.idMapper(Block.BLOCK_STATE_REGISTRY).encode(output, this.blockState);
-+        ByteBufCodecs.idMapper(spout.clientview.packetmapping.blockstate.apply.MappedBlockStateRegistry.get()).encode(output, this.blockState); // Spout - Block mapping - Implementation part - Apply to transient blocks
+-        Block.BLOCK_STATE_REGISTRY_STREAM_CODEC.encode(output, this.blockState);
++        // Spout start - Block mapping - Implementation part - Apply to transient blocks
++        spout.clientview.packetmapping.blockstate.apply.BlockStateMappingsApplicationContext spout$context = new spout.clientview.packetmapping.blockstate.apply.BlockStateMappingsApplicationContext(output.getClientViewOrFallback(), true, this.pos.getX(), this.pos.getY(), this.pos.getZ());
++        BlockState spout$mappedState = spout.clientview.packetmapping.blockstate.apply.BlockStateInPacketMapper.get().apply(this.blockState, spout$context);
++        Block.BLOCK_STATE_REGISTRY_STREAM_CODEC.encode(output, spout$mappedState);
++        // Spout end - Block mapping - Implementation part - Apply to transient blocks
      }
  
      @Override

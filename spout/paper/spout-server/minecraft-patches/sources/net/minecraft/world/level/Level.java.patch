@@ -1,6 +1,6 @@
 --- a/net/minecraft/world/level/Level.java
 +++ b/net/minecraft/world/level/Level.java
-@@ -169,6 +_,12 @@
+@@ -166,6 +_,12 @@
          return this.paperConfig;
      }
      // Paper end - add paper world config
@@ -13,19 +13,19 @@
  
      public static @Nullable BlockPos lastPhysicsProblem; // Spigot
      public final Map<ServerExplosion.CacheKey, Float> explosionDensityCache = new java.util.HashMap<>(); // Paper - Optimize explosions
-@@ -837,6 +_,7 @@
+@@ -827,6 +_,7 @@
+         org.bukkit.generator.@Nullable BiomeProvider biomeProvider, // Paper
          org.bukkit.World.Environment environment, // Paper
-         java.util.function.Function<org.spigotmc.SpigotWorldConfig, // Spigot - create per world config
-         io.papermc.paper.configuration.WorldConfiguration> paperWorldConfigCreator, // Paper - create paper world config
-+        java.util.function.Function<org.spigotmc.SpigotWorldConfig, spout.configuration.SpoutWorldConfiguration> spoutWorldConfigCreator, // Spout - Configuration - Create world configuration
+         java.util.function.Supplier<io.papermc.paper.configuration.WorldConfiguration> paperWorldConfigCreator, // Paper - create per world config
++        java.util.function.Supplier<spout.configuration.SpoutWorldConfiguration> spoutWorldConfigCreator, // Spout - Configuration - Create world configuration
          java.util.concurrent.Executor executor // Paper - Anti-Xray
      ) {
          // Paper start - getblock optimisations - cache world height/sections
-@@ -851,6 +_,7 @@
+@@ -840,6 +_,7 @@
+         // Paper end - getblock optimisations - cache world height/sections
          final org.bukkit.NamespacedKey worldKey = CraftNamespacedKey.fromMinecraft(dimension.identifier()); // Paper
-         this.spigotConfig = new org.spigotmc.SpigotWorldConfig(bukkitName, worldKey); // Spigot
-         this.paperConfig = paperWorldConfigCreator.apply(this.spigotConfig); // Paper - create paper world config
-+        this.spoutConfig = spoutWorldConfigCreator.apply(this.spigotConfig); // Spout - Configuration - Create world configuration
+         this.paperConfig = paperWorldConfigCreator.get(); // Paper - create per world config
++        this.spoutConfig = spoutWorldConfigCreator.get(); // Spout - Configuration - Create world configuration
          this.generator = generator;
          this.world = new CraftWorld((ServerLevel) this, worldKey, biomeProvider, environment);
  

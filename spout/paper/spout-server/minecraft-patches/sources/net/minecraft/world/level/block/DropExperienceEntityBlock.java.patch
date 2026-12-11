@@ -1,0 +1,11 @@
+--- a/net/minecraft/world/level/block/DropExperienceEntityBlock.java
++++ b/net/minecraft/world/level/block/DropExperienceEntityBlock.java
+@@ -10,7 +_,7 @@
+ import org.jspecify.annotations.Nullable;
+ 
+ public abstract class DropExperienceEntityBlock extends BaseEntityBlock {
+-    private final IntProvider xpRange;
++    public final IntProvider xpRange; // Spout - Common class tweakers - Make accessible
+ 
+     protected DropExperienceEntityBlock(final IntProvider xpRange, final BlockBehaviour.Properties properties) {
+         super(properties);

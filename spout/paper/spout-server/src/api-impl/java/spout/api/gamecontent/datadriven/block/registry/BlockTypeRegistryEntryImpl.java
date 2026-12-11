@@ -5,6 +5,7 @@ import io.papermc.paper.registry.data.util.Conversions;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.level.block.AnvilBlock;
 import net.minecraft.world.level.block.BarrelBlock;
@@ -36,6 +37,7 @@ import org.bukkit.craftbukkit.block.CraftBlockType;
 import org.bukkit.craftbukkit.block.data.CraftBlockData;
 import org.bukkit.craftbukkit.util.CraftNamespacedKey;
 import org.jspecify.annotations.Nullable;
+import spout.api.gamecontent.datadriven.common.keyawareregistry.KeyAwareRegistryEntryNMS;
 import spout.api.gamecontent.datadriven.common.keyawareregistry.SettableKeyAwareRegistryEntryNMS;
 
 import java.util.Arrays;
@@ -45,7 +47,7 @@ import java.util.function.Function;
 /**
  * The implementation of {@link BlockTypeRegistryEntry}.
  */
-public abstract class BlockTypeRegistryEntryImpl implements BlockTypeRegistryEntry, SettableKeyAwareRegistryEntryNMS {
+public class BlockTypeRegistryEntryImpl implements BlockTypeRegistryEntry, KeyAwareRegistryEntryNMS {
 
     protected @Nullable Identifier key;
 
@@ -63,7 +65,7 @@ public abstract class BlockTypeRegistryEntryImpl implements BlockTypeRegistryEnt
         return this.key;
     }
 
-    public static final class BuilderImpl extends BlockTypeRegistryEntryImpl implements BlockTypeRegistryEntryBuilderNMS, PaperRegistryBuilder<Block, BlockType> {
+    public static final class BuilderImpl extends BlockTypeRegistryEntryImpl implements BlockTypeRegistryEntryBuilderNMS, PaperRegistryBuilder<Block, BlockType>, SettableKeyAwareRegistryEntryNMS {
 
         private @Nullable Function<Block.Properties, Block> nmsFactory;
         private BlockBehaviour.@Nullable Properties nmsProperties;
@@ -184,7 +186,7 @@ public abstract class BlockTypeRegistryEntryImpl implements BlockTypeRegistryEnt
 
         @Override
         public Builder sound(SoundGroup sound) {
-            return this.propertiesNMS(properties -> properties.sound(((CraftSoundGroup) sound).getHandle()));
+            return this.propertiesNMS(properties -> properties.sound(MinecraftServer.getServer().registryAccess().lookupOrThrow(Registries.BLOCK_SOUND_SET).getResourceKey(((CraftSoundGroup) sound).set()).get()));
         }
 
         @Override

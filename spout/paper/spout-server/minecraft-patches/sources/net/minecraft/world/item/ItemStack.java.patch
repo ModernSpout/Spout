@@ -1,14 +1,6 @@
 --- a/net/minecraft/world/item/ItemStack.java
 +++ b/net/minecraft/world/item/ItemStack.java
-@@ -45,7 +_,6 @@
- import net.minecraft.stats.Stats;
- import net.minecraft.util.ExtraCodecs;
- import net.minecraft.util.Mth;
--import net.minecraft.util.NullOps;
- import net.minecraft.util.StringUtil;
- import net.minecraft.util.Unit;
- import net.minecraft.world.InteractionHand;
-@@ -175,6 +_,12 @@
+@@ -178,6 +_,12 @@
          return new StreamCodec<RegistryFriendlyByteBuf, ItemStack>() {
              @Override
              public ItemStack decode(final RegistryFriendlyByteBuf input) {
@@ -21,7 +13,7 @@
                  int count = input.readVarInt();
                  if (count <= 0) {
                      return ItemStack.EMPTY;
-@@ -182,21 +_,80 @@
+@@ -185,21 +_,80 @@
  
                  Holder<Item> item = Item.STREAM_CODEC.decode(input);
                  DataComponentPatch patch = patchCodec.decode(input);
@@ -105,7 +97,7 @@
                      } finally {
                          net.minecraft.network.chat.ComponentSerialization.DONT_RENDER_TRANSLATABLES.set(prev);
                      }
-@@ -242,6 +_,12 @@
+@@ -245,6 +_,12 @@
      public DataComponentPatch getComponentsPatch() {
          return !this.isEmpty() ? this.components.asPatch() : DataComponentPatch.EMPTY;
      }

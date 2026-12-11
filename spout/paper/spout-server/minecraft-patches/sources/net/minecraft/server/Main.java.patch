@@ -1,6 +1,6 @@
 --- a/net/minecraft/server/Main.java
 +++ b/net/minecraft/server/Main.java
-@@ -110,6 +_,18 @@
+@@ -111,6 +_,16 @@
                  JvmProfiler.INSTANCE.start(Environment.SERVER);
              }
  
@@ -14,27 +14,23 @@
 +            spoutConfigurations.initializeGlobalConfiguration(null);
 +            // Spout end - Configuration - Load global configuration before bootstrap
 +
-+            if (!spout.server.paper.impl.confirmpermanence.ConfirmPermanence.check(LOGGER)) return; // Spout - Confirm permanence - Check and exit if necessary
-+
+             io.papermc.paper.configuration.PaperConfigurationsInitializer.load(options); // Paper - load the early global config fields before anything that needs them
              io.papermc.paper.plugin.PluginInitializerManager.load(options); // Paper
              Bootstrap.bootStrap();
-             Bootstrap.validate();
-@@ -130,8 +_,12 @@
+@@ -132,8 +_,10 @@
              }
              // Paper end
              RegionFileVersion.configure(settings.getProperties().regionFileComression);
 -            Path eulaFile = Paths.get("eula.txt");
 -            Eula eula = new Eula(eulaFile);
-+
 +            // Spout start - EULA before bootstrap - Remove original
 +            // Path eulaFile = Paths.get("eula.txt");
 +            // Eula eula = new Eula(eulaFile);
 +            // Spout end - EULA before bootstrap - Remove original
-+
-             // Paper start - load config files early for access below if needed
-             org.bukkit.configuration.file.YamlConfiguration bukkitConfiguration = io.papermc.paper.configuration.PaperConfigurations.loadLegacyConfigFile((File) options.valueOf("bukkit-settings"));
-             org.bukkit.configuration.file.YamlConfiguration spigotConfiguration = io.papermc.paper.configuration.PaperConfigurations.loadLegacyConfigFile((File) options.valueOf("spigot-settings"));
-@@ -291,6 +_,8 @@
+             if (options.has("initSettings")) { // CraftBukkit
+                 // CraftBukkit start - SPIGOT-5761: Create commands.yml if not present
+                 File commandFile = (File) options.valueOf("commands-settings");
+@@ -283,6 +_,8 @@
                  );
                  return;
              }

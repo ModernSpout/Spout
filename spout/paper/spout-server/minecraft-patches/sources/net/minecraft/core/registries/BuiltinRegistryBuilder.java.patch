@@ -1,0 +1,22 @@
+--- a/net/minecraft/core/registries/BuiltinRegistryBuilder.java
++++ b/net/minecraft/core/registries/BuiltinRegistryBuilder.java
+@@ -25,8 +_,8 @@
+         }
+     }
+     // Paper end - registry api / freezing
+-    private final List<Loader> loaders = new ArrayList<>(); // Paper - registry api / freezing
+-    private final WritableRegistry<WritableRegistry<?>> registry;
++    public final List<Loader> loaders = new ArrayList<>(); // Paper - registry api / freezing // Spout - More data-driven - Minecraft registries - Make public
++    public final WritableRegistry<WritableRegistry<?>> registry; // Spout - More data-driven - Minecraft registries - Make public
+ 
+     public BuiltinRegistryBuilder(final Identifier root) {
+         this.registry = new MappedRegistry<>(ResourceKey.createRegistryKey(root), Lifecycle.stable());
+@@ -54,7 +_,7 @@
+         return this.internalRegister(name, new DefaultedMappedRegistry<>(defaultKey, name, Lifecycle.stable(), true), loader);
+     }
+ 
+-    private <T, R extends WritableRegistry<T>> R internalRegister(
++    public <T, R extends WritableRegistry<T>> R internalRegister( // Spout - Common class tweakers - Make accessible
+         final ResourceKey<? extends Registry<T>> name, final R registry, final BuiltinRegistryBuilder.RegistryBootstrap<T> loader
+     ) {
+         Bootstrap.checkBootstrapCalled(() -> "registry " + name.identifier());

@@ -8,7 +8,7 @@ import spout.gamecontent.datadriven.blocktype.SpoutBlockType;
 /**
  * The implementation for {@link BlockTypeType}.
  */
-public final class BlockTypeTypeImpl extends HolderableBase<SpoutBlockType> implements BlockTypeTypeNMS {
+public final class BlockTypeTypeImpl extends HolderableBase<SpoutBlockType, BlockTypeType> implements BlockTypeTypeNMS {
 
     public BlockTypeTypeImpl(Holder<SpoutBlockType> minecraftHolder) {
         super(minecraftHolder);

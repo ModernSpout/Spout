@@ -8,7 +8,7 @@
  import java.util.Set;
  import java.util.concurrent.CompletableFuture;
  import java.util.concurrent.CompletionStage;
-@@ -53,6 +_,8 @@
+@@ -54,6 +_,8 @@
  import net.minecraft.world.level.storage.SavedDataStorage;
  import org.jspecify.annotations.Nullable;
  import org.slf4j.Logger;
@@ -17,7 +17,7 @@
  
  public class ServerChunkCache extends ChunkSource implements ca.spottedleaf.moonrise.patches.chunk_system.world.ChunkSystemServerChunkCache { // Paper - rewrite chunk system
      private static final Logger LOGGER = LogUtils.getLogger();
-@@ -679,11 +_,14 @@
+@@ -678,11 +_,14 @@
  
      @Override
      public void onLightUpdate(final LightLayer layer, final SectionPos pos) {

@@ -1,0 +1,11 @@
+--- a/src/test/java/io/papermc/paper/configuration/EarlyGlobalConfigPreBootstrapTest.java
++++ b/src/test/java/io/papermc/paper/configuration/EarlyGlobalConfigPreBootstrapTest.java
+@@ -105,7 +_,7 @@
+             Files.createDirectories(configDir);
+             final YamlConfigurationLoader loader = ConfigurationLoaders.naturallySorted()
+                 .defaultOptions(options -> PaperConfigurations.earlyGlobalOptions(options, defaults))
+-                .path(configDir.resolve(PaperConfigurations.GLOBAL_CONFIG_FILE_NAME))
++                .path(configDir.resolve(PaperConfigurations.PAPER_GLOBAL_CONFIG_FILE_NAME)) // Spout - Configuration - Use PaperConfigurations as basis - Make sure original values are not used in unexpected places
+                 .build();
+             final ConfigurationNode node = loader.createNode();
+             node.set(GlobalConfiguration.class, defaults);

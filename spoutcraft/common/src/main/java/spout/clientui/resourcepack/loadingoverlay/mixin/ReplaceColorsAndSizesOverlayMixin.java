@@ -3,10 +3,11 @@ package spout.clientui.resourcepack.loadingoverlay.mixin;
 import com.mojang.blaze3d.platform.NativeImage;
 import net.minecraft.client.gui.screens.LoadingOverlay;
 import net.minecraft.client.renderer.texture.MipmapStrategy;
-import net.minecraft.client.renderer.texture.ReloadableTexture;
 import net.minecraft.client.renderer.texture.TextureContents;
 import net.minecraft.client.renderer.texture.TextureManager;
+import net.minecraft.client.renderer.texture.TextureProvider2d;
 import net.minecraft.client.resources.metadata.texture.TextureMetadataSection;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.ResourceManager;
 import spout.clientui.resourcepack.loadingoverlay.SpoutLogo;
 import org.spongepowered.asm.mixin.Final;
@@ -66,17 +67,20 @@ public abstract class ReplaceColorsAndSizesOverlayMixin {
 
     @Inject(method = "registerTextures", at = @At("HEAD"), cancellable = true)
     private static void spout$replaceLogo(TextureManager textureManager, CallbackInfo ci) {
-        textureManager.registerAndLoad(SpoutLogo.IDENTIFIER, new ReloadableTexture(SpoutLogo.IDENTIFIER) {
+        textureManager.registerProvider(SpoutLogo.IDENTIFIER, new TextureProvider2d() {
 
             @Override
-            public TextureContents loadContents(ResourceManager resourceManager) throws IOException {
-                try (InputStream input = SpoutLogo.openInputStream()) {
-                    return new TextureContents(NativeImage.read(input),
-                        new TextureMetadataSection(true, true, MipmapStrategy.MEAN, 0.0f));
+            public TextureContents prepareState(ResourceManager resourceManager, Identifier identifier) throws IOException {
+                try (InputStream inputStream = SpoutLogo.openInputStream()) {
+                    return new TextureContents(
+                        NativeImage.read(inputStream),
+                        new TextureMetadataSection(true, true, MipmapStrategy.MEAN, 0.0f)
+                    );
                 }
             }
 
         });
+        textureManager.getTexture(SpoutLogo.IDENTIFIER); // Load immediately, not on first use
         ci.cancel(); // Prevent vanilla logo instance from being created
     }
 

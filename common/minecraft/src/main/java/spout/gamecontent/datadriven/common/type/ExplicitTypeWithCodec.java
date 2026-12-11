@@ -1,5 +1,6 @@
 package spout.gamecontent.datadriven.common.type;
 
+import com.mojang.logging.LogUtils;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
 import com.mojang.serialization.Decoder;
@@ -13,7 +14,10 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.stream.Stream;
 import net.minecraft.resources.Identifier;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.level.block.Block;
 import org.jspecify.annotations.Nullable;
+import org.slf4j.Logger;
 import spout.gamecontent.datadriven.common.nonbuiltin.SpoutNonBuiltInResource;
 import spout.util.mojang.codec.MapInputAndOps;
 
@@ -21,6 +25,8 @@ import spout.util.mojang.codec.MapInputAndOps;
  * An implementation of {@link TypeWithCodec} defined by its codec.
  */
 public abstract class ExplicitTypeWithCodec<V, R extends SpoutNonBuiltInResource<V, ?>> implements TypeWithCodec<V, R> {
+
+    private static final Logger LOGGER = LogUtils.getLogger();
 
     protected final Identifier identifier;
     protected final MapCodec<? extends V> minecraftCodec;
@@ -41,7 +47,24 @@ public abstract class ExplicitTypeWithCodec<V, R extends SpoutNonBuiltInResource
 
             @Override
             public <T> RecordBuilder<T> encode(R input, DynamicOps<T> dynamicOps, RecordBuilder<T> recordBuilder) {
-                return ((MapCodec<V>) ExplicitTypeWithCodec.this.minecraftCodec).encode(input.getValue(), dynamicOps, recordBuilder);
+                try {
+                    return ((MapCodec<V>) ExplicitTypeWithCodec.this.minecraftCodec).encode(input.getValue(), dynamicOps, recordBuilder);
+                } catch (Throwable t) {
+                    String name = null;
+                    try {
+                        V value = input.getValue();
+                        if (value != null) {
+                            if (value instanceof Block block) {
+                                name = block.builtInRegistryHolder().key().identifier().toString();
+                            } else if (value instanceof Item item) {
+                                name = item.builtInRegistryHolder().key().identifier().toString();
+                            }
+                        }
+                    } catch (Exception _) {
+                    }
+                    LOGGER.warn("Encoding of a {}{} failed", input.type.getIdentifier(), name == null ? "" : " named " + input, t);
+                    throw t;
+                }
             }
 
             @Override

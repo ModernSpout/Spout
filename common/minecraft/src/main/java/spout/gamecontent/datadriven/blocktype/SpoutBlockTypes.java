@@ -11,7 +11,6 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.TagKey;
-import net.minecraft.util.valueproviders.IntProviders;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.AirBlock;
@@ -304,7 +303,9 @@ import spout.gamecontent.builtin.block.SandStairBlock;
 import spout.gamecontent.builtin.block.TransparentSlabBlock;
 import spout.gamecontent.builtin.block.TransparentStairBlock;
 import spout.gamecontent.builtin.block.VerticalSlabBlock;
+import spout.gamecontent.datadriven.block.AbstractCrystalClusterBlockSizeDecorator;
 import spout.gamecontent.datadriven.block.BlockCodecs;
+import spout.gamecontent.datadriven.block.DyeColorDecorator;
 import java.util.Optional;
 import java.util.function.Function;
 
@@ -321,8 +322,8 @@ public final class SpoutBlockTypes {
     public static final SpoutBlockType AIR = register("air", BlockCodecs.simpleCodec(AirBlock::new), AirBlock.class);
     public static final SpoutBlockType AMETHYST = register("amethyst", BlockCodecs.simpleCodec(AmethystBlock::new), AmethystBlock.class);
     public static final SpoutBlockType AMETHYST_CLUSTER = register("amethyst_cluster", BlockCodecs.simpleCodec(
-        Codec.FLOAT.fieldOf("height").forGetter(b -> b.height),
-        Codec.FLOAT.fieldOf("width").forGetter(b -> b.width),
+        Codec.FLOAT.fieldOf("height").forGetter(b -> ((AbstractCrystalClusterBlockSizeDecorator) b).spout$getHeight()),
+        Codec.FLOAT.fieldOf("width").forGetter(b -> ((AbstractCrystalClusterBlockSizeDecorator) b).spout$getWidth()),
         AmethystClusterBlock::new
     ), AmethystClusterBlock.class);
     public static final SpoutBlockType ANVIL = register("anvil", BlockCodecs.simpleCodec(AnvilBlock::new), AnvilBlock.class);
@@ -375,7 +376,10 @@ public final class SpoutBlockTypes {
     public static final SpoutBlockType CACTUS = register("cactus", BlockCodecs.simpleCodec(CactusBlock::new), CactusBlock.class);
     public static final SpoutBlockType CACTUS_FLOWER = register("cactus_flower", BlockCodecs.simpleCodec(CactusFlowerBlock::new), CactusFlowerBlock.class);
     public static final SpoutBlockType CAKE = register("cake", BlockCodecs.simpleCodec(CakeBlock::new), CakeBlock.class);
-    public static final SpoutBlockType CALIBRATED_SCULK_SENSOR = register("calibrated_sculk_sensor", BlockCodecs.simpleCodec(CalibratedSculkSensorBlock::new), CalibratedSculkSensorBlock.class);
+    public static final SpoutBlockType CALIBRATED_SCULK_SENSOR = register("calibrated_sculk_sensor", BlockCodecs.simpleCodec(
+        BlockCodecs.dropExperienceEntityXpRangeApp(),
+        CalibratedSculkSensorBlock::new
+    ), CalibratedSculkSensorBlock.class);
     public static final SpoutBlockType CAMPFIRE = register("campfire", BlockCodecs.simpleCodec(
         Codec.BOOL.fieldOf("spawn_particles").forGetter(b -> b.spawnParticles),
         Codec.intRange(0, 1000).fieldOf("fire_damage").forGetter(b -> b.fireDamage),
@@ -463,7 +467,7 @@ public final class SpoutBlockTypes {
     public static final SpoutBlockType DRAGON_EGG = register("dragon_egg", BlockCodecs.simpleCodec(DragonEggBlock::new), DragonEggBlock.class);
     public static final SpoutBlockType DRIED_GHAST = register("dried_ghast", BlockCodecs.simpleCodec(DriedGhastBlock::new), DriedGhastBlock.class);
     public static final SpoutBlockType DROP_EXPERIENCE = register("drop_experience", BlockCodecs.simpleCodec(
-        IntProviders.codec(0, 10).fieldOf("experience").forGetter(b -> b.xpRange),
+        BlockCodecs.dropExperienceXpRangeApp(),
         DropExperienceBlock::new
     ), DropExperienceBlock.class);
     public static final SpoutBlockType DROPPER = register("dropper", BlockCodecs.simpleCodec(DropperBlock::new), DropperBlock.class);
@@ -599,7 +603,10 @@ public final class SpoutBlockTypes {
     public static final SpoutBlockType PUMPKIN = register("pumpkin", BlockCodecs.simpleCodec(PumpkinBlock::new), PumpkinBlock.class);
     public static final SpoutBlockType RAIL = register("rail", BlockCodecs.simpleCodec(RailBlock::new), RailBlock.class);
     public static final SpoutBlockType REDSTONE_LAMP = register("redstone_lamp", BlockCodecs.simpleCodec(RedstoneLampBlock::new), RedstoneLampBlock.class);
-    public static final SpoutBlockType REDSTONE_ORE = register("redstone_ore", BlockCodecs.simpleCodec(RedStoneOreBlock::new), RedStoneOreBlock.class);
+    public static final SpoutBlockType REDSTONE_ORE = register("redstone_ore", BlockCodecs.simpleCodec(
+        BlockCodecs.dropExperienceXpRangeApp(),
+        RedStoneOreBlock::new
+    ), RedStoneOreBlock.class);
     public static final SpoutBlockType REDSTONE_TORCH = register("redstone_torch", BlockCodecs.simpleCodec(RedstoneTorchBlock::new), RedstoneTorchBlock.class);
     public static final SpoutBlockType REDSTONE_WALL_TORCH = register("redstone_wall_torch", BlockCodecs.simpleCodec(RedstoneWallTorchBlock::new), RedstoneWallTorchBlock.class);
     public static final SpoutBlockType REDSTONE_WIRE = register("redstone_wire", BlockCodecs.simpleCodec(RedstoneWireBlock::new), RedstoneWireBlock.class);
@@ -611,9 +618,18 @@ public final class SpoutBlockTypes {
     public static final SpoutBlockType SAPLING = register("sapling", BlockCodecs.saplingCodec(SaplingBlock::new), SaplingBlock.class);
     public static final SpoutBlockType SCAFFOLDING = register("scaffolding", BlockCodecs.simpleCodec(ScaffoldingBlock::new), ScaffoldingBlock.class);
     public static final SpoutBlockType SCULK = register("sculk", BlockCodecs.simpleCodec(SculkBlock::new), SculkBlock.class);
-    public static final SpoutBlockType SCULK_CATALYST = register("sculk_catalyst", BlockCodecs.simpleCodec(SculkCatalystBlock::new), SculkCatalystBlock.class);
-    public static final SpoutBlockType SCULK_SENSOR = register("sculk_sensor", BlockCodecs.simpleCodec(SculkSensorBlock::new), SculkSensorBlock.class);
-    public static final SpoutBlockType SCULK_SHRIEKER = register("sculk_shrieker", BlockCodecs.simpleCodec(SculkShriekerBlock::new), SculkShriekerBlock.class);
+    public static final SpoutBlockType SCULK_CATALYST = register("sculk_catalyst", BlockCodecs.simpleCodec(
+        BlockCodecs.dropExperienceEntityXpRangeApp(),
+        SculkCatalystBlock::new
+    ), SculkCatalystBlock.class);
+    public static final SpoutBlockType SCULK_SENSOR = register("sculk_sensor", BlockCodecs.simpleCodec(
+        BlockCodecs.dropExperienceEntityXpRangeApp(),
+        SculkSensorBlock::new
+    ), SculkSensorBlock.class);
+    public static final SpoutBlockType SCULK_SHRIEKER = register("sculk_shrieker", BlockCodecs.simpleCodec(
+        BlockCodecs.dropExperienceEntityXpRangeApp(),
+        SculkShriekerBlock::new
+    ), SculkShriekerBlock.class);
     public static final SpoutBlockType SCULK_VEIN = register("sculk_vein", BlockCodecs.simpleCodec(SculkVeinBlock::new), SculkVeinBlock.class);
     public static final SpoutBlockType SEAGRASS = register("seagrass", BlockCodecs.simpleCodec(SeagrassBlock::new), SeagrassBlock.class);
     public static final SpoutBlockType SEA_PICKLE = register("sea_pickle", BlockCodecs.simpleCodec(SeaPickleBlock::new), SeaPickleBlock.class);
@@ -639,11 +655,11 @@ public final class SpoutBlockTypes {
     public static final SpoutBlockType SPONGE = register("sponge", BlockCodecs.simpleCodec(SpongeBlock::new), SpongeBlock.class);
     public static final SpoutBlockType SPORE_BLOSSOM = register("spore_blossom", BlockCodecs.simpleCodec(SporeBlossomBlock::new), SporeBlossomBlock.class);
     public static final SpoutBlockType STAINED_GLASS = register("stained_glass", BlockCodecs.simpleCodec(
-        BlockCodecs.dyeColorApp(StainedGlassBlock::getColor),
+        BlockCodecs.dyeColorApp(b -> ((DyeColorDecorator) b).spout$getDyeColor()),
         StainedGlassBlock::new
     ), StainedGlassBlock.class);
     public static final SpoutBlockType STAINED_GLASS_PANE = register("stained_glass_pane", BlockCodecs.simpleCodec(
-        BlockCodecs.dyeColorApp(StainedGlassPaneBlock::getColor),
+        BlockCodecs.dyeColorApp(b -> ((DyeColorDecorator) b).spout$getDyeColor()),
         StainedGlassPaneBlock::new
     ), StainedGlassPaneBlock.class);
     public static final SpoutBlockType STAIR = register("stair", BlockCodecs.stairCodec(StairBlock::new), StairBlock.class);
@@ -692,8 +708,8 @@ public final class SpoutBlockTypes {
     public static final SpoutBlockType TWISTING_VINES_PLANT = register("twisting_vines_plant", BlockCodecs.simpleCodec(TwistingVinesPlantBlock::new), TwistingVinesPlantBlock.class);
     public static final SpoutBlockType UNTINTED_PARTICLE_LEAVES = register("untinted_particle_leaves", BlockCodecs.simpleCodec(
         BlockCodecs.fallingParticlesLeavesLeafParticleChanceApp(),
-        ParticleTypes.CODEC.fieldOf("leaf_particle").forGetter(e -> e.leafParticle),
-        AmbientLeavesBlockSoundPlayer.CODEC.optionalFieldOf("ambient_leaves_block_sound_player", AmbientLeavesBlockSoundPlayer.noAmbientSound()).forGetter(b -> b.ambientLeavesBlockSoundPlayer),
+        ParticleTypes.CODEC.fieldOf("leaf_particle").forGetter(b -> b.leafParticle),
+        AmbientLeavesBlockSoundPlayer.CODEC.optionalFieldOf("ambient_leaves_block_sound_player").forGetter(b -> b.ambientLeavesBlockSoundPlayer),
         UntintedParticleLeavesBlock::new
     ), UntintedParticleLeavesBlock.class);
     public static final SpoutBlockType VAULT = register("vault", BlockCodecs.simpleCodec(VaultBlock::new), VaultBlock.class);

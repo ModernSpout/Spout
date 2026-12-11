@@ -8,7 +8,7 @@ import spout.gamecontent.datadriven.itemtype.SpoutItemType;
 /**
  * The implementation for {@link ItemTypeType}.
  */
-public final class ItemTypeTypeImpl extends HolderableBase<SpoutItemType> implements ItemTypeTypeNMS {
+public final class ItemTypeTypeImpl extends HolderableBase<SpoutItemType, ItemTypeType> implements ItemTypeTypeNMS {
 
     public ItemTypeTypeImpl(Holder<SpoutItemType> minecraftHolder) {
         super(minecraftHolder);

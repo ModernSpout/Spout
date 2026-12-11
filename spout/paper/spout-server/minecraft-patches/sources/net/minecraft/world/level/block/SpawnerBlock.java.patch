@@ -1,6 +1,6 @@
 --- a/net/minecraft/world/level/block/SpawnerBlock.java
 +++ b/net/minecraft/world/level/block/SpawnerBlock.java
-@@ -15,7 +_,7 @@
+@@ -16,7 +_,7 @@
  import org.jspecify.annotations.Nullable;
  
  public class SpawnerBlock extends BaseEntityBlock {

@@ -4,7 +4,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.material.MapColor;
@@ -83,7 +83,7 @@ public final class NewContextAwareBlockProperties {
             });
             addInitializer("ladder", properties -> {
                 properties
-                    .sound(SoundType.LADDER)
+                    .sound(BlockSoundSets.LADDER)
                     .strength(0.4f)
                     .noOcclusion()
                     .forceSolidOff();
@@ -91,7 +91,7 @@ public final class NewContextAwareBlockProperties {
             addInitializer("leaves", properties -> {
                 properties
                     .mapColor(MapColor.PLANT)
-                    .sound(SoundType.GRASS)
+                    .sound(BlockSoundSets.GRASS)
                     .strength(0.2f)
                     .randomTicks()
                     .noOcclusion()
@@ -117,7 +117,7 @@ public final class NewContextAwareBlockProperties {
                 properties
                     .mapColor(MapColor.PLANT)
                     .noCollision()
-                    .sound(SoundType.GRASS)
+                    .sound(BlockSoundSets.GRASS)
                     .instabreak()
                     .randomTicks()
                     .pushReaction(PushReaction.POPPED);
@@ -131,7 +131,7 @@ public final class NewContextAwareBlockProperties {
                     .mapColor(MapColor.COLOR_LIGHT_BLUE)
                     .replaceable()
                     .noCollision()
-                    .sound(SoundType.WOOL)
+                    .sound(BlockSoundSets.WOOL)
                     .lightLevel(_ -> 10)
                     .instabreak()
                     .pushReaction(PushReaction.POPPED);
@@ -166,7 +166,7 @@ public final class NewContextAwareBlockProperties {
             addInitializer("weathering_copper_grate", properties -> { // TODO document on wiki
                 properties
                     .strength(3.0F, 6.0F)
-                    .sound(SoundType.COPPER_GRATE)
+                    .sound(BlockSoundSets.COPPER_GRATE)
                     .mapColor(MapColor.COLOR_ORANGE)
                     .noOcclusion()
                     .requiresCorrectToolForDrops()
@@ -179,7 +179,7 @@ public final class NewContextAwareBlockProperties {
             addInitializer("weathering_copper_stair", properties -> {
                 getInitializer("stair").accept(properties);
                 properties
-                    .sound(SoundType.COPPER)
+                    .sound(BlockSoundSets.COPPER)
                     .mapColor(MapColor.COLOR_ORANGE)
                     .strength(3.0f, 6.0f)
                     .instrument(NoteBlockInstrument.TRUMPET);

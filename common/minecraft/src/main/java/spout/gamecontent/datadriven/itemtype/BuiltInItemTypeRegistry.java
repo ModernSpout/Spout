@@ -29,6 +29,6 @@ public final class BuiltInItemTypeRegistry {
     /**
      * A registry for item types.
      */
-    public static final Registry<SpoutItemType> ITEM_TYPE = BuiltInRegistries.registerSimple(BuiltInItemTypeRegistryKey.ITEM_TYPE, SpoutItemTypes::bootstrap);
+    public static final Registry<SpoutItemType> ITEM_TYPE = BuiltInRegistries.BUILDER.registerSimple(BuiltInItemTypeRegistryKey.ITEM_TYPE, SpoutItemTypes::bootstrap);
 
 }

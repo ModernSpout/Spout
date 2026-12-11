@@ -14,14 +14,14 @@ authors = "Martijn Muijsers & Spoutcraft authors and contributors"
 [[dependencies."spoutcraft"]]
 modId = "neoforge"
 type = "required"
-versionRange = "[26.3,)"
+versionRange = "[26.4,)"
 ordering = "NONE"
 side = "CLIENT"
 
 [[dependencies."spoutcraft"]]
 modId = "minecraft"
 type = "required"
-versionRange = "[26.3,26.4)"
+versionRange = "[26.4,27.1)"
 ordering = "NONE"
 side = "CLIENT"
 
@@ -63,6 +63,3 @@ config = "spoutcraft.spout.gamecontent.datadriven.item.mixins.json"
 
 [[mixins]]
 config = "spoutcraft.spout.gamecontent.datadriven.mixins.json"
-
-[[mixins]]
-config = "spoutcraft.spout.gamecontent.datadriven.worldgen.tree.mixins.json"

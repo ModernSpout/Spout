@@ -6,7 +6,6 @@ import io.papermc.paper.configuration.ConfigurationPart;
 import io.papermc.paper.configuration.WorldConfiguration;
 import net.minecraft.resources.Identifier;
 import org.slf4j.Logger;
-import org.spigotmc.SpigotWorldConfig;
 import org.spongepowered.configurate.objectmapping.meta.Setting;
 
 /**
@@ -21,11 +20,9 @@ public class SpoutWorldConfiguration extends ConfigurationPart {
     private static final Logger LOGGER = LogUtils.getLogger();
     public static final int CURRENT_VERSION = 1; // (when you change the version, change the comment, so it conflicts on rebases): initial version
 
-    private transient final SpigotWorldConfig spigotConfig;
     private transient final Identifier worldKey;
 
-    public SpoutWorldConfiguration(final SpigotWorldConfig spigotConfig, final Identifier worldKey) {
-        this.spigotConfig = spigotConfig;
+    public SpoutWorldConfiguration(final Identifier worldKey) {
         this.worldKey = worldKey;
     }
 

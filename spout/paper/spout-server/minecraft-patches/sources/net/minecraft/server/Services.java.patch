@@ -9,18 +9,16 @@
          io.papermc.paper.profile.PaperFilledProfileCache filledProfileCache
      ) {}
  
-@@ -45,8 +_,8 @@
+@@ -44,7 +_,7 @@
+         GameProfileRepository profileRepository = serviceAccess.createProfileRepository();
          UserNameToIdResolver profileCache = new CachedUserNameToIdResolver(profileRepository, userCacheFile); // Paper
          // Paper start - load paper config files from cli options
-         final java.nio.file.Path legacyConfigPath = ((File) options.valueOf("paper-settings")).toPath();
--        final java.nio.file.Path configDirPath = ((File) options.valueOf("paper-settings-directory")).toPath();
--        io.papermc.paper.configuration.PaperConfigurations paperConfigurations = io.papermc.paper.configuration.PaperConfigurations.setup(legacyConfigPath, configDirPath, nameCacheDir.toPath(), (File) options.valueOf("spigot-settings"));
-+        final java.nio.file.Path configDirPath = getConfigDirPath(options); // Spout - Configuration - Load global configuration before bootstrap - Extract config dir path getter to method
-+        io.papermc.paper.configuration.PaperConfigurations.OriginalPaperConfigurations paperConfigurations = io.papermc.paper.configuration.PaperConfigurations.setup(legacyConfigPath, configDirPath, nameCacheDir.toPath(), (File) options.valueOf("spigot-settings")); // Spout - Configuration - Use PaperConfigurations as basis - Re-add original concrete class
+-        io.papermc.paper.configuration.PaperConfigurations paperConfigurations = io.papermc.paper.configuration.PaperConfigurationsInitializer.create(options);
++        io.papermc.paper.configuration.PaperConfigurations.OriginalPaperConfigurations paperConfigurations = io.papermc.paper.configuration.PaperConfigurationsInitializer.create(options); // Spout - Configuration - Use PaperConfigurations as basis - Re-add original concrete class
          PaperServices paperServices = new PaperServices(
              paperConfigurations,
              new io.papermc.paper.profile.PaperFilledProfileCache()
-@@ -63,4 +_,10 @@
+@@ -61,4 +_,10 @@
      public boolean canValidateProfileKeys() {
          return !this.servicesKeySet.keys(ServicesKeyType.PROFILE_KEY).isEmpty();
      }

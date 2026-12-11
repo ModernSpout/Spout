@@ -14,7 +14,7 @@ import java.util.List;
 /**
  * The implementation for {@link BlockStateMapping} and {@link BlockStateMappingNMS}.
  */
-public sealed abstract class BlockStateMappingImpl extends HolderableBase<spout.clientview.packetmapping.blockstate.BlockStateMapping> implements BlockStateMappingNMS permits DirectBlockStateMappingImpl, FunctionBlockStateMappingImpl {
+public sealed abstract class BlockStateMappingImpl extends HolderableBase<spout.clientview.packetmapping.blockstate.BlockStateMapping, BlockStateMapping> implements BlockStateMappingNMS permits DirectBlockStateMappingImpl, FunctionBlockStateMappingImpl {
 
     protected BlockStateMappingImpl(Holder<spout.clientview.packetmapping.blockstate.BlockStateMapping> holder) {
         super(holder);

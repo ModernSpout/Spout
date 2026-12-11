@@ -5,7 +5,7 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 /**
  * An accessor interface for {@link BlockBehaviour#getMaxVerticalOffset()}.
  */
-public interface BlockBehaviourMaxVerticalOffsetAccessor {
+public interface BlockBehaviourMaxVerticalOffsetDecorator {
 
     float spout$getMaxVerticalOffset();
 

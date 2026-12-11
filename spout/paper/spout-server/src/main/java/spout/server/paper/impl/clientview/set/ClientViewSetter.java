@@ -33,11 +33,12 @@ public final class ClientViewSetter {
     5 - Send registry entry id lists and block state registry entry id lists
     6 - 26.2 - Add emissive_rendering to BlockPropertiesCodec
     7 - 26.3 - Type of BlockBehaviour.Properties.isViewBlocking changed, PushReaction names changed, add fall_distance_reduction to BlockPropertiesCodec
-    8 - 26.3 - Add spout:directional, spout:colored_falling_slab, spout:colored_falling_stairs, spout:sand_slab, spout:sand_stairs, spout:concrete_powder_slab and spout:concrete_powder_stairs
-    9 - 26.3 - Add spout:broad_flower
+    8 - Add spout:directional, spout:colored_falling_slab, spout:colored_falling_stairs, spout:sand_slab, spout:sand_stairs, spout:concrete_powder_slab and spout:concrete_powder_stairs
+    9 - Add spout:broad_flower
+    10 - 26.4 - Add spout:breathing_amphibious_stalked_plant_stalk, spout:breathing_amphibious_stalked_plant_top, spout:cattail_stalk, spout:cattail_top and spout:long_hanging_plant
      */
-    private static final int MIN_CLIENT_MOD_PROTOCOL_VERSION = 9;
-    private static final int MAX_CLIENT_MOD_PROTOCOL_VERSION = 9;
+    private static final int MIN_CLIENT_MOD_PROTOCOL_VERSION = 10;
+    private static final int MAX_CLIENT_MOD_PROTOCOL_VERSION = 10;
 
     private static final ClientboundCustomQueryPacket CLIENT_MOD_DETECTION_PACKET = new ClientboundCustomQueryPacket(CLIENT_MOD_DETECTION_PACKET_TRANSACTION_ID, new CustomQueryPayload() {
 

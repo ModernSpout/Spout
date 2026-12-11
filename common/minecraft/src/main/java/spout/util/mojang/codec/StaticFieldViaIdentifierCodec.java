@@ -25,12 +25,18 @@ import java.util.Map;
 public class StaticFieldViaIdentifierCodec<A> implements Codec<A> {
 
     private final Class<A> typeClass;
+    private final @Nullable A defaultValue;
 
     private @Nullable Map<Identifier, A> fromKey;
     private @Nullable Map<A, Identifier> toKey;
 
     public StaticFieldViaIdentifierCodec(Class<A> typeClass) {
+        this(typeClass, null);
+    }
+
+    public StaticFieldViaIdentifierCodec(Class<A> typeClass, @Nullable A defaultValue) {
         this.typeClass = typeClass;
+        this.defaultValue = defaultValue;
     }
 
     private void initialize() {
@@ -67,7 +73,7 @@ public class StaticFieldViaIdentifierCodec<A> implements Codec<A> {
         this.initialize();
         return Identifier.CODEC.decode(ops, input).flatMap(key -> {
             A value = this.fromKey.get(key.getFirst());
-            return value != null ? DataResult.success(Pair.of(value, input)) : DataResult.error(() -> "Unknown map color: " + key);
+            return value != null ? DataResult.success(Pair.of(value, input)) : this.defaultValue != null ? DataResult.success(Pair.of(this.defaultValue, input)) : DataResult.error(() -> "Unknown " + this.typeClass.getSimpleName() + ": " + key);
         });
     }
 

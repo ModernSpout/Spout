@@ -13,7 +13,7 @@ import spout.api.clientview.model.awarenesslevel.CraftAwarenessLevel;
 /**
  * The implementation for {@link ItemStackMapping} and {@link ItemStackMappingNMS}.
  */
-public final class ItemStackMappingImpl extends HolderableBase<spout.clientview.packetmapping.itemstack.ItemStackMapping> implements ItemStackMappingNMS {
+public final class ItemStackMappingImpl extends HolderableBase<spout.clientview.packetmapping.itemstack.ItemStackMapping, ItemStackMapping> implements ItemStackMappingNMS {
 
     public ItemStackMappingImpl(Holder<spout.clientview.packetmapping.itemstack.ItemStackMapping> holder) {
         super(holder);

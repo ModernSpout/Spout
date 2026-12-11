@@ -1,18 +1,18 @@
 --- a/net/minecraft/world/level/block/state/BlockBehaviour.java
 +++ b/net/minecraft/world/level/block/state/BlockBehaviour.java
-@@ -82,7 +_,10 @@
+@@ -85,7 +_,10 @@
  import net.minecraft.world.phys.shapes.VoxelShape;
  import org.jspecify.annotations.Nullable;
  
 -public abstract class BlockBehaviour implements FeatureElement {
 +// Spout start - More data-driven - Minecraft registries - Subtypes - Implement interfaces
-+public abstract class BlockBehaviour implements FeatureElement, spout.gamecontent.datadriven.block.subtypes.BlockBehaviourMaxVerticalOffsetAccessor {
++public abstract class BlockBehaviour implements FeatureElement, spout.gamecontent.datadriven.block.subtypes.BlockBehaviourMaxVerticalOffsetDecorator {
 +    @Override public float spout$getMaxVerticalOffset() { return this.getMaxVerticalOffset(); }
 +    // Spout end - More data-driven - Minecraft registries - Subtypes - Implement interfaces
      protected static final Direction[] UPDATE_SHAPE_ORDER = new Direction[]{
          Direction.WEST, Direction.EAST, Direction.NORTH, Direction.SOUTH, Direction.DOWN, Direction.UP
      };
-@@ -352,13 +_,21 @@
+@@ -354,13 +_,21 @@
      }
  
      protected float getDestroyProgress(final BlockState state, final Player player, final BlockGetter level, final BlockPos pos) {
@@ -35,8 +35,8 @@
 +        // Spout end - Client view / Packet mapping / Block states / Apply / Breaking speed - Implement calculating destroy progress with given held item stack
      }
  
-     protected void spawnAfterBreak(final BlockState state, final ServerLevel level, final BlockPos pos, final ItemStack tool, final boolean dropExperience) {
-@@ -450,7 +_,7 @@
+     protected void spawnAfterBreak(
+@@ -458,7 +_,7 @@
          private boolean legacySolid;
          private final PushReaction pushReaction;
          private final MapColor mapColor;
@@ -45,7 +45,7 @@
          private final boolean requiresCorrectToolForDrops;
          private final boolean canOcclude;
          private final BlockBehaviour.StatePredicate isRedstoneConductor;
-@@ -836,7 +_,13 @@
+@@ -844,7 +_,13 @@
          }
  
          public float getDestroyProgress(final Player player, final BlockGetter level, final BlockPos pos) {
@@ -60,14 +60,14 @@
          }
  
          public int getDirectSignal(final BlockGetter level, final BlockPos pos, final Direction direction) {
-@@ -1193,49 +_,49 @@
+@@ -1215,47 +_,46 @@
      }
  
      public static class Properties {
--        private Function<BlockState, MapColor> mapColor = state -> MapColor.NONE;
+-        private Function<BlockState, MapColor> mapColor = var0 -> MapColor.NONE;
 -        private boolean hasCollision = true;
--        private SoundType soundType = SoundType.STONE;
--        private ToIntFunction<BlockState> lightEmission = state -> 0;
+-        private Optional<ResourceKey<BlockSoundSet>> blockSoundSet = Optional.of(BlockSoundSets.STONE);
+-        private ToIntFunction<BlockState> lightEmission = var0 -> 0;
 -        private float explosionResistance;
 -        private float destroyTime;
 -        private boolean requiresCorrectToolForDrops;
@@ -77,11 +77,10 @@
 -        private float jumpFactor = 1.0F;
 -        private float bounceRestitution;
 -        private @Nullable ResourceKey<Block> id;
-+        public static final com.mojang.serialization.Codec<net.minecraft.world.level.block.state.BlockBehaviour.Properties> CODEC = spout.gamecontent.datadriven.block.BlockPropertiesCodec.CODEC; // Spout - More data-driven - Minecraft registries - Block - Add missing properties codec implementation
-+        public Function<BlockState, MapColor> mapColor = state -> MapColor.NONE; // Spout - Common class tweakers - Make accessible
++        public Function<BlockState, MapColor> mapColor = var0 -> MapColor.NONE; // Spout - Common class tweakers - Make accessible
 +        public boolean hasCollision = true; // Spout - Common class tweakers - Make accessible
-+        public SoundType soundType = SoundType.STONE; // Spout - Common class tweakers - Make accessible
-+        public ToIntFunction<BlockState> lightEmission = state -> 0; // Spout - Common class tweakers - Make accessible
++        public Optional<ResourceKey<BlockSoundSet>> blockSoundSet = Optional.of(BlockSoundSets.STONE); // Spout - Common class tweakers - Make accessible
++        public ToIntFunction<BlockState> lightEmission = var0 -> 0; // Spout - Common class tweakers - Make accessible
 +        public float explosionResistance; // Spout - Common class tweakers - Make accessible
 +        public float destroyTime; // Spout - Common class tweakers - Make accessible
 +        public boolean requiresCorrectToolForDrops; // Spout - Common class tweakers - Make accessible
@@ -105,7 +104,7 @@
 -        private boolean forceSolidOn;
 -        private PushReaction pushReaction = PushReaction.PUSH_PULL;
 -        private boolean spawnTerrainParticles = true;
--        private NoteBlockInstrument instrument = NoteBlockInstrument.HARP;
+-        private NoteBlockInstrument instrument = NoteBlock.DEFAULT_INSTRUMENT;
 -        private boolean replaceable;
 +        public boolean canOcclude = true; // Spout - Common class tweakers - Make accessible
 +        public boolean isAir; // Spout - Common class tweakers - Make accessible
@@ -117,27 +116,25 @@
 +        public boolean forceSolidOn; // Spout - Common class tweakers - Make accessible
 +        public PushReaction pushReaction = PushReaction.PUSH_PULL; // Spout - Common class tweakers - Make accessible
 +        public boolean spawnTerrainParticles = true; // Spout - Common class tweakers - Make accessible
-+        public NoteBlockInstrument instrument = NoteBlockInstrument.HARP; // Spout - Common class tweakers - Make accessible
++        public NoteBlockInstrument instrument = NoteBlock.DEFAULT_INSTRUMENT; // Spout - Common class tweakers - Make accessible
 +        public boolean replaceable; // Spout - Common class tweakers - Make accessible
-         private BlockBehaviour.StateArgumentPredicate<EntityType<?>> isValidSpawn = (state, level, pos, entityType) -> state.isFaceSturdy(
-                 level, pos, Direction.UP
-             )
+         private BlockBehaviour.StateArgumentPredicate<EntityType<?>> isValidSpawn = (state, level, pos, var3) -> state.isFaceSturdy(level, pos, Direction.UP)
              && state.getLightEmission() < 14;
 -        private BlockBehaviour.StatePredicate isRedstoneConductor = BlockBehaviour.BlockStateBase::isCollisionShapeFullBlock;
 -        private BlockBehaviour.StatePredicate isSuffocating = (state, level, pos) -> state.is(BlockTags.CAUSES_SUFFOCATION)
 -            && state.isCollisionShapeFullBlock(level, pos);
 -        private BlockBehaviour.StateArgumentPredicate<AABB> isViewBlocking = (state, level, pos, var4) -> this.isSuffocating.test(state, level, pos);
--        private BlockBehaviour.PostProcess postProcess = (state, level, pos) -> null;
+-        private BlockBehaviour.PostProcess postProcess = (var0, var1, var2) -> null;
 -        private Predicate<BlockState> emissiveRendering = var0 -> false;
 -        private boolean dynamicShape;
 -        private FeatureFlagSet requiredFeatures = FeatureFlags.VANILLA_SET;
 -        private BlockBehaviour.@Nullable OffsetFunction offsetFunction;
 -        private float fallDistanceReduction;
 +        public BlockBehaviour.StatePredicate isRedstoneConductor = BlockBehaviour.BlockStateBase::isCollisionShapeFullBlock; // Spout - Common class tweakers - Make accessible
-+        public BlockBehaviour.StatePredicate isSuffocating = spout.gamecontent.datadriven.block.subtypes.KnownStatePredicate.CAUSES_SUFFOCATION; // Spout - Common class tweakers - Make accessible // Spout - More data-driven - Minecraft registries - Types - Properties serialization - Make block state predicate properties serializable
-+        public BlockBehaviour.StateArgumentPredicate<AABB> isViewBlocking = new spout.gamecontent.datadriven.block.subtypes.KnownStateAABBPredicate.Via(spout.gamecontent.datadriven.block.subtypes.KnownStatePredicate.wrap(this.isSuffocating)); // Spout - Common class tweakers - Make accessible
-+        public BlockBehaviour.PostProcess postProcess = (state, level, pos) -> null; // Spout - Common class tweakers - Make accessible
-+        public Predicate<BlockState> emissiveRendering = var0 -> false; // Spout - Common class tweakers - Make accessible // Spout - More data-driven - Minecraft registries - Types - Properties serialization - Make block state predicate properties serializable
++        public BlockBehaviour.StatePredicate isSuffocating = spout.gamecontent.datadriven.block.subtypes.KnownStatePredicate.CAUSES_SUFFOCATION_AND_IS_COLLISION_SHAPE_FULL_BLOCK; // Spout - Common class tweakers - Make accessible // Spout - More data-driven - Minecraft registries - Types - Properties serialization - Make block state predicate properties serializable
++        public BlockBehaviour.StateArgumentPredicate<AABB> isViewBlocking = new spout.gamecontent.datadriven.block.subtypes.KnownStateAABBPredicate.Via(spout.gamecontent.datadriven.block.subtypes.KnownStatePredicate.wrap(this.isSuffocating)); // Spout - Common class tweakers - Make accessible // Spout - More data-driven - Minecraft registries - Types - Properties serialization - Make block state predicate properties serializable
++        public BlockBehaviour.PostProcess postProcess = (var0, var1, var2) -> null; // Spout - Common class tweakers - Make accessible
++        public Predicate<BlockState> emissiveRendering = var0 -> false; // Spout - Common class tweakers - Make accessible
 +        public boolean dynamicShape; // Spout - Common class tweakers - Make accessible
 +        public FeatureFlagSet requiredFeatures = FeatureFlags.VANILLA_SET; // Spout - Common class tweakers - Make accessible
 +        public BlockBehaviour.@Nullable OffsetFunction offsetFunction; // Spout - Common class tweakers - Make accessible
@@ -145,7 +142,7 @@
  
          private Properties() {
          }
-@@ -1529,7 +_,7 @@
+@@ -1549,7 +_,7 @@
      }
  
      @FunctionalInterface

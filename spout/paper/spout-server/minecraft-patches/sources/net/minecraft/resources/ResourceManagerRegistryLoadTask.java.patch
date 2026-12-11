@@ -1,15 +1,15 @@
 --- a/net/minecraft/resources/ResourceManagerRegistryLoadTask.java
 +++ b/net/minecraft/resources/ResourceManagerRegistryLoadTask.java
-@@ -42,7 +_,7 @@
+@@ -43,7 +_,7 @@
  
      @Override
-     public CompletableFuture<?> load(final RegistryOps.RegistryInfoLookup context, final Executor executor) {
+     public CompletableFuture<?> load(final HolderGetter.Provider context, final Executor executor) {
 -        FileToIdConverter lister = FileToIdConverter.registry(this.registryKey());
-+        FileToIdConverter lister = spout.server.paper.impl.moredatadriven.datapack.DifferentDataPackRegistryDirectoryNames.getFileToIdConverter(registry); // Spout - More data-driven - Data pack - Allow directory name to be different than registry path
++        FileToIdConverter lister = spout.server.paper.impl.moredatadriven.datapack.DifferentDataPackRegistryDirectoryNames.getFileToIdConverter(this.registry); // Spout - More data-driven - Data pack - Allow directory name to be different than registry path
          final io.papermc.paper.registry.data.util.Conversions conversions = new io.papermc.paper.registry.data.util.Conversions(context); // Paper - create conversions
          return CompletableFuture.<Map<Identifier, Resource>>supplyAsync(() -> lister.listMatchingResources(this.resourceManager), executor)
              .thenCompose(
-@@ -65,6 +_,7 @@
+@@ -66,6 +_,7 @@
              )
              .thenAcceptAsync(
                  loadedEntries -> {
@@ -17,7 +17,7 @@
                      this.registerElements(loadedEntries.entrySet().stream().sorted(Entry.comparingByKey()).map(Entry::getValue), conversions);
                      io.papermc.paper.registry.PaperRegistryAccess.instance().lockReferenceHolders(this.registryKey()); // Paper - lock reference holders
                      io.papermc.paper.registry.PaperRegistryListenerManager.INSTANCE.runFreezeListeners(this.registryKey(), conversions); // Paper - run pre-freeze listeners
-@@ -73,6 +_,7 @@
+@@ -74,6 +_,7 @@
                      );
                      Map<TagKey<T>, List<Holder<T>>> pendingTags = TagLoader.loadTagsForRegistry(this.resourceManager, this.registryKey(), tagElementLookup, this.registry, this.cause); // Paper - tag lifecycle - add registry, cause
                      this.registerTags(pendingTags);

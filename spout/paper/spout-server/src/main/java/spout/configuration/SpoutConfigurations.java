@@ -1,28 +1,20 @@
 package spout.configuration;
 
 import com.mojang.logging.LogUtils;
-import io.leangen.geantyref.TypeToken;
 import io.papermc.paper.configuration.Configurations;
 import io.papermc.paper.configuration.PaperConfigurations;
-import io.papermc.paper.configuration.serializer.ServerboundPacketClassSerializer;
-import io.papermc.paper.configuration.serializer.registry.RegistryValueSerializer;
-import io.papermc.paper.configuration.transformation.Transformations;
 import java.io.IOException;
 import java.nio.file.Path;
-import java.util.List;
 import joptsimple.OptionSet;
-import net.minecraft.core.RegistryAccess;
-import net.minecraft.core.component.DataComponentType;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.server.Services;
+import net.minecraft.server.dedicated.DedicatedServer;
 import net.minecraft.server.level.ServerLevel;
+import org.geysermc.configurate.yaml.YamlConfigurationLoader;
 import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 import org.spongepowered.configurate.ConfigurateException;
 import org.spongepowered.configurate.ConfigurationNode;
 import org.spongepowered.configurate.ConfigurationOptions;
-import org.spongepowered.configurate.transformation.ConfigurationTransformation;
-import org.spongepowered.configurate.yaml.YamlConfigurationLoader;
 
 /**
  * The configurations for Spout. The instance can be set up before bootstrap,
@@ -47,7 +39,7 @@ public final class SpoutConfigurations extends PaperConfigurations<SpoutGlobalCo
             }
             final Path configDirPath = Services.getConfigDirPath(optionSet);
             try {
-                INSTANCE = setup(configDirPath);
+                INSTANCE = setupSpout(configDirPath);
             } catch (Exception e) {
                 throw new RuntimeException(e);
             }
@@ -124,41 +116,44 @@ public final class SpoutConfigurations extends PaperConfigurations<SpoutGlobalCo
     }
 
     @Override
-    protected YamlConfigurationLoader.Builder createGlobalLoaderBuilder(RegistryAccess registryAccess) {
-        return super.createGlobalLoaderBuilder(registryAccess)
-            .defaultOptions((options) -> defaultGlobalOptions(registryAccess, options));
+    protected YamlConfigurationLoader.Builder createLoaderBuilder() {
+        return super.createLoaderBuilder()
+            .defaultOptions(SpoutConfigurations::defaultOptions);
     }
 
-    private static ConfigurationOptions defaultGlobalOptions(RegistryAccess registryAccess, ConfigurationOptions options) {
+    private static ConfigurationOptions defaultOptions(ConfigurationOptions options) {
         return options
-            .header(SPOUT_GLOBAL_HEADER)
-            .serializers(builder -> builder
-                .register(new ServerboundPacketClassSerializer())
-                .register(new RegistryValueSerializer<>(new TypeToken<DataComponentType<?>>() {
-                }, registryAccess, Registries.DATA_COMPONENT_TYPE, false))
-            );
+            .header(SPOUT_GLOBAL_HEADER);
     }
 
     @Override
-    public SpoutGlobalConfiguration initializeGlobalConfiguration(final @Nullable RegistryAccess registryAccess) throws ConfigurateException {
+    public SpoutGlobalConfiguration initializeGlobalConfiguration(final @Nullable DedicatedServer server) throws ConfigurateException {
         LOGGER.info("Initializing Spout global configuration...");
-        SpoutGlobalConfiguration configuration = super.initializeGlobalConfiguration(registryAccess);
+        SpoutGlobalConfiguration configuration = super.initializeGlobalConfiguration(server);
         SpoutGlobalConfiguration.set(configuration);
         return configuration;
     }
 
     @Override
-    protected ContextMap.Builder createDefaultContextMap(final RegistryAccess registryAccess) {
-        return super.createDefaultContextMap(registryAccess)
-            .put(PaperConfigurations.SPIGOT_WORLD_CONFIG_CONTEXT_KEY, PaperConfigurations.SPIGOT_WORLD_DEFAULTS);
+    protected ContextMap.Builder createGlobalContextMap(final @Nullable DedicatedServer server) {
+        if (server == null) return ContextMap.builder();
+        return super.createGlobalContextMap(server);
     }
 
     @Override
     protected SpoutWorldConfiguration createWorldConfigInstance(ContextMap contextMap) {
-        return new SpoutWorldConfiguration(
-            contextMap.require(PaperConfigurations.SPIGOT_WORLD_CONFIG_CONTEXT_KEY).get(),
-            contextMap.require(Configurations.WORLD_KEY)
-        );
+        return WORLD_CONFIG_INSTANCES.computeIfAbsent(contextMap, map -> new SpoutWorldConfiguration(map.require(Configurations.WORLD_KEY)));
+    }
+
+    @Override
+    protected YamlConfigurationLoader.Builder createGlobalLoaderBuilder(final ContextMap contextMap) {
+        return this.createLoaderBuilder()
+            .defaultOptions(SpoutConfigurations::defaultOptions);
+    }
+
+    @Override
+    protected SpoutWorldConfiguration getConfigForLevel(final ServerLevel level) {
+        return level.spoutConfig();
     }
 
     @Override
@@ -169,24 +164,20 @@ public final class SpoutConfigurations extends PaperConfigurations<SpoutGlobalCo
     }
 
     @Override
-    protected void applyGlobalConfigTransformations(ConfigurationNode node) throws ConfigurateException {
+    protected void applyGlobalConfigTransformations(final ContextMap contextMap, final ConfigurationNode node) throws ConfigurateException {
         // Not needed now
         // When needed in future due to backwards-incompatible configuration changes,
         // use PaperConfigurations#applyGlobalConfigTransformations as template
     }
 
-    private static final List<Transformations.DefaultsAware> DEFAULT_AWARE_TRANSFORMATIONS = List.of(
-    );
-
     @Override
     protected void applyDefaultsAwareWorldConfigTransformations(final ContextMap contextMap, final ConfigurationNode worldNode, final ConfigurationNode defaultsNode) throws ConfigurateException {
-        final ConfigurationTransformation.Builder builder = ConfigurationTransformation.builder();
-        // ADD FUTURE TRANSFORMS HERE (these transforms run after the defaults have been merged into the node)
-        DEFAULT_AWARE_TRANSFORMATIONS.forEach(transform -> transform.apply(builder, contextMap, defaultsNode));
-        builder.build().apply(worldNode);
+        // Not needed now
+        // When needed in future due to backwards-incompatible configuration changes,
+        // use PaperConfigurations#applyDefaultsAwareWorldConfigTransformations as template
     }
 
-    public static SpoutConfigurations setup(final Path configDir) throws Exception {
+    public static SpoutConfigurations setupSpout(final Path configDir) throws Exception {
         try {
             PaperConfigurations.createDirectoriesSymlinkAware(configDir);
             return new SpoutConfigurations(configDir);
@@ -194,4 +185,5 @@ public final class SpoutConfigurations extends PaperConfigurations<SpoutGlobalCo
             throw new RuntimeException("Could not setup " + SpoutConfigurations.class.getSimpleName(), ex);
         }
     }
+
 }

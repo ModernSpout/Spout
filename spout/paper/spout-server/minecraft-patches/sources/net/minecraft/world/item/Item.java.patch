@@ -1,6 +1,6 @@
 --- a/net/minecraft/world/item/Item.java
 +++ b/net/minecraft/world/item/Item.java
-@@ -109,11 +_,11 @@
+@@ -111,11 +_,11 @@
  import org.jspecify.annotations.Nullable;
  import org.slf4j.Logger;
  
@@ -14,7 +14,7 @@
      public static final Codec<Holder<Item>> CODEC_WITH_BOUND_COMPONENTS = CODEC.validate(
          item -> !item.areComponentsBound()
              ? DataResult.error(() -> "Item " + item.getRegisteredName() + " does not have components yet")
-@@ -136,6 +_,71 @@
+@@ -138,6 +_,71 @@
          return item == null ? 0 : BuiltInRegistries.ITEM.getId(item);
      }
  
@@ -99,7 +99,7 @@
      public int getDefaultMaxStackSize() {
          return this.components().getOrDefault(DataComponents.MAX_STACK_SIZE, 1);
      }
-@@ -389,15 +_,20 @@
+@@ -389,13 +_,18 @@
          return false;
      }
  
@@ -112,10 +112,8 @@
 +        // Spout end - More data-driven - Minecraft registries - Item - Implement interfaces
          private static final DependantName<Item, String> BLOCK_DESCRIPTION_ID = id -> Util.makeDescriptionId("block", id.identifier());
          private static final DependantName<Item, String> ITEM_DESCRIPTION_ID = id -> Util.makeDescriptionId("item", id.identifier());
--        private DataComponentInitializers.Initializer<Item> componentInitializer = (builder, var1, var2) -> builder.addAll(
-+        public DataComponentInitializers.Initializer<Item> componentInitializer = (builder, var1, var2) -> builder.addAll( // Spout - Common class tweakers - Make accessible
-             DataComponents.COMMON_ITEM_COMPONENTS
-         );
+-        private DataComponentInitializers.Initializer<Item> componentInitializer = (builder, context, var2) -> initDefault(builder, context);
++        public DataComponentInitializers.Initializer<Item> componentInitializer = (builder, context, var2) -> initDefault(builder, context); // Spout - Common class tweakers - Make accessible
          private @Nullable ItemStackTemplate craftingRemainingItem;
 -        private FeatureFlagSet requiredFeatures = FeatureFlags.VANILLA_SET;
 -        private @Nullable ResourceKey<Item> id;
@@ -124,7 +122,7 @@
          private DependantName<Item, String> descriptionId = ITEM_DESCRIPTION_ID;
          private final DependantName<Item, Identifier> model = ResourceKey::identifier;
  
-@@ -704,6 +_,17 @@
+@@ -701,6 +_,17 @@
              this.componentInitializer = this.componentInitializer.add(type, value);
              return this;
          }

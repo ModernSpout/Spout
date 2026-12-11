@@ -1,6 +1,6 @@
 --- a/net/minecraft/network/protocol/game/ClientboundBlockUpdatePacket.java
 +++ b/net/minecraft/network/protocol/game/ClientboundBlockUpdatePacket.java
-@@ -11,7 +_,27 @@
+@@ -10,7 +_,26 @@
  import net.minecraft.world.level.block.state.BlockState;
  
  public class ClientboundBlockUpdatePacket implements Packet<ClientGamePacketListener> {
@@ -8,24 +8,23 @@
 +    // Spout start - Block mapping - Implementation part - Apply to single block update
 +    public static final StreamCodec<RegistryFriendlyByteBuf, ClientboundBlockUpdatePacket> STREAM_CODEC = new StreamCodec<>() {
 +
-+        private static final StreamCodec<io.netty.buffer.ByteBuf, BlockState> BLOCK_STATE_CODEC = ByteBufCodecs.idMapper(Block.BLOCK_STATE_REGISTRY);
-+
 +        @Override
 +        public void encode(RegistryFriendlyByteBuf buffer, ClientboundBlockUpdatePacket value) {
 +            BlockPos pos = value.getPos();
 +            BlockPos.STREAM_CODEC.encode(buffer, pos);
-+            spout.clientview.packetmapping.blockstate.apply.BlockStateMappingsApplicationContext context = new spout.clientview.packetmapping.blockstate.apply.BlockStateMappingsApplicationContext(buffer.getClientViewOrFallback(), true, pos.getX(), pos.getY(), pos.getZ());
-+            BLOCK_STATE_CODEC.encode(buffer, spout.clientview.packetmapping.blockstate.apply.BlockStateInPacketMapper.get().apply(value.getBlockState(), context));
++            spout.clientview.packetmapping.blockstate.apply.BlockStateMappingsApplicationContext spout$context = new spout.clientview.packetmapping.blockstate.apply.BlockStateMappingsApplicationContext(buffer.getClientViewOrFallback(), true, pos.getX(), pos.getY(), pos.getZ());
++            BlockState spout$mappedBlockState = spout.clientview.packetmapping.blockstate.apply.BlockStateInPacketMapper.get().apply(value.getBlockState(), spout$context);
++            net.minecraft.world.level.block.Block.spout$UNMAPPED_BLOCK_STATE_REGISTRY_STREAM_CODEC.encode(buffer, spout$mappedBlockState);
 +        }
 +
 +        @Override
 +        public ClientboundBlockUpdatePacket decode(RegistryFriendlyByteBuf buffer) {
-+            return UNMAPPED_STREAM_CODEC.decode(buffer);
++            return spout$UNMAPPED_STREAM_CODEC.decode(buffer);
 +        }
 +
 +    };
-+    public static final StreamCodec<RegistryFriendlyByteBuf, ClientboundBlockUpdatePacket> UNMAPPED_STREAM_CODEC = StreamCodec.composite(
++    public static final StreamCodec<RegistryFriendlyByteBuf, ClientboundBlockUpdatePacket> spout$UNMAPPED_STREAM_CODEC = StreamCodec.composite(
 +        // Spout end - Block mapping - Implementation part - Apply to single block update
          BlockPos.STREAM_CODEC,
          ClientboundBlockUpdatePacket::getPos,
-         ByteBufCodecs.idMapper(Block.BLOCK_STATE_REGISTRY),
+         Block.BLOCK_STATE_REGISTRY_STREAM_CODEC,

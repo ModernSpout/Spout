@@ -1,6 +1,6 @@
 --- a/net/minecraft/world/level/block/Blocks.java
 +++ b/net/minecraft/world/level/block/Blocks.java
-@@ -49,12 +_,12 @@
+@@ -52,12 +_,12 @@
  import net.minecraft.world.phys.AABB;
  
  public class Blocks {
@@ -16,16 +16,7 @@
          for (AABB outlineBox : state.getOcclusionShape().toAabbs()) {
              if (outlineBox.move(blockPos).intersects(nearPlaneBox)) {
                  return true;
-@@ -2138,7 +_,7 @@
-             .strength(0.1F)
-             .requiresCorrectToolForDrops()
-             .sound(SoundType.SNOW)
--            .isViewBlocking((state, level, pos, aabb) -> state.getValue(SnowLayerBlock.LAYERS) >= 8)
-+            .isViewBlocking(new spout.gamecontent.datadriven.block.subtypes.KnownStateAABBPredicate.Via(spout.gamecontent.datadriven.block.subtypes.KnownStatePredicate.MAX_SNOW_LAYERS)) // Spout - More data-driven - Minecraft registries - Types - Properties serialization - Make block state predicate properties serializable
-             .pushReaction(PushReaction.POPPED)
-     );
-     public static final Block ICE = register(
-@@ -5780,7 +_,7 @@
+@@ -5741,7 +_,7 @@
          return blockState -> blockState.getValue(BlockStateProperties.WATERLOGGED) ? MapColor.WATER : mapColor;
      }
  
@@ -34,7 +25,7 @@
          return false;
      }
  
-@@ -5788,7 +_,7 @@
+@@ -5749,7 +_,7 @@
          return true;
      }
  
@@ -43,25 +34,25 @@
          return entityType == EntityTypes.OCELOT || entityType == EntityTypes.PARROT;
      }
  
-@@ -5802,14 +_,14 @@
+@@ -5763,14 +_,14 @@
      }
  
      private static BlockBehaviour.Properties netherStemProperties(final MapColor mapColor) {
--        return BlockBehaviour.Properties.of().mapColor(state -> mapColor).instrument(NoteBlockInstrument.BASS).strength(2.0F).sound(SoundType.STEM);
-+        return BlockBehaviour.Properties.of().mapColor(mapColor).instrument(NoteBlockInstrument.BASS).strength(2.0F).sound(SoundType.STEM); // Spout - More data-driven - Minecraft registries - Types - Properties serialization - Make map color property serializable
+-        return BlockBehaviour.Properties.of().mapColor(state -> mapColor).instrument(NoteBlockInstrument.BASS).strength(2.0F).sound(BlockSoundSets.STEM);
++        return BlockBehaviour.Properties.of().mapColor(mapColor).instrument(NoteBlockInstrument.BASS).strength(2.0F).sound(BlockSoundSets.STEM); // Spout - More data-driven - Minecraft registries - Types - Properties serialization - Make map color property serializable
      }
  
 -    private static boolean always(final BlockState state, final BlockGetter blockGetter, final BlockPos blockPos) {
-+    public static boolean always(BlockState state, BlockGetter level, BlockPos pos) { // Spout - More data-driven - Minecraft registries - Types - Properties serialization - Make block state predicate properties serializable - Make public
++    public static boolean always(final BlockState state, final BlockGetter blockGetter, final BlockPos blockPos) { // Spout - More data-driven - Minecraft registries - Types - Properties serialization - Make block state predicate properties serializable - Make public
          return true;
      }
  
 -    private static boolean never(final BlockState state, final BlockGetter blockGetter, final BlockPos blockPos) {
-+    public static boolean never(BlockState state, BlockGetter level, BlockPos pos) { // Spout - More data-driven - Minecraft registries - Types - Properties serialization - Make block state predicate properties serializable - Make public
++    public static boolean never(final BlockState state, final BlockGetter blockGetter, final BlockPos blockPos) { // Spout - More data-driven - Minecraft registries - Types - Properties serialization - Make block state predicate properties serializable - Make public
          return false;
      }
  
-@@ -5924,6 +_,13 @@
+@@ -5885,6 +_,13 @@
          final ResourceKey<Block> id, final Function<BlockBehaviour.Properties, Block> factory, final BlockBehaviour.Properties properties
      ) {
          Block block = factory.apply(properties.setId(id));
@@ -75,7 +66,7 @@
          return Registry.register(BuiltInRegistries.BLOCK, id, block);
      }
  
-@@ -5943,7 +_,7 @@
+@@ -5904,7 +_,7 @@
              for (Block block : BuiltInRegistries.BLOCK) {
                  boolean first = true;
                  for (BlockState state : block.getStateDefinition().getPossibleStates()) {
@@ -84,7 +75,7 @@
                      if (first) {
                          first = false;
                          state.initCache();
-@@ -5955,6 +_,7 @@
+@@ -5916,6 +_,7 @@
              // Make sure this stays as a method reference, else the synthetic lambda method makes this blow up
              statesToInit.parallelStream().forEach(BlockBehaviour.BlockStateBase::initCache);
              // Paper end - Perf: Optimize block state cache initialization

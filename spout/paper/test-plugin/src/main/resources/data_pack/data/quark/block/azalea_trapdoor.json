@@ -1,6 +1,6 @@
 {
   "type": "minecraft:trapdoor",
-  "block_set_type": "birch",
+  "block_set_type": "default_wood",
   "properties": {
     "map_color": "minecraft:color_light_green",
     "sound_type": "minecraft:wood",

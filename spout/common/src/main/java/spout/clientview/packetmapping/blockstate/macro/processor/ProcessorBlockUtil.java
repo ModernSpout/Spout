@@ -125,8 +125,8 @@ public final class ProcessorBlockUtil {
         }
         // Sound
         int soundCompare = -Boolean.compare(
-            from.getSoundType() == proxyCandidate1.getSoundType(),
-            from.getSoundType() == proxyCandidate2.getSoundType()
+            from.getSounds().equals(proxyCandidate1.getSounds()),
+            from.getSounds().equals(proxyCandidate2.getSounds())
         );
         if (soundCompare != 0) {
             return soundCompare;

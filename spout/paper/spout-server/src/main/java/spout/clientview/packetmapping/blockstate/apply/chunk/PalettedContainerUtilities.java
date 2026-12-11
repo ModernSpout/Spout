@@ -31,22 +31,22 @@ public final class PalettedContainerUtilities {
             // Direct
             headerSize = 0;
         }
-        storageSize = getBitStorageSizeInBytes(isBiomes, bitsPerEntry);
+        storageSize = getBitStorageSizeInBytes(/*isBiomes, */bitsPerEntry);
         return 1 + headerSize + storageSize;
     }
 
     /**
      * Computes the size in bytes of the bit storage of a paletted container with the given number of bits per entry.
      *
-     * @param isBiomes     Whether the paletted container contains biomes.
+     * // @param isBiomes     Whether the paletted container contains biomes.
      * @param bitsPerEntry The number of bits per entry. This must be a valid amount,
      *                     e.g. 0, [4,8] or {@link BlockStateInChunkPacketMapper#globalPaletteBitsPerEntry} for block states.
      */
-    public static int getBitStorageSizeInBytes(boolean isBiomes, byte bitsPerEntry) {
+    public static int getBitStorageSizeInBytes(/*boolean isBiomes, */byte bitsPerEntry) {
         if (bitsPerEntry == 0) {
             return 0;
         }
-        return BitStorageUtilities.getSizeInBytes(isBiomes ? 64 : 4096, bitsPerEntry);
+        return BitStorageUtilities.getSizeInBytes(/*isBiomes ? 4096 : */4096, bitsPerEntry);
     }
 
     /**
@@ -87,7 +87,7 @@ public final class PalettedContainerUtilities {
                 }
             }
             // Indirect or direct
-            int bytesToCopy = getBitStorageSizeInBytes(isBiomes, bitsPerEntry);
+            int bytesToCopy = getBitStorageSizeInBytes(/*isBiomes, */bitsPerEntry);
             if (doWrite) {
                 writer.writeBytesFromReader(bytesToCopy);
             } else {

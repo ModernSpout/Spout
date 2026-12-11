@@ -1,14 +1,14 @@
 --- a/net/minecraft/server/network/ServerLoginPacketListenerImpl.java
 +++ b/net/minecraft/server/network/ServerLoginPacketListenerImpl.java
-@@ -238,6 +_,7 @@
- 
+@@ -250,6 +_,7 @@
      private void finishLoginAndWaitForClient(final GameProfile gameProfile) {
+         byte optionsToEnable = this.loginFinishedPacketEnableOptions();
          this.state = ServerLoginPacketListenerImpl.State.PROTOCOL_SWITCHING;
 +        this.connection.clientViewSetter.sendClientModDetectionPacket(); // Spout - Client view - Set - Detect client mod
-         this.connection.send(new ClientboundLoginFinishedPacket(gameProfile, this.server.getConnection().getSessionId()));
+         this.connection.send(new ClientboundLoginFinishedPacket(gameProfile, this.server.getConnection().getSessionId(), optionsToEnable));
          this.server.services().paper().filledProfileCache().add(gameProfile); // Paper - update profile cache
      }
-@@ -369,6 +_,7 @@
+@@ -425,6 +_,7 @@
  
      @Override
      public void handleCustomQueryPacket(final ServerboundCustomQueryAnswerPacket packet) {

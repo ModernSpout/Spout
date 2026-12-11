@@ -1,23 +1,22 @@
 --- a/net/minecraft/world/level/block/Block.java
 +++ b/net/minecraft/world/level/block/Block.java
-@@ -24,7 +_,6 @@
- import net.minecraft.core.BlockPos;
- import net.minecraft.core.Direction;
- import net.minecraft.core.Holder;
--import net.minecraft.core.IdMapper;
- import net.minecraft.core.registries.BuiltInRegistries;
- import net.minecraft.network.chat.Component;
- import net.minecraft.network.chat.MutableComponent;
-@@ -78,7 +_,7 @@
+@@ -81,8 +_,14 @@
  public class Block extends BlockBehaviour implements ItemLike {
      private static final Logger LOGGER = LogUtils.getLogger();
      private final Holder.Reference<Block> builtInRegistryHolder = BuiltInRegistries.BLOCK.createIntrusiveHolder(this);
 -    public static final IdMapper<BlockState> BLOCK_STATE_REGISTRY = new IdMapper<>();
 +    public static final spout.gamecontent.datadriven.block.registry.BlockStateRegistry BLOCK_STATE_REGISTRY = spout.gamecontent.datadriven.block.registry.BlockStateRegistry.get(); // Spout - More data-driven - Minecraft registries - Custom registries for blocks and items
-     private static final LoadingCache<VoxelShape, Boolean> SHAPE_FULL_BLOCK_CACHE = CacheBuilder.newBuilder()
-         .maximumSize(512L)
-         .weakKeys()
-@@ -136,6 +_,71 @@
+     public static final StreamCodec<RegistryFriendlyByteBuf, BlockState> BLOCK_STATE_REGISTRY_STREAM_CODEC = ByteBufCodecs.idMapper(
++            // Spout start - Client view / Packet mapping / Block states / Apply to block states registry
++            BLOCK_STATE_REGISTRY::byIdOrThrow, spout.clientview.packetmapping.blockstate.apply.MappedBlockStateRegistry.get()::getIdOrThrow
++        )
++        .cast();
++    public static final StreamCodec<RegistryFriendlyByteBuf, BlockState> spout$UNMAPPED_BLOCK_STATE_REGISTRY_STREAM_CODEC = ByteBufCodecs.idMapper(
++            // Spout end - Client view / Packet mapping / Block states / Apply to block states registry
+             BLOCK_STATE_REGISTRY::byIdOrThrow, BLOCK_STATE_REGISTRY::getIdOrThrow
+         )
+         .cast();
+@@ -143,6 +_,71 @@
          map.defaultReturnValue((byte)127);
          return map;
      });

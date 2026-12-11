@@ -9,13 +9,13 @@ import spout.gamecontent.datadriven.common.registry.bootstrap.SpoutBuiltInDataDr
 
 /**
  * Extends {@link BuiltInRegistries#bootStrap()}
- * to include the {@link BuiltInSpoutMoreDataDrivenRegistries}.
+ * to include the {@link SpoutBuiltInDataDrivenRegistryBootstrap}.
  */
 @Mixin(BuiltInRegistries.class)
 public abstract class IncludeSpoutBootstrapBuiltInRegistriesMixin {
 
     @Inject(
-        method = "createContents",
+        method = "bootStrap",
         at = @At("HEAD")
     )
     private static void onCreateContents(CallbackInfo ci) {

@@ -1,0 +1,11 @@
+--- a/src/main/java/io/papermc/paper/configuration/type/fallback/FallbackValueSerializer.java
++++ b/src/main/java/io/papermc/paper/configuration/type/fallback/FallbackValueSerializer.java
+@@ -46,7 +_,7 @@
+         return item.serialize();
+     }
+ 
+-    public static FallbackValueSerializer create(final WorldConfiguration config, final Supplier<MinecraftServer> server) {
++    public static <W> FallbackValueSerializer create(final W config, final Supplier<MinecraftServer> server) { // Spout - Configuration - Use PaperConfigurations as basis - Make PaperConfigurations abstract
+         return new FallbackValueSerializer(Map.of(FallbackValue.WORLD_CONFIG, config, FallbackValue.MINECRAFT_SERVER, server));
+     }
+ }

@@ -1,17 +1,19 @@
 --- a/net/minecraft/network/codec/ByteBufCodecs.java
 +++ b/net/minecraft/network/codec/ByteBufCodecs.java
-@@ -779,7 +_,13 @@
+@@ -788,6 +_,16 @@
      }
  
      static <T> StreamCodec<RegistryFriendlyByteBuf, Holder<T>> holderRegistry(final ResourceKey<? extends Registry<T>> registryKey) {
--        return registry(registryKey, Registry::asHolderIdMap);
 +        // Spout start - Item mapping - Wrap codec for items
-+        StreamCodec<RegistryFriendlyByteBuf, Holder<T>> unmappedRegistry = registry(registryKey, Registry::asHolderIdMap);
++        StreamCodec<RegistryFriendlyByteBuf, Holder<T>> unmappedRegistry = spout$unmappedHolderRegistry(registryKey);
 +        if (registryKey.equals(net.minecraft.core.registries.Registries.ITEM)) {
 +            return (StreamCodec<RegistryFriendlyByteBuf, Holder<T>>) (StreamCodec) new spout.clientview.packetmapping.itemstack.ItemHolderRegistryCodec((StreamCodec<RegistryFriendlyByteBuf, Holder<net.minecraft.world.item.Item>>) (StreamCodec) unmappedRegistry);
 +        }
 +        return unmappedRegistry;
++    }
++
++    static <T> StreamCodec<RegistryFriendlyByteBuf, Holder<T>> spout$unmappedHolderRegistry(final ResourceKey<? extends Registry<T>> registryKey) {
 +        // Spout end - Item mapping - Wrap codec for items
-     }
- 
-     static <T> StreamCodec<RegistryFriendlyByteBuf, Holder<T>> holder(
+         return new ByteBufCodecs.RegistryEntryStreamCodec<Holder<T>>() {
+             @Override
+             protected IdMap<Holder<T>> getRegistryOrThrow(final IdMapProvider input) {

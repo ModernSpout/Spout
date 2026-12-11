@@ -27,9 +27,9 @@ public class KnownStatePredicate implements BlockBehaviour.StatePredicate {
     public static final KnownStatePredicate ALWAYS = new KnownStatePredicate("always", Blocks::always);
     public static final KnownStatePredicate IS_COLLISION_SHAPE_FULL_BLOCK = new KnownStatePredicate("is_collision_shape_full_block", (state, level, pos) -> state.isCollisionShapeFullBlock(level, pos));
     public static final KnownStatePredicate CAUSES_SUFFOCATION = new KnownStatePredicate("causes_suffocation", (state, level, pos) -> state.is(BlockTags.CAUSES_SUFFOCATION));
+    public static final KnownStatePredicate CAUSES_SUFFOCATION_AND_IS_COLLISION_SHAPE_FULL_BLOCK = new KnownStatePredicate("causes_suffocation", (state, level, pos) -> state.is(BlockTags.CAUSES_SUFFOCATION) && state.isCollisionShapeFullBlock(level, pos));
     public static final KnownStatePredicate NOT_CLOSED_SHULKER = new KnownStatePredicate("not_closed_shulker", Blocks.NOT_CLOSED_SHULKER);
     public static final KnownStatePredicate NOT_EXTENDED_PISTON = new KnownStatePredicate("not_extended_piston", Blocks.NOT_EXTENDED_PISTON);
-    public static final KnownStatePredicate MAX_SNOW_LAYERS = new KnownStatePredicate("max_snow_layers", (state, level, pos) -> state.getValue(SnowLayerBlock.LAYERS) >= 8);
 
     public final Identifier key;
     public final BlockBehaviour.StatePredicate predicate;
@@ -115,9 +115,9 @@ public class KnownStatePredicate implements BlockBehaviour.StatePredicate {
                 ALWAYS,
                 IS_COLLISION_SHAPE_FULL_BLOCK,
                 CAUSES_SUFFOCATION,
+                CAUSES_SUFFOCATION_AND_IS_COLLISION_SHAPE_FULL_BLOCK,
                 NOT_CLOSED_SHULKER,
-                NOT_EXTENDED_PISTON,
-                MAX_SNOW_LAYERS
+                NOT_EXTENDED_PISTON
             };
         }
         return VALUES;

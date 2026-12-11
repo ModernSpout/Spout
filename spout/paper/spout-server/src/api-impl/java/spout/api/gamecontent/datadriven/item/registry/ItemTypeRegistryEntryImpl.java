@@ -23,6 +23,7 @@ import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemRarity;
 import org.bukkit.inventory.ItemType;
 import org.bukkit.inventory.meta.trim.TrimMaterial;
+import spout.api.gamecontent.datadriven.common.keyawareregistry.KeyAwareRegistryEntryNMS;
 import spout.gamecontent.datadriven.block.registry.BlockRegistry;
 import org.jspecify.annotations.Nullable;
 import spout.api.gamecontent.datadriven.common.keyawareregistry.SettableKeyAwareRegistryEntryNMS;
@@ -35,7 +36,7 @@ import java.util.function.Function;
 /**
  * The implementation of {@link ItemTypeRegistryEntry}.
  */
-public abstract class ItemTypeRegistryEntryImpl implements ItemTypeRegistryEntry, SettableKeyAwareRegistryEntryNMS {
+public class ItemTypeRegistryEntryImpl implements ItemTypeRegistryEntry, KeyAwareRegistryEntryNMS {
 
     protected @Nullable Identifier key;
 
@@ -53,7 +54,7 @@ public abstract class ItemTypeRegistryEntryImpl implements ItemTypeRegistryEntry
         return this.key;
     }
 
-    public static final class BuilderImpl extends ItemTypeRegistryEntryImpl implements ItemTypeRegistryEntryBuilderNMS, PaperRegistryBuilder<Item, ItemType> {
+    public static final class BuilderImpl extends ItemTypeRegistryEntryImpl implements ItemTypeRegistryEntryBuilderNMS, PaperRegistryBuilder<Item, ItemType>, SettableKeyAwareRegistryEntryNMS {
 
         private @Nullable Function<Item.Properties, Item> nmsFactory;
         private Item.@Nullable Properties nmsProperties;
@@ -144,7 +145,7 @@ public abstract class ItemTypeRegistryEntryImpl implements ItemTypeRegistryEntry
 
         @Override
         public Builder spawnEgg(EntityType entityType) {
-            return this.propertiesNMS(properties -> properties.spawnEgg(CraftEntityType.bukkitToMinecraft(entityType)));
+            return this.propertiesNMS(properties -> properties.spawns(CraftEntityType.bukkitToMinecraft(entityType)));
         }
 
         @Override

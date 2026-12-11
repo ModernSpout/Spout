@@ -1,0 +1,20 @@
+--- a/src/test/java/io/papermc/paper/configuration/EarlyGlobalConfigTest.java
++++ b/src/test/java/io/papermc/paper/configuration/EarlyGlobalConfigTest.java
+@@ -19,7 +_,7 @@
+ 
+     @Test
+     public void onlyEarlyFieldsAreLoaded() throws Exception {
+-        final Path file = this.dir.resolve(PaperConfigurations.GLOBAL_CONFIG_FILE_NAME);
++        final Path file = this.dir.resolve(PaperConfigurations.PAPER_GLOBAL_CONFIG_FILE_NAME); // Spout - Configuration - Use PaperConfigurations as basis - Make sure original values are not used in unexpected places
+         Files.writeString(file, """
+             %s: %d
+             misc:
+@@ -46,7 +_,7 @@
+ 
+     @Test
+     public void oldVersionLoadsWithoutServer() throws Exception {
+-        final Path file = this.dir.resolve(PaperConfigurations.GLOBAL_CONFIG_FILE_NAME);
++        final Path file = this.dir.resolve(PaperConfigurations.PAPER_GLOBAL_CONFIG_FILE_NAME); // Spout - Configuration - Use PaperConfigurations as basis - Make sure original values are not used in unexpected places
+         Files.writeString(file, """
+             %s: 28
+             logging:
