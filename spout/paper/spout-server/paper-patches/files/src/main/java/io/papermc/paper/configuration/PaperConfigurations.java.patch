@@ -1,6 +1,6 @@
 --- a/src/main/java/io/papermc/paper/configuration/PaperConfigurations.java
 +++ b/src/main/java/io/papermc/paper/configuration/PaperConfigurations.java
-@@ -95,15 +_,55 @@
+@@ -96,15 +_,55 @@
  import static io.leangen.geantyref.GenericTypeReflector.erase;
  
  @SuppressWarnings("Convert2Diamond")
@@ -61,7 +61,7 @@
              This is the global configuration file for Paper.
              As you can see, there's a lot to configure. Some options may impact gameplay, so use
              with caution, and make sure you know what each option does before configuring.
-@@ -117,9 +_,10 @@
+@@ -118,9 +_,10 @@
              File Reference: https://docs.papermc.io/paper/reference/global-configuration/
              Docs: https://docs.papermc.io/
              Discord: https://discord.gg/papermc
@@ -74,7 +74,7 @@
              This is the world defaults configuration file for Paper.
              As you can see, there's a lot to configure. Some options may impact gameplay, so use
              with caution, and make sure you know what each option does before configuring.
-@@ -134,8 +_,10 @@
+@@ -135,8 +_,10 @@
              Docs: https://docs.papermc.io/
              Discord: https://discord.gg/papermc
              Website: https://papermc.io/""";
@@ -86,7 +86,7 @@
          This is a world configuration file for Paper.
          This file may start empty but can be filled with settings to override ones in the %s/%s
  
-@@ -143,16 +_,58 @@
+@@ -144,16 +_,58 @@
  
          World: %s""",
          PaperConfigurations.CONFIG_DIR,
@@ -153,7 +153,7 @@
  
      @Override
      protected int globalConfigVersion() {
-@@ -221,7 +_,7 @@
+@@ -222,7 +_,7 @@
  
      private static ConfigurationOptions defaultGlobalOptions(ConfigurationOptions options, RegistryAccess registryAccess) {
          return options
@@ -162,7 +162,7 @@
              .serializers(builder -> builder
                  .register(new ServerboundPacketClassSerializer())
                  .register(new RegistryValueSerializer<>(new TypeToken<DataComponentType<?>>() {}, registryAccess, Registries.DATA_COMPONENT_TYPE, false))
-@@ -238,31 +_,31 @@
+@@ -239,31 +_,31 @@
      }
  
      @Override
@@ -206,7 +206,7 @@
                  .serializers(serializers -> serializers
                      .register(new TypeToken<Reference2IntMap<?>>() {}, new FastutilMapSerializer.SomethingToPrimitive<Reference2IntMap<?>>(Reference2IntOpenHashMap::new, Integer.TYPE))
                      .register(new TypeToken<Reference2LongMap<?>>() {}, new FastutilMapSerializer.SomethingToPrimitive<Reference2LongMap<?>>(Reference2LongOpenHashMap::new, Long.TYPE))
-@@ -378,12 +_,12 @@
+@@ -380,12 +_,12 @@
      }
  
      @Override
@@ -221,7 +221,7 @@
          }
      }
  
-@@ -396,27 +_,29 @@
+@@ -398,27 +_,29 @@
          return ConfigurationPart.class.isAssignableFrom(erase(type));
      }
  
@@ -257,7 +257,7 @@
          return createWorldContextMap(level.getServer().storageSource.getDimensionPath(level.dimension()), level.dimension().identifier(), level.registryAccess(), level.getGameRules());
      }
  
-@@ -429,10 +_,10 @@
+@@ -431,10 +_,10 @@
              .build();
      }
  
@@ -270,7 +270,7 @@
          } catch (final IOException ex) {
              throw new RuntimeException("Could not setup PaperConfigurations", ex);
          }
-@@ -472,7 +_,7 @@
+@@ -474,7 +_,7 @@
      }
  
      // Symlinks are not correctly checked in createDirectories
