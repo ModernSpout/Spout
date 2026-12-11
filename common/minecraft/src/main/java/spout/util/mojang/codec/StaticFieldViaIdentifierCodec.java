@@ -6,7 +6,6 @@ import com.mojang.serialization.DataResult;
 import com.mojang.serialization.DynamicOps;
 import net.minecraft.resources.Identifier;
 import org.jspecify.annotations.Nullable;
-import java.lang.reflect.Field;
 import java.lang.reflect.Modifier;
 import java.util.Arrays;
 import java.util.HashMap;
@@ -41,21 +40,12 @@ public class StaticFieldViaIdentifierCodec<A> implements Codec<A> {
 
     private void initialize() {
         if (this.fromKey == null) {
-            List<Field> fields = Arrays.stream(this.typeClass.getDeclaredFields())
-                .filter(field -> Modifier.isPublic(field.getModifiers()) && Modifier.isStatic(field.getModifiers()) && Modifier.isFinal(field.getModifiers()))
-                .filter(field -> this.typeClass.isAssignableFrom(field.getType()))
-                .toList();
+            List<it.unimi.dsi.fastutil.Pair<String, A>> fields = getStaticFieldValues(this.typeClass).toList();
             this.fromKey = new HashMap<>(fields.size());
             this.toKey = new HashMap<>(fields.size());
-            for (Field field : fields) {
-                Identifier key = Identifier.parse(field.getName().toLowerCase(Locale.ROOT));
-                A value;
-                try {
-                    field.trySetAccessible();
-                    value = (A) field.get(null);
-                } catch (IllegalAccessException e) {
-                    throw new RuntimeException(e);
-                }
+            for (it.unimi.dsi.fastutil.Pair<String, A> field : fields) {
+                Identifier key = Identifier.parse(field.left().toLowerCase(Locale.ROOT));
+                A value = field.right();
                 this.fromKey.put(key, value);
                 this.toKey.put(value, key);
             }
@@ -75,6 +65,20 @@ public class StaticFieldViaIdentifierCodec<A> implements Codec<A> {
             A value = this.fromKey.get(key.getFirst());
             return value != null ? DataResult.success(Pair.of(value, input)) : this.defaultValue != null ? DataResult.success(Pair.of(this.defaultValue, input)) : DataResult.error(() -> "Unknown " + this.typeClass.getSimpleName() + ": " + key);
         });
+    }
+
+    public static <T> java.util.stream.Stream<it.unimi.dsi.fastutil.Pair<String, T>> getStaticFieldValues(Class<T> typeClass) {
+        return Arrays.stream(typeClass.getDeclaredFields())
+            .filter(field -> Modifier.isPublic(field.getModifiers()) && Modifier.isStatic(field.getModifiers()) && Modifier.isFinal(field.getModifiers()))
+            .filter(field -> typeClass.isAssignableFrom(field.getType()))
+            .map(field -> {
+                try {
+                    field.trySetAccessible();
+                    return it.unimi.dsi.fastutil.Pair.of(field.getName(), (T) field.get(null));
+                } catch (IllegalAccessException e) {
+                    throw new RuntimeException(e);
+                }
+            });
     }
 
 }
