@@ -100,7 +100,7 @@ public final class NewContextAwareBlockProperties {
                     .isValidSpawn(Blocks::ocelotOrParrot) // TODO document on wiki (currently not possible to define in data-driven JSON)
                     .isRedstoneConductor(Blocks::never)
                     .isSuffocating(Blocks::never)
-                    .isViewBlocking(new KnownStateAABBPredicate.Via(KnownStatePredicate.NEVER));
+                    .isViewBlocking(new KnownStateAABBPredicate.NonAABB(KnownStatePredicate.NEVER));
             });
             addInitializer("mangrove_leaves", properties -> {
                 getInitializer("leaves").accept(properties);
@@ -174,7 +174,7 @@ public final class NewContextAwareBlockProperties {
                     .isRedstoneConductor(Blocks::never)
                     .isSuffocating(Blocks::never)
                     .instrument(NoteBlockInstrument.TRUMPET)
-                    .isViewBlocking(new KnownStateAABBPredicate.Via(KnownStatePredicate.NEVER));
+                    .isViewBlocking(new KnownStateAABBPredicate.NonAABB(KnownStatePredicate.NEVER));
             });
             addInitializer("weathering_copper_stair", properties -> {
                 getInitializer("stair").accept(properties);

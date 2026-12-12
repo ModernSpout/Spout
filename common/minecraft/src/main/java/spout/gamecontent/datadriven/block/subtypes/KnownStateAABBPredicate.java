@@ -3,6 +3,7 @@ package spout.gamecontent.datadriven.block.subtypes;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
 import java.util.Arrays;
+import java.util.function.Supplier;
 import java.util.stream.Stream;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.Identifier;
@@ -51,11 +52,11 @@ public interface KnownStateAABBPredicate extends BlockBehaviour.StateArgumentPre
 
     }
 
-    final class Via implements KnownStateAABBPredicate {
+    final class NonAABB implements KnownStateAABBPredicate {
 
         public final KnownStatePredicate inner;
 
-        public Via(KnownStatePredicate inner) {
+        public NonAABB(KnownStatePredicate inner) {
             this.inner = inner;
         }
 
@@ -67,6 +68,36 @@ public interface KnownStateAABBPredicate extends BlockBehaviour.StateArgumentPre
         @Override
         public Identifier getKey() {
             return this.inner.key;
+        }
+
+    }
+
+    final class Supplied implements KnownStateAABBPredicate {
+
+        public final Supplier<BlockBehaviour.StateArgumentPredicate<AABB>> inner;
+        public final Supplier<KnownStateAABBPredicate> knownInner;
+
+        public Supplied(Supplier<BlockBehaviour.StateArgumentPredicate<AABB>> inner, Supplier<KnownStateAABBPredicate> knownInner) {
+            this.inner = inner;
+            this.knownInner = knownInner;
+        }
+
+        @Override
+        public boolean test(BlockState state, BlockGetter level, BlockPos pos, AABB aabb) {
+            return this.inner.get().test(state, level, pos, aabb);
+        }
+
+        @Override
+        public Identifier getKey() {
+            return this.knownInner.get().getKey();
+        }
+
+        public static Supplied createForKnownInner(Supplier<KnownStateAABBPredicate> knownInner) {
+            return new Supplied(knownInner::get, knownInner);
+        }
+
+        public static Supplied createForInnerAndWrap(Supplier<BlockBehaviour.StateArgumentPredicate<AABB>> inner) {
+            return new Supplied(inner, () -> wrap(inner.get()));
         }
 
     }
@@ -83,7 +114,7 @@ public interface KnownStateAABBPredicate extends BlockBehaviour.StateArgumentPre
             if (VALUES == null) {
                 VALUES = Stream.concat(
                     Stream.of(NEAR_PLANE_INTERSECTS_OUTLINE),
-                    Arrays.stream(KnownStatePredicate.values()).map(Via::new)
+                    Arrays.stream(KnownStatePredicate.values()).map(NonAABB::new)
                 ).toArray(KnownStateAABBPredicate[]::new);
             }
             return VALUES;
