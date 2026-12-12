@@ -1,8 +1,10 @@
 package spout.api.gamecontent.datadriven.serversidetranslation;
 
+import io.papermc.paper.registry.RegistryElement;
 import org.bukkit.Keyed;
+import spout.api.gamecontent.datadriven.serversidetranslation.registry.ServersideTranslationRegistryEntry;
 
-public interface ServersideTranslation extends Keyed {
+public interface ServersideTranslation extends RegistryElement.Modifiable<ServersideTranslation, ServersideTranslationRegistryEntry, ServersideTranslationRegistryEntry.Builder>, Keyed {
 
     /**
      * @return The lower-case key, for example "{@code item.example.ash}".
