@@ -142,6 +142,20 @@
  
          private Properties() {
          }
+@@ -1450,11 +_,13 @@
+         }
+ 
+         public BlockBehaviour.Properties isSuffocating(final BlockBehaviour.StatePredicate isSuffocating) {
++            spout.gamecontent.datadriven.block.subtypes.KnownStatePredicate.wrap(isSuffocating);// Spout start - More data-driven - Minecraft registries - Types - Properties serialization - Make block state predicate properties serializable - Verify that the predicate is known
+             this.isSuffocating = isSuffocating;
+             return this;
+         }
+ 
+         public BlockBehaviour.Properties isViewBlocking(final BlockBehaviour.StateArgumentPredicate<AABB> isViewBlocking) {
++            spout.gamecontent.datadriven.block.subtypes.KnownStateAABBPredicate.wrap(isViewBlocking);// Spout start - More data-driven - Minecraft registries - Types - Properties serialization - Make block state predicate properties serializable - Verify that the predicate is known
+             this.isViewBlocking = isViewBlocking;
+             return this;
+         }
 @@ -1549,7 +_,7 @@
      }
  

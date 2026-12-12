@@ -114,7 +114,10 @@ public interface KnownStateAABBPredicate extends BlockBehaviour.StateArgumentPre
         public static KnownStateAABBPredicate[] get() {
             if (VALUES == null) {
                 VALUES = Stream.concat(
-                    Stream.of(NEAR_PLANE_INTERSECTS_OUTLINE),
+                    Stream.of(
+                        NEAR_PLANE_INTERSECTS_BOUNDS,
+                        NEAR_PLANE_INTERSECTS_OUTLINE
+                    ),
                     Arrays.stream(KnownStatePredicate.values()).map(NonAABB::new)
                 ).toArray(KnownStateAABBPredicate[]::new);
             }
@@ -138,6 +141,9 @@ public interface KnownStateAABBPredicate extends BlockBehaviour.StateArgumentPre
             return foundValue;
         }
         // Compare them to newly instantiated literals
+        if (Blocks.NEAR_PLANE_INTERSECTS_BOUNDS.equals(predicate)) {
+            return NEAR_PLANE_INTERSECTS_BOUNDS;
+        }
         if (Blocks.NEAR_PLANE_INTERSECTS_OUTLINE.equals(predicate)) {
             return NEAR_PLANE_INTERSECTS_OUTLINE;
         }
