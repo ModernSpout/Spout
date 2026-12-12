@@ -16,6 +16,15 @@
          for (AABB outlineBox : state.getOcclusionShape().toAabbs()) {
              if (outlineBox.move(blockPos).intersects(nearPlaneBox)) {
                  return true;
+@@ -66,7 +_,7 @@
+ 
+         return false;
+     };
+-    private static final BlockBehaviour.StateArgumentPredicate<AABB> NEAR_PLANE_INTERSECTS_BOUNDS = (state, level, blockPos, nearPlaneBox) -> {
++    public static final BlockBehaviour.StateArgumentPredicate<AABB> NEAR_PLANE_INTERSECTS_BOUNDS = (state, level, blockPos, nearPlaneBox) -> { // Spout - Common class tweakers - Make accessible
+         AABB bounds = state.getShape(level, blockPos).bounds();
+         return bounds.move(blockPos).intersects(nearPlaneBox);
+     };
 @@ -5741,7 +_,7 @@
          return blockState -> blockState.getValue(BlockStateProperties.WATERLOGGED) ? MapColor.WATER : mapColor;
      }

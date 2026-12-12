@@ -22,6 +22,7 @@ import org.jspecify.annotations.Nullable;
  */
 public interface KnownStateAABBPredicate extends BlockBehaviour.StateArgumentPredicate<AABB> {
 
+    KnownStateAABBPredicate NEAR_PLANE_INTERSECTS_BOUNDS = new Explicit("near_plane_intersects_bounds", Blocks.NEAR_PLANE_INTERSECTS_BOUNDS);
     KnownStateAABBPredicate NEAR_PLANE_INTERSECTS_OUTLINE = new Explicit("near_plane_intersects_outline", Blocks.NEAR_PLANE_INTERSECTS_OUTLINE);
 
     Identifier getKey();
