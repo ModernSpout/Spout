@@ -1,5 +1,14 @@
 --- a/src/main/java/io/papermc/paper/configuration/Configurations.java
 +++ b/src/main/java/io/papermc/paper/configuration/Configurations.java
+@@ -101,7 +_,7 @@
+      * @param contextMap load context
+      * @return the builder
+      */
+-    static ObjectMapper.Factory.Builder addLoadProcessors(final ObjectMapper.Factory.Builder builder, final ContextMap contextMap) {
++    protected ObjectMapper.Factory.Builder addLoadProcessors(final ObjectMapper.Factory.Builder builder, final ContextMap contextMap) { // Spout - Configuration - Use PaperConfigurations as basis - Make instance
+         builder.addPostProcessor(new LoadMethodProcessor<>(PostLoad.class, RegistryAccess.class, contextMap.require(REGISTRY_ACCESS)));
+         if (contextMap.has(SERVER)) {
+             builder.addPostProcessor(new LoadMethodProcessor<>(SideEffect.class, MinecraftServer.class, contextMap.require(SERVER)));
 @@ -124,7 +_,7 @@
          };
      }

@@ -260,6 +260,15 @@
          } catch (final IOException ex) {
              throw new RuntimeException("Could not setup PaperConfigurations", ex);
          }
+@@ -472,7 +_,7 @@
+     @VisibleForTesting
+     static GlobalConfiguration createGlobalForTesting(final RegistryAccess registryAccess) throws SerializationException {
+         final GlobalConfiguration instance = new GlobalConfiguration();
+-        final ObjectMapper.Factory factory = globalObjectMapperFactoryBuilder(addLoadProcessors(defaultObjectMapperFactoryBuilder(), ContextMap.builder().put(REGISTRY_ACCESS, registryAccess).build()), instance).build();
++        final ObjectMapper.Factory factory = globalObjectMapperFactoryBuilder(new PaperConfigurations.OriginalPaperConfigurations(null).addLoadProcessors(defaultObjectMapperFactoryBuilder(), ContextMap.builder().put(REGISTRY_ACCESS, registryAccess).build()), instance).build(); // Spout - Configuration - Use PaperConfigurations as basis
+         final ConfigurationOptions options = applyObjectMapperFactory(defaultGlobalOptions(defaultOptions(ConfigurationOptions.defaults()), registryAccess), PaperConfigurations::isConfigPart, factory);
+         BasicConfigurationNode.root(options).require(GlobalConfiguration.class); // populates the instance passed to the factory
+         return instance;
 @@ -513,7 +_,7 @@
      }
  

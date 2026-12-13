@@ -31,6 +31,15 @@
          final Path legacyBukkitConfigPath = ((File) options.valueOf("bukkit-settings")).toPath();
          final Path legacySpigotConfigPath = ((File) options.valueOf("spigot-settings")).toPath();
          final Path legacyPaperConfig = ((File) options.valueOf("paper-settings")).toPath();
+@@ -141,7 +_,7 @@
+     }
+ 
+    private static void convertLegacy(final Path legacyPaperConfig, final Path configDir, final Path legacySpigotConfig, final Path legacyBukkitConfig, final Path levelFolder) throws Exception {
+-        final boolean paperConverted = Files.exists(configDir.resolve(GLOBAL_CONFIG_FILE_NAME));
++        final boolean paperConverted = Files.exists(configDir.resolve(PAPER_GLOBAL_CONFIG_FILE_NAME)); // Spout - Configuration - Use PaperConfigurations as basis - Make sure original values are not used in unexpected places
+         final boolean legacyMerged = (Files.isRegularFile(legacyBukkitConfig) || Files.isRegularFile(legacySpigotConfig))
+             && legacyConfigsMerged(configDir);
+         if (shouldConvert(legacyPaperConfig, paperConverted, configDir)) {
 @@ -209,7 +_,7 @@
      private static void convertLegacyBukkitConfig(final Path legacyConfig, final Path configDir) throws Exception {
          createDirectoriesSymlinkAware(configDir);
@@ -106,3 +115,12 @@
          }
      }
  
+@@ -445,7 +_,7 @@
+     }
+ 
+     private static boolean legacyConfigsMerged(final Path configDir) throws ConfigurateException {
+-        final Path globalConfigFile = configDir.resolve(GLOBAL_CONFIG_FILE_NAME);
++        final Path globalConfigFile = configDir.resolve(PAPER_GLOBAL_CONFIG_FILE_NAME); // Spout - Configuration - Use PaperConfigurations as basis - Make sure original values are not used in unexpected places
+         if (Files.notExists(globalConfigFile)) {
+             return false;
+         }
