@@ -1,5 +1,6 @@
 package spout.gamecontent.datadriven.block.subtypes.tint;
 
+import net.minecraft.client.color.block.BlockColors;
 import net.minecraft.client.color.block.BlockTintSources;
 
 /**
@@ -65,6 +66,11 @@ public final class BlockTintSourcesServiceImpl implements BlockTintSourcesServic
     @Override
     public Object stem() {
         return BlockTintSources.stem();
+    }
+
+    @Override
+    public Object spout$lilyPad() {
+        return BlockTintSources.constant(BlockColors.LILY_PAD_DEFAULT, BlockColors.LILY_PAD_IN_WORLD);
     }
 
 }

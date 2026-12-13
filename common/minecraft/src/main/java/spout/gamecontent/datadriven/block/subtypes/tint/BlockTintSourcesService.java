@@ -49,4 +49,6 @@ public interface BlockTintSourcesService {
 
     Object stem();
 
+    Object spout$lilyPad();
+
 }

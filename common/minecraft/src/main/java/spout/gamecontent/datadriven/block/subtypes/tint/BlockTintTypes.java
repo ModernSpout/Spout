@@ -24,6 +24,9 @@ public final class BlockTintTypes {
     public static final BlockTintType<?> GRASS_BLOCK = register("grass_block", new BlockTintType<>(
         new UnitBlockTint(() -> BlockTintTypes.GRASS_BLOCK, () -> BlockTintSourcesService.Provider.get().grassBlock()).getCodec()
     ));
+    public static final BlockTintType<?> LILY_PAD = register("lily_pad", new BlockTintType<>(
+        new UnitBlockTint(() -> BlockTintTypes.LILY_PAD, () -> BlockTintSourcesService.Provider.get().spout$lilyPad()).getCodec()
+    ));
     public static final BlockTintType<?> REDSTONE = register("redstone", new BlockTintType<>(
         new UnitBlockTint(() -> BlockTintTypes.REDSTONE, () -> BlockTintSourcesService.Provider.get().redstone()).getCodec()
     ));
