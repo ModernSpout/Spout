@@ -2,15 +2,10 @@ package spout.gamecontent.datadriven.block;
 
 import it.unimi.dsi.fastutil.Pair;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.color.block.BlockColors;
-import net.minecraft.client.color.block.BlockTintSources;
 import net.minecraft.core.DefaultedMappedRegistry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.LilyPadBlock;
-import net.minecraft.world.level.block.TintedParticleLeavesBlock;
-import spout.gamecontent.builtin.block.LongHangingPlantBlock;
 import spout.gamecontent.datadriven.blockentity.BlockEntityAlternativeValidation;
 import spout.gamecontent.datadriven.common.registry.temporarymodification.TemporaryRegistryModifier;
 
@@ -32,18 +27,6 @@ public final class TemporaryBlockRegistryModifier extends TemporaryRegistryModif
         if (!resources.isEmpty()) {
             // Update alternatively valid block entities
             BlockEntityAlternativeValidation.update();
-            // Add block colors for tinted leaves
-            if (this.resourcesAdded != null) {
-                this.resourcesAdded.forEach(pair -> {
-                    if (pair.right() instanceof TintedParticleLeavesBlock tintedLeaves) {
-                        Minecraft.getInstance().getBlockColors().register(List.of(BlockTintSources.foliage()), tintedLeaves);
-                    } else if (pair.right() instanceof LilyPadBlock lilyPad) {
-                        Minecraft.getInstance().getBlockColors().register(List.of(BlockTintSources.constant(BlockColors.LILY_PAD_DEFAULT, BlockColors.LILY_PAD_IN_WORLD)), lilyPad);
-                    } else if (pair.right() instanceof LongHangingPlantBlock longHangingPlant && longHangingPlant.requiresTint) {
-                        Minecraft.getInstance().getBlockColors().register(List.of(BlockTintSources.foliage()), longHangingPlant);
-                    }
-                });
-            }
         }
     }
 
@@ -51,10 +34,10 @@ public final class TemporaryBlockRegistryModifier extends TemporaryRegistryModif
     public void remove() {
         // Clear alternatively valid block entities
         BlockEntityAlternativeValidation.clear();
-        // Remove block colors
+        // Remove block tints
         if (this.resourcesAdded != null) {
             this.resourcesAdded.forEach(pair ->
-                ((AllowUnregisteringBlockColorsDecorator) Minecraft.getInstance().getBlockColors()).unregister(pair.right())
+                ((AllowUnregisteringBlockColorsDecorator) Minecraft.getInstance().getBlockColors()).spout$unregister(pair.right())
             );
         }
         super.remove();

@@ -10,6 +10,7 @@ import org.jspecify.annotations.Nullable;
 import spout.branding.SpoutNamespace;
 import spout.clientview.clientmod.registryidmapping.BlockStateRegistryEntryIdList;
 import spout.gamecontent.datadriven.block.SpoutNonBuiltInBlock;
+import spout.gamecontent.datadriven.block.subtypes.tint.BlockIdentifierWithTints;
 import spout.gamecontent.datadriven.item.SpoutNonBuiltInItem;
 import spout.clientview.clientmod.registryidmapping.RegistryEntryIdList;
 import spout.util.minecraft.resources.KeyedValue;
@@ -132,7 +133,11 @@ public final class ClientModCustomContentPacketPayload implements CustomPacketPa
                 /**
                  * A {@link BlockStateRegistryEntryIdList}.
                  */
-                BLOCK_STATE_REGISTRY_ENTRY_ID_LIST(BlockStateRegistryEntryIdListContents.CODEC);
+                BLOCK_STATE_REGISTRY_ENTRY_ID_LIST(BlockStateRegistryEntryIdListContents.CODEC),
+                /**
+                 * A {@link BlockIdentifierWithTints}.
+                 */
+                BLOCK_TINTS(BlockIdentifierWithTints.STREAM_CODEC);
 
                 private static final Type[] VALUES = values();
 

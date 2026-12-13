@@ -7,8 +7,12 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
+import org.jspecify.annotations.Nullable;
 import spout.clientview.clientmod.registryidmapping.BlockStateRegistryEntryIdList;
 import spout.gamecontent.datadriven.block.SpoutNonBuiltInBlock;
+import spout.gamecontent.datadriven.block.subtypes.tint.BlockIdentifierWithTints;
+import spout.gamecontent.datadriven.block.subtypes.tint.BlockTint;
+import spout.gamecontent.datadriven.block.subtypes.tint.CustomBlockTintRegistry;
 import spout.util.minecraft.blockstate.BlockStateStringConversion;
 import spout.gamecontent.datadriven.item.SpoutNonBuiltInItem;
 import spout.clientview.clientmod.registryidmapping.RegistryEntryIdList;
@@ -43,11 +47,17 @@ public final class ClientModCustomContent {
      */
     private final List<BlockStateRegistryEntryIdList> blockStateRegistryEntryIdLists;
 
+    /**
+     * The {@link BlockIdentifierWithTints}s.
+     */
+    private final List<BlockIdentifierWithTints> blockTints;
+
     private ClientModCustomContent() {
         this.blocks = new ArrayList<>();
         this.items = new ArrayList<>();
         this.registryEntryIdLists = new ArrayList<>();
         this.blockStateRegistryEntryIdLists = new ArrayList<>();
+        this.blockTints = new ArrayList<>();
     }
 
     public List<KeyedValue<SpoutNonBuiltInBlock>> getBlocks() {
@@ -66,6 +76,10 @@ public final class ClientModCustomContent {
         return this.blockStateRegistryEntryIdLists;
     }
 
+    public List<BlockIdentifierWithTints> getBlockTints() {
+        return this.blockTints;
+    }
+
     private <T> void addRegistryEntryIds(Registry<T> registry, List<T> entries) {
         Identifier registryKey = registry.key().identifier();
         for (int batchStart = 0; batchStart < entries.size(); batchStart += REGISTRY_ENTRY_ID_LIST_MAX_SIZE) {
@@ -80,7 +94,7 @@ public final class ClientModCustomContent {
         }
     }
 
-    private <T> void addBlockStateRegistryEntryIds(List<Block> blocks) {
+    private void addBlockStateRegistryEntryIds(List<Block> blocks) {
         List<BlockState> entries = blocks.stream().flatMap(block -> block.getStateDefinition().getPossibleStates().stream()).toList();
         for (int batchStart = 0; batchStart < entries.size(); batchStart += REGISTRY_ENTRY_ID_LIST_MAX_SIZE) {
             int batchSize = Math.min(REGISTRY_ENTRY_ID_LIST_MAX_SIZE, entries.size() - batchStart);
@@ -92,6 +106,15 @@ public final class ClientModCustomContent {
             }
             this.blockStateRegistryEntryIdLists.add(new BlockStateRegistryEntryIdList(list));
         }
+    }
+
+    private void addBlockTints(List<Block> blocks) {
+        blocks.forEach(block -> {
+            @Nullable List<BlockTint> tints = CustomBlockTintRegistry.get(block);
+            if (tints != null) {
+                this.blockTints.add(new BlockIdentifierWithTints(block.builtInRegistryHolder().key().identifier(), tints));
+            }
+        });
     }
 
     public static ClientModCustomContent createFilled(
@@ -108,6 +131,7 @@ public final class ClientModCustomContent {
         content.addRegistryEntryIds(BuiltInRegistries.BLOCK, blocks);
         content.addRegistryEntryIds(BuiltInRegistries.ITEM, items);
         content.addBlockStateRegistryEntryIds(blocks);
+        content.addBlockTints(blocks);
         return content;
     }
 

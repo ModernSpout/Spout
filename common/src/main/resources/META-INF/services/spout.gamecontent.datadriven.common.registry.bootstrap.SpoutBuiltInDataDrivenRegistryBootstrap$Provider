@@ -1,2 +1,3 @@
+spout.gamecontent.datadriven.block.subtypes.tint.BuiltInBlockTintTypeRegistry$BootstrapProvider
 spout.gamecontent.datadriven.blocktype.BuiltInBlockTypeRegistry$BootstrapProvider
 spout.gamecontent.datadriven.itemtype.BuiltInItemTypeRegistry$BootstrapProvider

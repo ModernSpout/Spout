@@ -15,7 +15,7 @@ import spout.gamecontent.datadriven.item.ItemCodecs;
 /**
  * Built-in values for the {@link BuiltInItemTypeRegistry#ITEM_TYPE} registry.
  */
-public class SpoutItemTypes {
+public final class SpoutItemTypes {
 
     private SpoutItemTypes() {
         throw new UnsupportedOperationException();

@@ -2,6 +2,8 @@ package spout.clientview.clientmod.protocol;
 
 import it.unimi.dsi.fastutil.Pair;
 import it.unimi.dsi.fastutil.ints.IntObjectPair;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.color.block.BlockTintSource;
 import net.minecraft.client.multiplayer.ClientCommonPacketListenerImpl;
 import net.minecraft.client.multiplayer.ServerData;
 import net.minecraft.core.Registry;
@@ -25,6 +27,8 @@ import spout.clientview.clientmod.registryidmapping.RegistryIdMappings;
 import spout.gamecontent.datadriven.block.BlockStateRegistryIdMappings;
 import spout.gamecontent.datadriven.block.ContextAwareBlockPropertiesDecoding;
 import spout.gamecontent.datadriven.block.SpoutNonBuiltInBlock;
+import spout.gamecontent.datadriven.block.subtypes.tint.BlockIdentifierWithTints;
+import spout.gamecontent.datadriven.block.subtypes.tint.BlockTint;
 import spout.gamecontent.datadriven.common.registry.temporarymodification.TemporaryRegistryModifiers;
 import spout.gamecontent.datadriven.item.ContextAwareItemPropertiesDecoding;
 import spout.gamecontent.datadriven.item.SpoutNonBuiltInItem;
@@ -109,8 +113,8 @@ public final class ClientModStateHandler {
 
     /**
      * @return An answer payload for a received client mod detection packet,
-     * or null if the packet cannot be interpreted,
-     * paired with the selected protocol version, or -1 if no protocol was established.
+     *     or null if the packet cannot be interpreted,
+     *     paired with the selected protocol version, or -1 if no protocol was established.
      */
     private static Pair<@Nullable CustomQueryAnswerPayload, Integer> determineClientModDetectionPacketResult(ClientModDetectionQueryPayload payload) {
         // First, the server will send a 0
@@ -184,6 +188,13 @@ public final class ClientModStateHandler {
                     BlockStateRegistryIdMappings.add(idOnClient, receivedId);
                 }
             }
+        }
+        // Set block tints
+        for (BlockIdentifierWithTints blockTints : receivedContent.getBlockTints()) {
+            Minecraft.getInstance().getBlockColors().register(
+                blockTints.tints().stream().map(tint -> (BlockTintSource) tint.toSource()).toList(),
+                BuiltInRegistries.BLOCK.getValue(blockTints.identifier())
+            );
         }
         // Update the diagnostic summary
         loadedContentSummary.setRegistryEntryIdLists(receivedContent.getRegistryEntryIdLists().size());
@@ -280,6 +291,8 @@ public final class ClientModStateHandler {
                         receivedContent.getRegistryEntryIdLists().add(((ClientModCustomContentPacketPayload.Element.RegistryEntryIdListContents) contents).value);
                     case BLOCK_STATE_REGISTRY_ENTRY_ID_LIST ->
                         receivedContent.getBlockStateRegistryEntryIdLists().add(((ClientModCustomContentPacketPayload.Element.BlockStateRegistryEntryIdListContents) contents).value);
+                    case BLOCK_TINTS ->
+                        receivedContent.getBlockTints().add((BlockIdentifierWithTints) contents);
                 }
             }
         } finally {

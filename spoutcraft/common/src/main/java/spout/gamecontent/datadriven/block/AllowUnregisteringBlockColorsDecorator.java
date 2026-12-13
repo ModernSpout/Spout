@@ -4,6 +4,6 @@ import net.minecraft.world.level.block.Block;
 
 public interface AllowUnregisteringBlockColorsDecorator {
 
-    void unregister(Block block);
+    void spout$unregister(Block block);
 
 }

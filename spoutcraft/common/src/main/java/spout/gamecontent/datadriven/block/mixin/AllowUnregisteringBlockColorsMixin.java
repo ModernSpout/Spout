@@ -18,7 +18,7 @@ public abstract class AllowUnregisteringBlockColorsMixin implements AllowUnregis
     private Map<Block, List<BlockTintSource>> sources;
 
     @Override
-    public void unregister(Block block) {
+    public void spout$unregister(Block block) {
         this.sources.remove(block);
     }
 
