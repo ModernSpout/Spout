@@ -26,13 +26,11 @@ public class LongHangingPlantBlock extends Block implements BonemealableBlock, D
 
     public final BlockStateFunction<AABB> shape;
     public final BlockStateFunction<VoxelShape> voxelShape;
-    public final boolean requiresTint;
 
-    public LongHangingPlantBlock(final BlockStateFunction<AABB> shape, boolean requiresTint, final Properties properties) {
+    public LongHangingPlantBlock(final BlockStateFunction<AABB> shape, final Properties properties) {
         super(properties);
         this.shape = shape;
         this.voxelShape = shape.map(it -> Block.box(it.minX, it.minY, it.minZ, it.maxX, it.maxY, it.maxZ));
-        this.requiresTint = requiresTint;
         this.registerDefaultState(defaultBlockState().setValue(PART, LongPlantPart.SINGLE));
     }
 

@@ -819,7 +819,6 @@ public final class SpoutBlockTypes {
     ), CattailTopBlock.class);
     public static final SpoutBlockType LONG_HANGING_PLANT = registerSpout("long_hanging_plant", BlockCodecs.simpleCodec(
         BlockCodecs.dataDrivenShapeApp(),
-        Codec.BOOL.fieldOf("requires_tint").forGetter(b -> b.requiresTint),
         LongHangingPlantBlock::new
     ), LongHangingPlantBlock.class);
 
