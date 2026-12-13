@@ -5,7 +5,10 @@ import io.papermc.paper.configuration.Configurations;
 import io.papermc.paper.configuration.PaperConfigurations;
 import java.io.IOException;
 import java.nio.file.Path;
+import io.papermc.paper.configuration.mapping.LoadMethodProcessor;
+import io.papermc.paper.configuration.mapping.SideEffect;
 import joptsimple.OptionSet;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.Services;
 import net.minecraft.server.dedicated.DedicatedServer;
 import net.minecraft.server.level.ServerLevel;
@@ -15,6 +18,7 @@ import org.slf4j.Logger;
 import org.spongepowered.configurate.ConfigurateException;
 import org.spongepowered.configurate.ConfigurationNode;
 import org.spongepowered.configurate.ConfigurationOptions;
+import org.spongepowered.configurate.objectmapping.ObjectMapper;
 
 /**
  * The configurations for Spout. The instance can be set up before bootstrap,
@@ -24,7 +28,6 @@ import org.spongepowered.configurate.ConfigurationOptions;
  * Analogous to the Paper {@link PaperConfigurations.OriginalPaperConfigurations}.
  * </p>
  */
-@SuppressWarnings("Convert2Diamond")
 public final class SpoutConfigurations extends PaperConfigurations<SpoutGlobalConfiguration, SpoutWorldConfiguration> {
 
     private static SpoutConfigurations INSTANCE;
@@ -96,11 +99,6 @@ public final class SpoutConfigurations extends PaperConfigurations<SpoutGlobalCo
         return SpoutGlobalConfiguration.get();
     }
 
-    @Override
-    protected SpoutWorldConfiguration getWorldConfiguration(ServerLevel level) {
-        return level.spoutConfig();
-    }
-
     private SpoutConfigurations(final Path globalFolder) {
         super(globalFolder, SpoutGlobalConfiguration.class, SpoutWorldConfiguration.class, "spout");
     }
@@ -149,6 +147,14 @@ public final class SpoutConfigurations extends PaperConfigurations<SpoutGlobalCo
     protected YamlConfigurationLoader.Builder createGlobalLoaderBuilder(final ContextMap contextMap) {
         return this.createLoaderBuilder()
             .defaultOptions(SpoutConfigurations::defaultOptions);
+    }
+
+    @Override
+    protected ObjectMapper.Factory.Builder addLoadProcessors(final ObjectMapper.Factory.Builder builder, final ContextMap contextMap) {
+        if (contextMap.has(SERVER)) {
+            builder.addPostProcessor(new LoadMethodProcessor<>(SideEffect.class, MinecraftServer.class, contextMap.require(SERVER)));
+        }
+        return builder;
     }
 
     @Override

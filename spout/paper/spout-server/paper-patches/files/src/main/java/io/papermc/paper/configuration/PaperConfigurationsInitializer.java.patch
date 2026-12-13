@@ -13,7 +13,7 @@
  import static io.papermc.paper.configuration.PaperConfigurations.createDirectoriesSymlinkAware;
  
  public final class PaperConfigurationsInitializer {
-@@ -80,7 +_,7 @@
+@@ -82,7 +_,7 @@
       */
      public static void load(final OptionSet options) throws IOException {
          final Path configDirPath = ((File) options.valueOf("paper-settings-directory")).toPath();
@@ -22,7 +22,7 @@
  
          // Migration only comes later, so we need to manually look into legacy files that haven't been converted yet
          final Path legacyBukkitConfigPath = ((File) options.valueOf("bukkit-settings")).toPath();
-@@ -125,7 +_,7 @@
+@@ -130,7 +_,7 @@
          return configuration;
      }
  
@@ -31,7 +31,7 @@
          final Path legacyBukkitConfigPath = ((File) options.valueOf("bukkit-settings")).toPath();
          final Path legacySpigotConfigPath = ((File) options.valueOf("spigot-settings")).toPath();
          final Path legacyPaperConfig = ((File) options.valueOf("paper-settings")).toPath();
-@@ -201,7 +_,7 @@
+@@ -209,7 +_,7 @@
      private static void convertLegacyBukkitConfig(final Path legacyConfig, final Path configDir) throws Exception {
          createDirectoriesSymlinkAware(configDir);
  
@@ -40,7 +40,7 @@
          final ConfigurationNode global = globalLoader.load();
          final ConfigurationNode legacy = ConfigurationLoaders.naturallySortedWithoutHeader(legacyConfig).load();
  
-@@ -209,7 +_,7 @@
+@@ -217,7 +_,7 @@
          final ConfigurationNode worldBound = legacy.copy();
          LegacyBukkitConfig.migrateWorldDefaults(worldBound);
          if (!worldBound.empty()) {
@@ -49,7 +49,7 @@
              final ConfigurationNode worldDefaults = worldDefaultsLoader.load();
              overwriteDeferredValues(worldBound, worldDefaults);
              setVersionIfAbsent(worldDefaults, WorldConfiguration.CURRENT_VERSION);
-@@ -220,15 +_,15 @@
+@@ -228,15 +_,15 @@
          global.mergeFrom(legacy);
          setVersionIfAbsent(global, GlobalConfiguration.CURRENT_VERSION);
          globalLoader.save(global);
@@ -68,7 +68,7 @@
  
          final ConfigurationNode legacy = legacyLoader.load();
          checkState(!legacy.virtual(), "can't be virtual");
-@@ -260,7 +_,7 @@
+@@ -268,7 +_,7 @@
                  legacyWorldNode.node(Configuration.LEGACY_CONFIG_VERSION_FIELD).raw(version);
                  LegacyPaperWorldConfig.transformation().apply(legacyWorldNode);
                  LegacyPaperWorldConfig.toNewFormat().apply(legacyWorldNode);
@@ -77,7 +77,7 @@
              } catch (final ConfigurateException ex) {
                  LOGGER.error("Failed to convert legacy world config", ex);
              }
-@@ -271,8 +_,8 @@
+@@ -279,8 +_,8 @@
          createDirectoriesSymlinkAware(configDir);
  
          final YamlConfigurationLoader legacyLoader = ConfigurationLoaders.naturallySortedWithoutHeader(legacyConfig);
@@ -88,7 +88,7 @@
  
          final ConfigurationNode legacy = legacyLoader.load();
          checkState(!legacy.virtual(), "can't be virtual");
-@@ -314,7 +_,7 @@
+@@ -322,7 +_,7 @@
                      return; // don't create a world folder and config for ones with only removed options
                  }
  
@@ -97,7 +97,7 @@
                  final ConfigurationNode worldNode = worldLoader.load();
                  worldNode.mergeFrom(legacyWorldNode);
                  setVersionIfAbsent(worldNode, WorldConfiguration.CURRENT_VERSION);
-@@ -346,7 +_,7 @@
+@@ -354,7 +_,7 @@
              entry.getValue().removeChild(key);
          }
          if (!overridden.isEmpty()) {

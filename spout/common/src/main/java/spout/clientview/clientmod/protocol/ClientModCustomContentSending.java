@@ -94,6 +94,7 @@ public final class ClientModCustomContentSending {
         customContent.getItems().forEach(value -> FillPayloadsHelper.addElement(new ClientModCustomContentPacketPayload.Element.ItemContents(value)));
         customContent.getRegistryEntryIdLists().forEach(value -> FillPayloadsHelper.addElement(new ClientModCustomContentPacketPayload.Element.RegistryEntryIdListContents(value)));
         customContent.getBlockStateRegistryEntryIdLists().forEach(value -> FillPayloadsHelper.addElement(new ClientModCustomContentPacketPayload.Element.BlockStateRegistryEntryIdListContents(value)));
+        customContent.getBlockTints().forEach(FillPayloadsHelper::addElement);
         FillPayloadsHelper.addElement(ClientModCustomContentPacketPayload.Element.EndContents.INSTANCE);
         FillPayloadsHelper.finishCurrentPayload();
 

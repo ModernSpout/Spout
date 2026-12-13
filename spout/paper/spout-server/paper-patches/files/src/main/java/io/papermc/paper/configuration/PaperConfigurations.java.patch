@@ -1,6 +1,6 @@
 --- a/src/main/java/io/papermc/paper/configuration/PaperConfigurations.java
 +++ b/src/main/java/io/papermc/paper/configuration/PaperConfigurations.java
-@@ -96,15 +_,55 @@
+@@ -101,15 +_,50 @@
  import static io.leangen.geantyref.GenericTypeReflector.erase;
  
  @SuppressWarnings("Convert2Diamond")
@@ -24,11 +24,6 @@
 +        @Override
 +        protected GlobalConfiguration getGlobalConfiguration() {
 +            return GlobalConfiguration.get();
-+        }
-+
-+        @Override
-+        protected WorldConfiguration getWorldConfiguration(ServerLevel level) {
-+            return level.paperConfig();
 +        }
 +
 +        @Override
@@ -61,7 +56,7 @@
              This is the global configuration file for Paper.
              As you can see, there's a lot to configure. Some options may impact gameplay, so use
              with caution, and make sure you know what each option does before configuring.
-@@ -118,9 +_,10 @@
+@@ -123,9 +_,10 @@
              File Reference: https://docs.papermc.io/paper/reference/global-configuration/
              Docs: https://docs.papermc.io/
              Discord: https://discord.gg/papermc
@@ -74,7 +69,7 @@
              This is the world defaults configuration file for Paper.
              As you can see, there's a lot to configure. Some options may impact gameplay, so use
              with caution, and make sure you know what each option does before configuring.
-@@ -135,8 +_,10 @@
+@@ -140,8 +_,10 @@
              Docs: https://docs.papermc.io/
              Discord: https://discord.gg/papermc
              Website: https://papermc.io/""";
@@ -86,7 +81,7 @@
          This is a world configuration file for Paper.
          This file may start empty but can be filled with settings to override ones in the %s/%s
  
-@@ -144,16 +_,58 @@
+@@ -149,16 +_,58 @@
  
          World: %s""",
          PaperConfigurations.CONFIG_DIR,
@@ -107,7 +102,7 @@
 +    // Spout start - Configuration - Use PaperConfigurations as basis - Make PaperConfigurations abstract
 +    protected abstract G getGlobalConfiguration();
 +
-+    protected abstract W getWorldConfiguration(ServerLevel level);
++    protected abstract W getConfigForLevel(ServerLevel level);
 +    // Spout end - Configuration - Use PaperConfigurations as basis - Make PaperConfigurations abstract
 +
 +    private final String softwareName; // Spout - Configuration - Use PaperConfigurations as basis - Store software name in field
@@ -153,7 +148,7 @@
  
      @Override
      protected int globalConfigVersion() {
-@@ -222,7 +_,7 @@
+@@ -227,7 +_,7 @@
  
      private static ConfigurationOptions defaultGlobalOptions(ConfigurationOptions options, RegistryAccess registryAccess) {
          return options
@@ -162,7 +157,7 @@
              .serializers(builder -> builder
                  .register(new ServerboundPacketClassSerializer())
                  .register(new RegistryValueSerializer<>(new TypeToken<DataComponentType<?>>() {}, registryAccess, Registries.DATA_COMPONENT_TYPE, false))
-@@ -239,31 +_,31 @@
+@@ -244,9 +_,11 @@
      }
  
      @Override
@@ -170,34 +165,36 @@
 -        GlobalConfiguration configuration = super.initializeGlobalConfiguration(server);
 -        GlobalConfiguration.set(configuration);
 +    // Spout start - Configuration - Use PaperConfigurations as basis - Make PaperConfigurations abstract
-+    public G initializeGlobalConfiguration(final @Nullable DedicatedServer server) throws ConfigurateException {
++    public G initializeGlobalConfiguration(final DedicatedServer server) throws ConfigurateException {
 +        G configuration = super.initializeGlobalConfiguration(server);
 +        // GlobalConfiguration.set(configuration);
++        // Spout end - Configuration - Use PaperConfigurations as basis - Make PaperConfigurations abstract
          return configuration;
      }
-+    // Spout end - Configuration - Use PaperConfigurations as basis - Make PaperConfigurations abstract
  
-     @Override
-     protected ObjectMapper.Factory.Builder createWorldObjectMapperFactoryBuilder(final ContextMap contextMap) {
-         return super.createWorldObjectMapperFactoryBuilder(contextMap)
+@@ -255,16 +_,16 @@
+         return worldObjectMapperFactoryBuilder(super.createWorldObjectMapperFactoryBuilder(contextMap), contextMap);
+     }
+ 
+-    private static ObjectMapper.Factory.Builder worldObjectMapperFactoryBuilder(final ObjectMapper.Factory.Builder builder, final ContextMap contextMap) {
++    private ObjectMapper.Factory.Builder worldObjectMapperFactoryBuilder(final ObjectMapper.Factory.Builder builder, final ContextMap contextMap) { // Spout - Configuration - Use PaperConfigurations as basis - Make PaperConfigurations abstract
+         return builder
              .addNodeResolver(new NestedSetting.Factory())
 -            .addDiscoverer(InnerClassFieldDiscoverer.worldConfig(createWorldConfigInstance(contextMap), defaultFieldProcessors()));
--    }
--
++            .addDiscoverer(InnerClassFieldDiscoverer.worldConfig(this.worldConfigClass, this.createWorldConfigInstance(contextMap), defaultFieldProcessors())); // Spout - Configuration - Use PaperConfigurations as basis - Make PaperConfigurations abstract
+     }
+ 
 -    private static final Map<ContextMap, WorldConfiguration> WORLD_CONFIG_INSTANCES = Collections.synchronizedMap(new WeakHashMap<>());
--
++    protected final Map<ContextMap, W> WORLD_CONFIG_INSTANCES = Collections.synchronizedMap(new WeakHashMap<>()); // Spout - Configuration - Use PaperConfigurations as basis - Make PaperConfigurations abstract
+ 
 -    private static WorldConfiguration createWorldConfigInstance(final ContextMap contextMap) {
 -        return WORLD_CONFIG_INSTANCES.computeIfAbsent(contextMap, map -> new WorldConfiguration(map.require(Configurations.WORLD_KEY)));
--    }
-+            .addDiscoverer(InnerClassFieldDiscoverer.worldConfig(this.worldConfigClass, createWorldConfigInstance(contextMap), defaultFieldProcessors())); // Spout - Configuration - Use PaperConfigurations as basis - Make PaperConfigurations abstract
-+    }
-+
-+    protected final Map<ContextMap, W> WORLD_CONFIG_INSTANCES = Collections.synchronizedMap(new WeakHashMap<>()); // Spout - Configuration - Use PaperConfigurations as basis - Make PaperConfigurations abstract - Make instance
-+
-+    protected abstract W createWorldConfigInstance(ContextMap contextMap); // Spout - Configuration - Use PaperConfigurations as basis - Make PaperConfigurations abstract
++    protected W createWorldConfigInstance(final ContextMap contextMap) { // Spout - Configuration - Use PaperConfigurations as basis - Make PaperConfigurations abstract
++        return WORLD_CONFIG_INSTANCES.computeIfAbsent(contextMap, map -> (W) new WorldConfiguration(map.require(Configurations.WORLD_KEY))); // Spout - Configuration - Use PaperConfigurations as basis - Make PaperConfigurations abstract
+     }
  
      @Override
-     protected YamlConfigurationLoader.Builder createWorldConfigLoaderBuilder(final ContextMap contextMap) {
+@@ -272,7 +_,7 @@
          final RegistryAccess access = contextMap.require(REGISTRY_ACCESS);
          return super.createWorldConfigLoaderBuilder(contextMap)
              .defaultOptions(options -> options
@@ -206,7 +203,7 @@
                  .serializers(serializers -> serializers
                      .register(new TypeToken<Reference2IntMap<?>>() {}, new FastutilMapSerializer.SomethingToPrimitive<Reference2IntMap<?>>(Reference2IntOpenHashMap::new, Integer.TYPE))
                      .register(new TypeToken<Reference2LongMap<?>>() {}, new FastutilMapSerializer.SomethingToPrimitive<Reference2LongMap<?>>(Reference2LongOpenHashMap::new, Long.TYPE))
-@@ -380,12 +_,12 @@
+@@ -389,12 +_,12 @@
      }
  
      @Override
@@ -221,12 +218,8 @@
          }
      }
  
-@@ -398,27 +_,29 @@
-         return ConfigurationPart.class.isAssignableFrom(erase(type));
-     }
+@@ -409,15 +_,15 @@
  
-+    protected abstract W getConfigForLevel(ServerLevel level); // Spout - Configuration - Use PaperConfigurations as basis
-+
      public void reloadConfigs(final DedicatedServer server) {
          try {
 -            this.initializeGlobalConfiguration(this.createGlobalContextMap(server).build(), reloader(this.globalConfigClass, GlobalConfiguration.get()));
@@ -236,8 +229,8 @@
                  final ContextMap contextMap = createWorldContextMap(level);
 -                WORLD_CONFIG_INSTANCES.put(contextMap, level.paperConfig()); // fallbacks must read the instance the reloader populates
 -                this.createWorldConfig(contextMap, reloader(this.worldConfigClass, level.paperConfig()));
-+                WORLD_CONFIG_INSTANCES.put(contextMap, getConfigForLevel(level)); // fallbacks must read the instance the reloader populates // Spout - Configuration - Use PaperConfigurations as basis
-+                this.createWorldConfig(contextMap, reloader(this.worldConfigClass, this.getWorldConfiguration(level))); // Spout - Configuration - Use PaperConfigurations as basis - Make headers overridable
++                WORLD_CONFIG_INSTANCES.put(contextMap, this.getConfigForLevel(level)); // fallbacks must read the instance the reloader populates // Spout - Configuration - Use PaperConfigurations as basis
++                this.createWorldConfig(contextMap, reloader(this.worldConfigClass, this.getConfigForLevel(level))); // Spout - Configuration - Use PaperConfigurations as basis
              }
          } catch (final Exception ex) {
 -            throw new RuntimeException("Could not reload paper configuration files", ex);
@@ -245,19 +238,16 @@
          }
      }
  
--    private static List<Definition<? extends Annotation, ?, ? extends FieldProcessor.Factory<?, ?>>> defaultFieldProcessors() {
-+    public static List<Definition<?, ?, ? extends FieldProcessor.Factory<?, ?>>> defaultFieldProcessors() { // Spout - Configuration - Use PaperConfigurations as basis - Make public and more generic
-         return List.of(
-             MergeMap.DEFINITION
+@@ -427,7 +_,7 @@
          );
      }
  
 -    private static ContextMap createWorldContextMap(ServerLevel level) {
 +    public static ContextMap createWorldContextMap(ServerLevel level) { // Spout - Configuration - Use PaperConfigurations as basis - Make public
-         return createWorldContextMap(level.getServer().storageSource.getDimensionPath(level.dimension()), level.dimension().identifier(), level.registryAccess(), level.getGameRules());
+         return createWorldContextMap(level.getServer(), level.dimension(), level.getGameRules());
      }
  
-@@ -431,10 +_,10 @@
+@@ -441,10 +_,10 @@
              .build();
      }
  
@@ -270,7 +260,7 @@
          } catch (final IOException ex) {
              throw new RuntimeException("Could not setup PaperConfigurations", ex);
          }
-@@ -474,7 +_,7 @@
+@@ -513,7 +_,7 @@
      }
  
      // Symlinks are not correctly checked in createDirectories
