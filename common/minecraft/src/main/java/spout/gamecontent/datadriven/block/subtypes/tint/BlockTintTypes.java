@@ -6,7 +6,7 @@ import spout.branding.SpoutNamespace;
 
 public final class BlockTintTypes {
 
-    public static final BlockTintType<ConstantBlockTint> CONSTANT = register("constant", new CodecBlockTintType<>(
+    public static final CodecBlockTintType<ConstantBlockTint> CONSTANT = register("constant", new CodecBlockTintType<>(
         ConstantBlockTint.CODEC
     ));
     public static final UnitBlockTintType DOUBLE_TALL_GRASS = register("double_tall_grass", new UnitBlockTintType(

@@ -51,6 +51,7 @@ public final class SpoutcraftCommand {
         SendSystemChatUtil.send(Component.literal("Loaded items: ").withStyle(ChatFormatting.GRAY).append(Component.literal("" + summary.loadedContent().getItems()).withStyle(ChatFormatting.WHITE)));
         SendSystemChatUtil.send(Component.literal("Received registry id lists: ").withStyle(ChatFormatting.GRAY).append(Component.literal("" + summary.loadedContent().getRegistryEntryIdLists()).withStyle(ChatFormatting.WHITE)));
         SendSystemChatUtil.send(Component.literal("Received block state id lists: ").withStyle(ChatFormatting.GRAY).append(Component.literal("" + summary.loadedContent().getBlockStateRegistryEntryIdLists()).withStyle(ChatFormatting.WHITE)));
+        SendSystemChatUtil.send(Component.literal("Received block tints: ").withStyle(ChatFormatting.GRAY).append(Component.literal("" + summary.loadedContent().getBlockTints()).withStyle(ChatFormatting.WHITE)));
     }
 
     private static String protocolRange(ClientModStateHandler.Summary summary) {

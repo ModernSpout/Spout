@@ -199,6 +199,7 @@ public final class ClientModStateHandler {
         // Update the diagnostic summary
         loadedContentSummary.setRegistryEntryIdLists(receivedContent.getRegistryEntryIdLists().size());
         loadedContentSummary.setBlockStateRegistryEntryIdLists(receivedContent.getBlockStateRegistryEntryIdLists().size());
+        loadedContentSummary.setBlockTints(receivedContent.getBlockTints().size());
         // Change the state
         state = ClientModState.ADDED_CUSTOM_CONTENT;
         // Clear the received content, to reclaim memory
@@ -380,6 +381,8 @@ public final class ClientModStateHandler {
 
             int getBlockStateRegistryEntryIdLists();
 
+            int getBlockTints();
+
         }
 
         public static final class LoadedContent implements ImmutableLoadedContent {
@@ -389,6 +392,7 @@ public final class ClientModStateHandler {
             private int blockStates;
             private int registryEntryIdLists;
             private int blockStateRegistryEntryIdLists;
+            private int blockTints;
 
             private LoadedContent() {
             }
@@ -399,6 +403,7 @@ public final class ClientModStateHandler {
                 this.blockStates = original.blockStates;
                 this.registryEntryIdLists = original.registryEntryIdLists;
                 this.blockStateRegistryEntryIdLists = original.blockStateRegistryEntryIdLists;
+                this.blockTints = original.blockTints;
             }
 
             @Override
@@ -446,12 +451,22 @@ public final class ClientModStateHandler {
                 this.blockStateRegistryEntryIdLists = blockStateRegistryEntryIdLists;
             }
 
+            @Override
+            public int getBlockTints() {
+                return this.blockTints;
+            }
+
+            public void setBlockTints(int blockTints) {
+                this.blockTints = blockTints;
+            }
+
             private void reset() {
                 this.blocks = 0;
                 this.items = 0;
                 this.blockStates = 0;
                 this.registryEntryIdLists = 0;
                 this.blockStateRegistryEntryIdLists = 0;
+                this.blockTints = 0;
             }
 
         }

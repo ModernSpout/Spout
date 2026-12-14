@@ -62,14 +62,14 @@ Please let us know on [Discord](https://discord.gg/EduvcVmKS7) if you are intere
 
 ## Downloads
 
-[![Download from GitHub](https://img.shields.io/badge/⬇-GitHub-878787?style=for-the-badge)](https://github.com/ModernSpout/Spout/releases/download/2.10/spout-26.3-R2.10.jar)
+[![Download from GitHub](https://img.shields.io/badge/⬇-GitHub-878787?style=for-the-badge)](https://github.com/ModernSpout/Spout/releases/download/2.11/spout-26.4-R2.11.jar)
 
 ## Installation
 
 The `.jar` file is a drop-in replacement for the Paper JAR, and you can run it the same:
 
 ```sh
-java -jar spout-26.3-R2.10.jar
+java -jar spout-26.4-R2.11.jar
 ```
 
 Please report any issues you encounter.
@@ -123,7 +123,7 @@ All custom content is automatically removed the moment you leave a server.
 
 ## Downloads
 
-[![Download from GitHub](https://img.shields.io/badge/⬇-GitHub-878787?style=for-the-badge)](https://github.com/ModernSpout/Spout/releases/download/2.10/spoutcraft-2.10.jar)
+[![Download from GitHub](https://img.shields.io/badge/⬇-GitHub-878787?style=for-the-badge)](https://github.com/ModernSpout/Spout/releases/download/2.11/spoutcraft-2.11.jar)
 [![Download from Modrinth](https://img.shields.io/badge/⬇-modrinth-2c9448?style=for-the-badge)](https://modrinth.com/mod/spout-client)
 [![Download from CurseForge](https://img.shields.io/badge/⬇-curseforge-ba5c3d?style=for-the-badge)](https://www.curseforge.com/minecraft/mc-mods/spout)
 
@@ -315,7 +315,7 @@ This project is heavily inspired by the original
 [Spoutcraft / BukkitContrib](https://github.com/spoutcraft) project.
 This project would not exist without the ideas and work that those who worked on it put forward.
 Additionally, this project directly builds on top of the work of the contributors to
-[Paper](https://github.com/PaperMC/Paper), [Spigot](https://www.spigotmc.org/)x,
+[Paper](https://github.com/PaperMC/Paper), [Spigot](https://www.spigotmc.org/),
 [Fabric](https://fabricmc.net/), [NeoForge](https://neoforged.net/) and [Sponge](https://spongepowered.org/).
 
 Also, thanks go out to
