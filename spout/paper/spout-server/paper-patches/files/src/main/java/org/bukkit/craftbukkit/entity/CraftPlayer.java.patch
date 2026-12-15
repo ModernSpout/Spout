@@ -9,3 +9,21 @@
              if (sendHealth) {
                  this.sendHealthUpdate();
              }
+@@ -3405,4 +_,17 @@
+     public PlayerPostEffects postEffects() {
+         return new PaperPlayerPostEffects(this.getHandle());
+     }
++
++    // Spout start - Client view - API
++    @Override
++    public spout.api.clientview.model.@Nullable ClientView spout$getClientView() {
++        return new spout.api.clientview.model.ClientViewImpl(this.getHandle().getClientView());
++    }
++
++    @Override
++    public spout.api.clientview.model.awarenesslevel.@Nullable AwarenessLevel spout$getAwarenessLevel() {
++        spout.clientview.model.ClientView clientView = this.getHandle().getClientView();
++        return clientView == null ? null : spout.api.clientview.model.awarenesslevel.CraftAwarenessLevel.toBukkit(clientView.getAwarenessLevel());
++    }
++    // Spout end - Client view - API
+ }

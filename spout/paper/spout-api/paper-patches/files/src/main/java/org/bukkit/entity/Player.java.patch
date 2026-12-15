@@ -1,0 +1,13 @@
+--- a/src/main/java/org/bukkit/entity/Player.java
++++ b/src/main/java/org/bukkit/entity/Player.java
+@@ -4095,4 +_,10 @@
+      * @return the post-effects
+      */
+     PlayerPostEffects postEffects();
++
++    // Spout start - Client view - API
++    spout.api.clientview.model.@Nullable ClientView spout$getClientView();
++
++    spout.api.clientview.model.awarenesslevel.@Nullable AwarenessLevel spout$getAwarenessLevel();
++    // Spout end - Client view - API
+ }
