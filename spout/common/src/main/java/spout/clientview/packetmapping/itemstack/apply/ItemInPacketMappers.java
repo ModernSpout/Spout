@@ -5,10 +5,12 @@ import it.unimi.dsi.fastutil.ints.Int2ObjectArrayMap;
 import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderSet;
+import net.minecraft.core.component.DataComponentExactPredicate;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemStackTemplate;
+import net.minecraft.world.item.trading.ItemCost;
 import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 import spout.clientview.model.ClientView;
@@ -128,6 +130,28 @@ public final class ItemInPacketMappers {
                 result.add(changed ? Holder.direct(mapped) : originalHolder);
             }
             return changed ? HolderSet.direct(result) : value;
+        }
+
+    };
+
+    public static final FallbackContextValueInPacketMapper<ItemCost, ItemCost, ItemStackMappingsApplicationContext> ITEM_COST = new AbstractItemInPacketMapper<>() {
+
+        @Override
+        public ItemCost applyWithNonNullContext(ItemCost value, ItemStackMappingsApplicationContext context) {
+            ItemStack itemStack = value.itemStack();
+            ItemStack mappedItemStack = ITEM_STACK.applyWithNonNullContext(itemStack, context);
+            if (ItemStack.matches(mappedItemStack, itemStack)) {
+                return value;
+            }
+            // Re-construct an ItemCost from the mapped ItemStack
+            return new ItemCost(
+                mappedItemStack.getItem().builtInRegistryHolder(),
+                mappedItemStack.count(),
+                DataComponentExactPredicate.allOf(
+                    mappedItemStack.getComponents()
+                ),
+                mappedItemStack
+            );
         }
 
     };

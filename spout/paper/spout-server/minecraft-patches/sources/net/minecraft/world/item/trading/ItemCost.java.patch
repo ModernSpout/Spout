@@ -1,0 +1,33 @@
+--- a/net/minecraft/world/item/trading/ItemCost.java
++++ b/net/minecraft/world/item/trading/ItemCost.java
+@@ -23,7 +_,7 @@
+             )
+             .apply(i, ItemCost::new)
+     );
+-    public static final StreamCodec<RegistryFriendlyByteBuf, ItemCost> STREAM_CODEC = StreamCodec.composite(
++    public static final StreamCodec<RegistryFriendlyByteBuf, ItemCost> spout$UNMAPPED_STREAM_CODEC = StreamCodec.composite( // Spout - Client view / Packet mapping / Item stacks / Trading item cost
+         Item.STREAM_CODEC,
+         ItemCost::item,
+         ByteBufCodecs.VAR_INT,
+@@ -32,6 +_,21 @@
+         ItemCost::components,
+         ItemCost::new
+     );
++    // Spout start - Client view / Packet mapping / Item stacks / Trading item cost
++    public static final StreamCodec<RegistryFriendlyByteBuf, ItemCost> STREAM_CODEC = new StreamCodec<>() {
++
++        @Override
++        public void encode(final RegistryFriendlyByteBuf output, final ItemCost value) {
++            spout$UNMAPPED_STREAM_CODEC.encode(output, spout.clientview.packetmapping.itemstack.apply.ItemInPacketMappers.ITEM_COST.apply(value));
++        }
++
++        @Override
++        public ItemCost decode(final RegistryFriendlyByteBuf input) {
++            return spout$UNMAPPED_STREAM_CODEC.decode(input);
++        }
++
++    };
++    // Spout end - Client view / Packet mapping / Item stacks / Trading item cost
+     public static final StreamCodec<RegistryFriendlyByteBuf, Optional<ItemCost>> OPTIONAL_STREAM_CODEC = STREAM_CODEC.apply(ByteBufCodecs::optional);
+ 
+     public ItemCost(final ItemLike item) {
