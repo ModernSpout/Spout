@@ -1,5 +1,51 @@
 --- a/net/minecraft/world/entity/Entity.java
 +++ b/net/minecraft/world/entity/Entity.java
+@@ -1068,3 +_,45 @@
+     public void setRemainingFireTicks(final int remainingTicks) {
+         this.remainingFireTicks = remainingTicks;
++        if (remainingTicks <= 0 && this.spoutFireAppearance != null) {
++            this.spoutFireAppearance = null;
++            // The vanilla burning flag can stay set until the next base tick.
++            this.spoutPendingFireClear = this.level() instanceof ServerLevel && this.getSharedFlag(FLAG_ONFIRE);
++            if (!this.spoutPendingFireClear) this.spoutSendFireAppearance();
++        }
+     }
++
++    // Spout start - Visual fire state belongs to this burn only.
++    private spout.clientview.clientmod.protocol.@Nullable FireAppearance spoutFireAppearance;
++    private boolean spoutPendingFireClear;
++
++    public void spoutSetFireAppearance(spout.clientview.clientmod.protocol.@Nullable FireAppearance appearance) {
++        if (!this.spoutPendingFireClear && java.util.Objects.equals(this.spoutFireAppearance, appearance)) return;
++        this.spoutFireAppearance = appearance;
++        this.spoutPendingFireClear = false;
++        this.spoutSendFireAppearance();
++    }
++
++    public void spoutFlushFireClear() {
++        if (!this.spoutPendingFireClear) return;
++        if (this.getSharedFlag(FLAG_ONFIRE) && this.remainingFireTicks <= 0 && !this.visualFire.toBooleanOrElse(false)) return;
++        this.spoutPendingFireClear = false;
++        this.spoutSendFireAppearance();
++    }
++
++    private void spoutSendFireAppearance() {
++        if (this.level() instanceof ServerLevel serverLevel) {
++            var packet = new net.minecraft.network.protocol.common.ClientboundCustomPayloadPacket(
++                new spout.clientview.clientmod.protocol.FireAppearancePayload(this.getId(), this.spoutFireAppearance));
++            serverLevel.getChunkSource().sendToTrackingPlayersFiltered(this, packet, Entity::spoutSupportsFire);
++            if (this instanceof ServerPlayer player && spoutSupportsFire(player)) player.connection.send(packet);
++        }
++    }
++
++    public static boolean spoutSupportsFire(ServerPlayer player) {
++        return player.connection != null && player.connection.connection.clientViewSetter.supportsEntityFire();
++    }
++
++    public spout.clientview.clientmod.protocol.@Nullable FireAppearance spoutFireAppearance() {
++        return this.spoutFireAppearance;
++    }
++    // Spout end - Visual fire state
 @@ -5067,7 +_,13 @@
      }
  
@@ -14,3 +60,10 @@
      }
  
      public EntityDimensions getDimensions(final Pose pose) {
+@@ -5388,5 +_,6 @@
+         final boolean alreadyRemoved = this.removalReason != null; // Paper - Folia schedulers
+         if (this.removalReason == null) {
+             this.removalReason = reason;
++            this.spoutSetFireAppearance(null); // Spout - Clear visual fire state
+             this.removeEventCause = cause; // Paper
+         }

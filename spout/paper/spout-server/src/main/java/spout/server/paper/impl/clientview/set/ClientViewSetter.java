@@ -36,9 +36,15 @@ public final class ClientViewSetter {
     8 - Add spout:directional, spout:colored_falling_slab, spout:colored_falling_stairs, spout:sand_slab, spout:sand_stairs, spout:concrete_powder_slab and spout:concrete_powder_stairs
     9 - Add spout:broad_flower
     10 - 26.4 - Add spout:breathing_amphibious_stalked_plant_stalk, spout:breathing_amphibious_stalked_plant_top, spout:cattail_stalk, spout:cattail_top and spout:long_hanging_plant
+    11 - 26.4 - Support optional burning entity textures via spout:entity_fire_v1
      */
     private static final int MIN_CLIENT_MOD_PROTOCOL_VERSION = 10;
-    private static final int MAX_CLIENT_MOD_PROTOCOL_VERSION = 10;
+    private static final int MAX_CLIENT_MOD_PROTOCOL_VERSION = spout.clientview.clientmod.protocol.FireAppearancePayload.PROTOCOL;
+    private int negotiatedVersion;
+
+    public boolean supportsEntityFire() {
+        return this.hasClientMod && this.negotiatedVersion >= spout.clientview.clientmod.protocol.FireAppearancePayload.PROTOCOL;
+    }
 
     private static final ClientboundCustomQueryPacket CLIENT_MOD_DETECTION_PACKET = new ClientboundCustomQueryPacket(CLIENT_MOD_DETECTION_PACKET_TRANSACTION_ID, new CustomQueryPayload() {
 
@@ -93,6 +99,7 @@ public final class ClientViewSetter {
                             int version = payload.buffer.readVarInt();
                             if (version >= MIN_CLIENT_MOD_PROTOCOL_VERSION && version <= MAX_CLIENT_MOD_PROTOCOL_VERSION) {
                                 clientModConfirmed = true;
+                                this.negotiatedVersion = version;
                             }
                         }
                     }

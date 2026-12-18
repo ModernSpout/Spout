@@ -1,0 +1,18 @@
+--- a/net/minecraft/world/level/block/BaseFireBlock.java
++++ b/net/minecraft/world/level/block/BaseFireBlock.java
+@@ -150,4 +_,5 @@
+             if (entity.getRemainingFireTicks() >= 0) {
+                 // CraftBukkit start
++                var source = entity.level().getBlockState(pos).getBlock();
+                 org.bukkit.event.entity.EntityCombustEvent event = new org.bukkit.event.entity.EntityCombustByBlockEvent(org.bukkit.craftbukkit.block.CraftBlock.at(entity.level(), pos), entity.getBukkitEntity(), 8.0F);
+                 entity.level().getCraftServer().getPluginManager().callEvent(event);
+@@ -155,5 +_,9 @@
+                 if (!event.isCancelled()) {
+                     entity.igniteForSeconds(event.getDuration(), false);
++                    // Spout - Use the last contact recorded for this ignition step, including ordinary fire.
++                    if (entity.isOnFire() && !entity.isRemoved() && source instanceof BaseFireBlock fire) {
++                        entity.spoutSetFireAppearance(spout.clientview.clientmod.protocol.FireAppearance.of(fire));
++                    }
+                     // Paper start - fix EntityCombustEvent cancellation
+                 } else {
+                     entity.setRemainingFireTicks(entity.getRemainingFireTicks() - 1);
