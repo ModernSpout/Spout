@@ -1,5 +1,9 @@
 {
   "type": "minecraft:soul_fire",
+  "burning_entity": {
+    "flame_0": "colored_fire:block/brown_fire_0",
+    "flame_1": "colored_fire:block/brown_fire_1"
+  },
   "properties": {
     "map_color": "minecraft:color_brown"
   },

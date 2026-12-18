@@ -1,5 +1,16 @@
 --- a/net/minecraft/server/level/ServerEntity.java
 +++ b/net/minecraft/server/level/ServerEntity.java
+@@ -368,6 +_,10 @@
+     public void addPairing(final ServerPlayer player) {
+         List<Packet<? super ClientGamePacketListener>> packets = new ArrayList<>();
+         this.sendPairingData(player, packets::add);
++        if (this.entity.spoutFireAppearance() != null && Entity.spoutSupportsFire(player)) {
++            packets.add(new net.minecraft.network.protocol.common.ClientboundCustomPayloadPacket(
++                new spout.clientview.clientmod.protocol.FireAppearancePayload(this.entity.getId(), this.entity.spoutFireAppearance())));
++        }
+         player.connection.send(new ClientboundBundlePacket(packets));
+         this.entity.startSeenByPlayer(player);
+         // Paper start - Rework map holder tracking - send the framed map right away instead of at the viewer's next map update
 @@ -425,7 +_,7 @@
              // CraftBukkit end
          }
@@ -24,6 +35,11 @@
              }
          }
  
+@@ -498,3 +_,4 @@
+             this.trackedDataValues = entityData.getNonDefaultValues();
+             this.synchronizer.sendToTrackingPlayersAndSelf(new ClientboundSetEntityDataPacket(this.entity.getId(), packedValues));
+         }
++        this.entity.spoutFlushFireClear(); // Spout - Clear the appearance after the vanilla burning flag
 @@ -508,7 +_,12 @@
                      serverPlayer.getBukkitEntity().injectScaledMaxHealth(attributes, false);
                  }

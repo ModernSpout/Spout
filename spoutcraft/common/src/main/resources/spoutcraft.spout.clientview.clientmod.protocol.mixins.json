@@ -4,6 +4,12 @@
   "compatibilityLevel": "JAVA_25",
   "client": [
     "AllowSpoutServerPacksMixin",
+    "ClientFireMixin",
+    "FireContactMixin",
+    "LocalFireMixin",
+    "FireRenderStateMixin",
+    "FlameFeatureRendererMixin",
+    "FireOverlayMixin",
     "ClientCommonPacketListenerImplAccessor",
     "ClientCommonPacketListenerImplMixin",
     "ClientConfigurationPacketListenerImplMixin",

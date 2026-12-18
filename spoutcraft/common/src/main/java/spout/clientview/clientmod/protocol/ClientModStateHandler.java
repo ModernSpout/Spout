@@ -53,7 +53,16 @@ public final class ClientModStateHandler {
     }
 
     private static final int MIN_PROTOCOL_VERSION = 10;
-    private static final int MAX_PROTOCOL_VERSION = 10;
+    private static final int MAX_PROTOCOL_VERSION = FireAppearancePayload.PROTOCOL;
+
+    public static boolean supportsEntityFire() {
+        lock.lock();
+        try {
+            return selectedProtocolVersion >= FireAppearancePayload.PROTOCOL;
+        } finally {
+            lock.unlock();
+        }
+    }
 
     private static final ReentrantLock lock = new ReentrantLock();
 

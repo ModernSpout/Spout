@@ -9,6 +9,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import spout.clientview.clientmod.protocol.ClientModCustomContentPacketPayload;
+import spout.clientview.clientmod.protocol.FireAppearancePayload;
 
 @Mixin(targets = "net.minecraft.network.protocol.common.custom.CustomPacketPayload$1")
 public abstract class CustomPacketPayloadCodecMixin<B extends FriendlyByteBuf> {
@@ -18,6 +19,9 @@ public abstract class CustomPacketPayloadCodecMixin<B extends FriendlyByteBuf> {
         Identifier identifier,
         CallbackInfoReturnable<StreamCodec<? super B, ? extends CustomPacketPayload>> cir
     ) {
+        if (FireAppearancePayload.TYPE.id().equals(identifier)) {
+            cir.setReturnValue(FireAppearancePayload.STREAM_CODEC);
+        }
         if (ClientModCustomContentPacketPayload.TYPE.id().equals(identifier)) {
             cir.setReturnValue(ClientModCustomContentPacketPayload.STREAM_CODEC);
         }
