@@ -8,6 +8,8 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerChunkCache;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.level.block.BaseFireBlock;
+import net.minecraft.world.level.block.Blocks;
 import org.junit.jupiter.api.Test;
 import spout.clientview.clientmod.protocol.FireAppearance;
 import spout.clientview.clientmod.protocol.FireAppearancePayload;
@@ -40,6 +42,15 @@ class FireAppearanceTestSuite {
     static void bootstrap() {
         net.minecraft.SharedConstants.tryDetectVersion();
         net.minecraft.server.Bootstrap.bootStrap();
+    }
+
+    @Test
+    void onlyVanillaSoulFireUsesSoulSpritesByDefault() {
+        var soul = FireAppearance.of((BaseFireBlock) Blocks.SOUL_FIRE);
+        assertEquals(new FireAppearance(Identifier.parse("minecraft:block/soul_fire_0"),
+            Identifier.parse("minecraft:block/soul_fire_1")), soul);
+        assertNull(FireAppearance.of((BaseFireBlock) Blocks.FIRE));
+        assertNull(FireAppearance.of(mock(net.minecraft.world.level.block.SoulFireBlock.class)));
     }
 
     @Test
