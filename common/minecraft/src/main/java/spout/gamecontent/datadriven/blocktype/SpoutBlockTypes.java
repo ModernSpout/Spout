@@ -304,6 +304,7 @@ import spout.gamecontent.builtin.block.TransparentSlabBlock;
 import spout.gamecontent.builtin.block.TransparentStairBlock;
 import spout.gamecontent.builtin.block.VerticalSlabBlock;
 import spout.gamecontent.datadriven.block.AbstractCrystalClusterBlockSizeDecorator;
+import spout.clientview.clientmod.protocol.FireAppearance;
 import spout.gamecontent.datadriven.block.BlockCodecs;
 import spout.gamecontent.datadriven.block.DyeColorDecorator;
 import java.util.Optional;
@@ -490,7 +491,7 @@ public final class SpoutBlockTypes {
         BlockCodecs.woodTypeApp(b -> b.type),
         FenceGateBlock::new
     ), FenceGateBlock.class);
-    public static final SpoutBlockType FIRE = register("fire", BlockCodecs.simpleCodec(FireBlock::new), FireBlock.class);
+    public static final SpoutBlockType FIRE = register("fire", FireAppearance.blockCodec(FireBlock::new), FireBlock.class);
     public static final SpoutBlockType FIREFLY_BUSH = register("firefly_bush", BlockCodecs.simpleCodec(FireflyBushBlock::new), FireflyBushBlock.class);
     public static final SpoutBlockType FLOWER = register("flower", BlockCodecs.flowerCodec(FlowerBlock::new), FlowerBlock.class);
     public static final SpoutBlockType FLOWER_BED = register("flower_bed", BlockCodecs.simpleCodec(
@@ -649,7 +650,7 @@ public final class SpoutBlockTypes {
     public static final SpoutBlockType SNIFFER_EGG = register("sniffer_egg", BlockCodecs.simpleCodec(SnifferEggBlock::new), SnifferEggBlock.class);
     public static final SpoutBlockType SNOWY_DIRT = register("snowy_dirt", BlockCodecs.simpleCodec(SnowyBlock::new), SnowyBlock.class);
     public static final SpoutBlockType SNOW_LAYER = register("snow_layer", BlockCodecs.simpleCodec(SnowLayerBlock::new), SnowLayerBlock.class);
-    public static final SpoutBlockType SOUL_FIRE = register("soul_fire", BlockCodecs.simpleCodec(SoulFireBlock::new), SoulFireBlock.class);
+    public static final SpoutBlockType SOUL_FIRE = register("soul_fire", FireAppearance.blockCodec(SoulFireBlock::new), SoulFireBlock.class);
     public static final SpoutBlockType SOUL_SAND = register("soul_sand", BlockCodecs.simpleCodec(SoulSandBlock::new), SoulSandBlock.class);
     public static final SpoutBlockType SPAWNER = register("spawner", BlockCodecs.simpleCodec(SpawnerBlock::new), SpawnerBlock.class);
     public static final SpoutBlockType SPONGE = register("sponge", BlockCodecs.simpleCodec(SpongeBlock::new), SpongeBlock.class);
