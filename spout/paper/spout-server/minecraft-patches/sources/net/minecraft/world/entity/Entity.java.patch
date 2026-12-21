@@ -1,16 +1,17 @@
 --- a/net/minecraft/world/entity/Entity.java
 +++ b/net/minecraft/world/entity/Entity.java
-@@ -5067,7 +_,13 @@
+@@ -5066,7 +_,13 @@
+         return this.dimensions.height();
      }
  
-     public Packet<ClientGamePacketListener> getAddEntityPacket(final ServerEntity serverEntity) {
-+        // Spout start - Packet mapping - Implementation part - Apply to entities
-+        return this.getAddEntityPacket(serverEntity, null);
+-    public Packet<ClientGamePacketListener> getAddEntityPacket(final ServerEntity serverEntity) {
++    // Spout start - Packet mapping - Implementation part - Apply to entities
++    public Packet<ClientGamePacketListener> getAddEntityPacket(final ServerEntity serverEntity, @Nullable ServerPlayer player) {
++        return this.getAddEntityPacket(serverEntity);
 +    }
 +
-+    public Packet<ClientGamePacketListener> getAddEntityPacket(final ServerEntity serverEntity, @Nullable ServerPlayer player) {
-         return new ClientboundAddEntityPacket(this, serverEntity);
++    protected Packet<ClientGamePacketListener> getAddEntityPacket(final ServerEntity serverEntity) {
 +        // Spout end - Packet mapping - Implementation part - Apply to entities
+         return new ClientboundAddEntityPacket(this, serverEntity);
      }
  
-     public EntityDimensions getDimensions(final Pose pose) {

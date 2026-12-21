@@ -1,0 +1,11 @@
+--- a/src/main/java/org/bukkit/craftbukkit/entity/CraftEntity.java
++++ b/src/main/java/org/bukkit/craftbukkit/entity/CraftEntity.java
+@@ -1203,7 +_,7 @@
+             return;
+         }
+ 
+-        player.connection.send(this.getHandle().getAddEntityPacket(entityTracker.serverEntity));
++        player.connection.send(this.getHandle().getAddEntityPacket(entityTracker.serverEntity, player)); // Spout - Packet mapping - Implementation part - Apply to entities
+     }
+ 
+     private static PermissibleBase getPermissibleBase() {

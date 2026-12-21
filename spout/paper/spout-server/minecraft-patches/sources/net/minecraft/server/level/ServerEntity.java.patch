@@ -1,15 +1,15 @@
 --- a/net/minecraft/server/level/ServerEntity.java
 +++ b/net/minecraft/server/level/ServerEntity.java
-@@ -425,7 +_,7 @@
-             // CraftBukkit end
+@@ -435,7 +_,7 @@
+             this.onTeleport(); // the client always ticks players, so one spawned in a chunk it has not loaded would drag its riders (real or plugin-sent) there
          }
- 
+         // Paper end - Sync entity tracker on teleport
 -        Packet<ClientGamePacketListener> packet = this.entity.getAddEntityPacket(this);
 +        Packet<ClientGamePacketListener> packet = this.entity.getAddEntityPacket(this, player); // Spout - Packet mapping - Implementation part - Apply to entities
          broadcast.accept(packet);
          if (this.trackedDataValues != null) {
              broadcast.accept(new ClientboundSetEntityDataPacket(this.entity.getId(), this.trackedDataValues));
-@@ -435,11 +_,13 @@
+@@ -445,11 +_,13 @@
              Collection<AttributeInstance> attributes = livingEntity.getAttributes().getSyncableAttributes();
              if (!attributes.isEmpty()) {
                  // CraftBukkit start - If sending own attributes send scaled health instead of current maximum health
@@ -24,7 +24,7 @@
              }
          }
  
-@@ -508,7 +_,12 @@
+@@ -518,7 +_,12 @@
                      serverPlayer.getBukkitEntity().injectScaledMaxHealth(attributes, false);
                  }
                  // CraftBukkit end

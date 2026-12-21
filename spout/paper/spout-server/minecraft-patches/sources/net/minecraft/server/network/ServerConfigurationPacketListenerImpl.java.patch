@@ -1,9 +1,9 @@
 --- a/net/minecraft/server/network/ServerConfigurationPacketListenerImpl.java
 +++ b/net/minecraft/server/network/ServerConfigurationPacketListenerImpl.java
-@@ -102,6 +_,23 @@
-     public void startConfiguration() {
+@@ -103,6 +_,23 @@
          new io.papermc.paper.event.connection.configuration.PlayerConnectionInitialConfigureEvent(this.paperConnection).callEvent(); // Paper
          this.send(new ClientboundCustomPayloadPacket(new BrandPayload(this.server.getServerModName())));
+         this.paperConnection.sendSupportedChannels(); // Paper - send supported plugin channels during configuration
 +        // Spout start - Client view - Set - Send custom content - Send packet
 +        if (this.connection.clientViewSetter.hasClientMod()) {
 +            spout.clientview.clientmod.protocol.ClientModCustomContentSending.sendAllPackets(this.connection);
@@ -24,7 +24,7 @@
          ServerLinks serverLinks = this.server.serverLinks();
          // Paper start
          org.bukkit.craftbukkit.CraftServerLinks links = new org.bukkit.craftbukkit.CraftServerLinks(serverLinks);
-@@ -174,6 +_,19 @@
+@@ -175,6 +_,19 @@
          if (packet.action().isTerminal() && packet.id().equals(this.server.getServerResourcePack().map(MinecraftServer.ServerResourcePackInfo::id).orElse(null))) { // Paper - Ignore resource pack requests that are not vanilla
              this.finishCurrentTask(ServerResourcePackConfigurationTask.TYPE);
          }
@@ -44,7 +44,7 @@
      }
  
      @Override
-@@ -183,7 +_,9 @@
+@@ -184,7 +_,9 @@
              throw new IllegalStateException("Unexpected response from client: received pack selection, but no negotiation ongoing");
          }
  
